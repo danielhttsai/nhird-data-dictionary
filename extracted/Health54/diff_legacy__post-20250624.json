@@ -7,18 +7,6 @@
   "added": [
     {
       "seq": 1,
-      "name_zh": "新醫事機構代碼",
-      "name_en": "NEW_MEDCODE",
-      "type": "Char",
-      "length": 20,
-      "description_zh": "經加密處理，為辨別醫療機構的鍵值。",
-      "table": "H_BHP_PST_UNIT",
-      "available_notes": [],
-      "name_zh_en": "new medical institution code",
-      "description_en": "Encrypted key value for identifying healthcare institutions."
-    },
-    {
-      "seq": 1,
       "name_zh": "身分證字號",
       "name_en": "CITIZEN_ID",
       "type": "Char",
@@ -54,16 +42,16 @@
       "description_en": "Encrypted.\nLength is 24 in ROC year 111 (2022)"
     },
     {
-      "seq": 2,
-      "name_zh": "身分證字號檢誤",
-      "name_en": "CITIZEN_ID_ROC",
+      "seq": 1,
+      "name_zh": "新醫事機構代碼",
+      "name_en": "NEW_MEDCODE",
       "type": "Char",
-      "length": 1,
-      "description_zh": "0：身分證字號符合編碼原則；\n1：不符合",
-      "table": "H_BHP_PST_SMEAR",
+      "length": 20,
+      "description_zh": "經加密處理，為辨別醫療機構的鍵值。",
+      "table": "H_BHP_PST_UNIT",
       "available_notes": [],
-      "name_zh_en": "ID number validity check",
-      "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
+      "name_zh_en": "new medical institution code",
+      "description_en": "Encrypted key value for identifying healthcare institutions."
     },
     {
       "seq": 2,
@@ -85,6 +73,18 @@
       "length": 1,
       "description_zh": "0：身分證字號符合編碼原則；\n1：不符合",
       "table": "H_BHP_PST_MASTER",
+      "available_notes": [],
+      "name_zh_en": "ID number validity check",
+      "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
+    },
+    {
+      "seq": 2,
+      "name_zh": "身分證字號檢誤",
+      "name_en": "CITIZEN_ID_ROC",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0：身分證字號符合編碼原則；\n1：不符合",
+      "table": "H_BHP_PST_SMEAR",
       "available_notes": [],
       "name_zh_en": "ID number validity check",
       "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
@@ -320,7 +320,7 @@
       "type": "Char",
       "length": 12,
       "description_zh": "經加密處理。國民身分證統一編號，或外籍居留證號碼（如無居留證號碼請填護照號碼），左靠不足補空白。",
-      "table": "H_BHP_PST_SMEAR",
+      "table": "H_BHP_PST_MASTER",
       "available_notes": [],
       "name_zh_en": "National ID number",
       "description_en": "encrypted. National Health Insurance ID or foreign resident permit number (if no resident permit number, please fill in passport number), left-aligned with insufficient space padded."
@@ -332,7 +332,7 @@
       "type": "Char",
       "length": 12,
       "description_zh": "經加密處理。國民身分證統一編號，或外籍居留證號碼（如無居留證號碼請填護照號碼），左靠不足補空白。",
-      "table": "H_BHP_PST_MASTER",
+      "table": "H_BHP_PST_SMEAR",
       "available_notes": [],
       "name_zh_en": "National ID number",
       "description_en": "encrypted. National Health Insurance ID or foreign resident permit number (if no resident permit number, please fill in passport number), left-aligned with insufficient space padded."
@@ -348,6 +348,18 @@
       "available_notes": [],
       "name_zh_en": "new medical institution code",
       "description_en": "Encrypted key value for identifying healthcare institutions."
+    },
+    {
+      "seq": 2,
+      "name_zh": "身分證字號檢誤",
+      "name_en": "ID_ROC",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0：身分證字號符合編碼原則；\n1：不符合",
+      "table": "H_BHP_PST_SMEAR",
+      "available_notes": [],
+      "name_zh_en": "ID number validity check",
+      "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
     },
     {
       "seq": 2,
@@ -372,18 +384,6 @@
       "available_notes": [],
       "name_zh_en": "New healthcare facility county/city and township/district code",
       "description_en": "code referenced to cause of death statistics file."
-    },
-    {
-      "seq": 2,
-      "name_zh": "身分證字號檢誤",
-      "name_en": "ID_ROC",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：身分證字號符合編碼原則；\n1：不符合",
-      "table": "H_BHP_PST_SMEAR",
-      "available_notes": [],
-      "name_zh_en": "ID number validity check",
-      "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
     },
     {
       "seq": 3,
@@ -411,18 +411,6 @@
     },
     {
       "seq": 4,
-      "name_zh": "教育程度",
-      "name_en": "EDU",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "詳譯碼說明",
-      "table": "H_BHP_PST_SMEAR",
-      "available_notes": [],
-      "name_zh_en": "education level",
-      "description_en": "detailed translation explanation"
-    },
-    {
-      "seq": 4,
       "name_zh": "舊醫事機構代碼",
       "name_en": "O_HOSP_ID",
       "type": "Char",
@@ -432,6 +420,18 @@
       "available_notes": [],
       "name_zh_en": "old_medical_institution_code",
       "description_en": "Encrypted key value for identifying healthcare institutions."
+    },
+    {
+      "seq": 4,
+      "name_zh": "教育程度",
+      "name_en": "EDU",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "詳譯碼說明",
+      "table": "H_BHP_PST_SMEAR",
+      "available_notes": [],
+      "name_zh_en": "education level",
+      "description_en": "detailed translation explanation"
     },
     {
       "seq": 5,
