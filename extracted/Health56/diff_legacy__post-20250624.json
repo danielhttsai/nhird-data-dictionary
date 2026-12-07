@@ -7,18 +7,6 @@
   "added": [
     {
       "seq": 1,
-      "name_zh": "單位代碼",
-      "name_en": "UNIT_ID",
-      "type": "Char",
-      "length": 20,
-      "description_zh": "經加密處理，為辨別院所鍵值。",
-      "table": "H_BHP_BCS_UNIT",
-      "available_notes": [],
-      "name_zh_en": "Unit code",
-      "description_en": "encrypted value for hospital key."
-    },
-    {
-      "seq": 1,
       "name_zh": "身分證字號",
       "name_en": "SICKID",
       "type": "Char",
@@ -37,6 +25,18 @@
     },
     {
       "seq": 1,
+      "name_zh": "單位代碼",
+      "name_en": "UNIT_ID",
+      "type": "Char",
+      "length": 20,
+      "description_zh": "經加密處理，為辨別院所鍵值。",
+      "table": "H_BHP_BCS_UNIT",
+      "available_notes": [],
+      "name_zh_en": "Unit code",
+      "description_en": "encrypted value for hospital key."
+    },
+    {
+      "seq": 1,
       "name_zh": "支付方式",
       "name_en": "Q_FILETYPE",
       "type": "Char",
@@ -45,18 +45,6 @@
       "table": "H_BHP_BCS_DATA",
       "available_notes": [],
       "name_zh_en": "payment method",
-      "description_en": "detailed translation explanation"
-    },
-    {
-      "seq": 2,
-      "name_zh": "單位等級",
-      "name_en": "UNIT_LEVEL",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "詳譯碼說明",
-      "table": "H_BHP_BCS_UNIT",
-      "available_notes": [],
-      "name_zh_en": "unit level",
       "description_en": "detailed translation explanation"
     },
     {
@@ -84,6 +72,30 @@
       "description_en": "0: No; 1: Benign breast disease related; 2: Breast cancer; 3: Other cancers"
     },
     {
+      "seq": 2,
+      "name_zh": "單位等級",
+      "name_en": "UNIT_LEVEL",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "詳譯碼說明",
+      "table": "H_BHP_BCS_UNIT",
+      "available_notes": [],
+      "name_zh_en": "unit level",
+      "description_en": "detailed translation explanation"
+    },
+    {
+      "seq": 3,
+      "name_zh": "單位所在區碼",
+      "name_en": "UNIT_AREA",
+      "type": "Char",
+      "length": 4,
+      "description_zh": "",
+      "table": "H_BHP_BCS_UNIT",
+      "available_notes": [],
+      "name_zh_en": "District code of unit location",
+      "description_en": ""
+    },
+    {
       "seq": 3,
       "name_zh": "證件來源",
       "name_en": "PASSPORT",
@@ -108,42 +120,6 @@
       "description_en": "0: no; 1: yes"
     },
     {
-      "seq": 3,
-      "name_zh": "單位所在區碼",
-      "name_en": "UNIT_AREA",
-      "type": "Char",
-      "length": 4,
-      "description_zh": "",
-      "table": "H_BHP_BCS_UNIT",
-      "available_notes": [],
-      "name_zh_en": "District code of unit location",
-      "description_en": ""
-    },
-    {
-      "seq": 4,
-      "name_zh": "醫院等級",
-      "name_en": "UNIT_HLEVEL",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "詳譯碼說明",
-      "table": "H_BHP_BCS_UNIT",
-      "available_notes": [],
-      "name_zh_en": "hospital grade",
-      "description_en": "detailed translation explanation"
-    },
-    {
-      "seq": 4,
-      "name_zh": "性別",
-      "name_en": "SICKID_S",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "1：男；2：女；9：不詳",
-      "table": "H_BHP_BCS_PD",
-      "available_notes": [],
-      "name_zh_en": "Sex",
-      "description_en": "1: male; 2: female; 9: unknown"
-    },
-    {
       "seq": 4,
       "name_zh": "家族史-母親數",
       "name_en": "Q_2_MONTHER",
@@ -162,6 +138,42 @@
       "description_en": "For 2024, character type length is 2"
     },
     {
+      "seq": 4,
+      "name_zh": "性別",
+      "name_en": "SICKID_S",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "1：男；2：女；9：不詳",
+      "table": "H_BHP_BCS_PD",
+      "available_notes": [],
+      "name_zh_en": "Sex",
+      "description_en": "1: male; 2: female; 9: unknown"
+    },
+    {
+      "seq": 4,
+      "name_zh": "醫院等級",
+      "name_en": "UNIT_HLEVEL",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "詳譯碼說明",
+      "table": "H_BHP_BCS_UNIT",
+      "available_notes": [],
+      "name_zh_en": "hospital grade",
+      "description_en": "detailed translation explanation"
+    },
+    {
+      "seq": 5,
+      "name_zh": "是否為乳攝合約醫院",
+      "name_en": "UNIT_CONTRACT",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "T：是；Null：否",
+      "table": "H_BHP_BCS_UNIT",
+      "available_notes": [],
+      "name_zh_en": "Whether a mammography contracted hospital",
+      "description_en": "T: yes Null: no"
+    },
+    {
       "seq": 5,
       "name_zh": "家族史-姊妹",
       "name_en": "Q_2_SISTER",
@@ -178,18 +190,6 @@
       ],
       "name_zh_en": "Family history: sister",
       "description_en": "For 2024, character type length is 2"
-    },
-    {
-      "seq": 5,
-      "name_zh": "是否為乳攝合約醫院",
-      "name_en": "UNIT_CONTRACT",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "T：是；Null：否",
-      "table": "H_BHP_BCS_UNIT",
-      "available_notes": [],
-      "name_zh_en": "Whether a mammography contracted hospital",
-      "description_en": "T: yes Null: no"
     },
     {
       "seq": 6,
@@ -866,18 +866,6 @@
   "removed": [
     {
       "seq": 1,
-      "name_zh": "支付方式",
-      "name_en": "PAYWAY",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "詳譯碼說明",
-      "table": "H_BHP_BCS_DATA",
-      "available_notes": [],
-      "name_zh_en": "payment method",
-      "description_en": "detailed translation explanation"
-    },
-    {
-      "seq": 1,
       "name_zh": "身分證字號",
       "name_en": "ID",
       "type": "Char",
@@ -887,6 +875,18 @@
       "available_notes": [],
       "name_zh_en": "National ID number",
       "description_en": "encrypted. National Health Insurance ID or foreign resident permit number (if no resident permit number, please fill in passport number), left-aligned with insufficient space padded."
+    },
+    {
+      "seq": 1,
+      "name_zh": "支付方式",
+      "name_en": "PAYWAY",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "詳譯碼說明",
+      "table": "H_BHP_BCS_DATA",
+      "available_notes": [],
+      "name_zh_en": "payment method",
+      "description_en": "detailed translation explanation"
     },
     {
       "seq": 1,
@@ -914,18 +914,6 @@
     },
     {
       "seq": 2,
-      "name_zh": "疾病史-有無得過下列疾病",
-      "name_en": "HIS_DIS",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：無；1：乳房良性相關疾病；\n2：乳癌；3：其他癌症",
-      "table": "H_BHP_BCS_DATA",
-      "available_notes": [],
-      "name_zh_en": "history-of-disease-have-you-ever-had-the-following-diseases",
-      "description_en": "0: No; 1: Benign breast disease related; 2: Breast cancer; 3: Other cancers"
-    },
-    {
-      "seq": 2,
       "name_zh": "身分證字號檢誤",
       "name_en": "ID_ROC",
       "type": "Char",
@@ -935,6 +923,18 @@
       "available_notes": [],
       "name_zh_en": "ID number validity check",
       "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
+    },
+    {
+      "seq": 2,
+      "name_zh": "疾病史-有無得過下列疾病",
+      "name_en": "HIS_DIS",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0：無；1：乳房良性相關疾病；\n2：乳癌；3：其他癌症",
+      "table": "H_BHP_BCS_DATA",
+      "available_notes": [],
+      "name_zh_en": "history-of-disease-have-you-ever-had-the-following-diseases",
+      "description_en": "0: No; 1: Benign breast disease related; 2: Breast cancer; 3: Other cancers"
     },
     {
       "seq": 3,
@@ -992,18 +992,6 @@
     },
     {
       "seq": 4,
-      "name_zh": "性別",
-      "name_en": "ID_S",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "1：男；2：女；9：不詳",
-      "table": "H_BHP_BCS_PD",
-      "available_notes": [],
-      "name_zh_en": "Sex",
-      "description_en": "1: male; 2: female; 9: unknown"
-    },
-    {
-      "seq": 4,
       "name_zh": "家族史-與您有血緣的家屬中，有無人得過癌症",
       "name_en": "FAM_CANCER",
       "type": "Char",
@@ -1013,6 +1001,18 @@
       "available_notes": [],
       "name_zh_en": "Family history: whether any blood relatives have had cancer",
       "description_en": "0: no; 1: yes"
+    },
+    {
+      "seq": 4,
+      "name_zh": "性別",
+      "name_en": "ID_S",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "1：男；2：女；9：不詳",
+      "table": "H_BHP_BCS_PD",
+      "available_notes": [],
+      "name_zh_en": "Sex",
+      "description_en": "1: male; 2: female; 9: unknown"
     },
     {
       "seq": 5,
@@ -1106,6 +1106,18 @@
     },
     {
       "seq": 8,
+      "name_zh": "醫療機構縣市鄉鎮市區代碼",
+      "name_en": "CITY",
+      "type": "Char",
+      "length": 4,
+      "description_zh": "代碼參照死因統計檔。",
+      "table": "H_BHP_BCS_UNIT",
+      "available_notes": [],
+      "name_zh_en": "medical_institution_county_city_township_code",
+      "description_en": "code referenced to cause of death statistics file."
+    },
+    {
+      "seq": 8,
       "name_zh": "家族史-祖母",
       "name_en": "FAM_GMA1",
       "type": "Num",
@@ -1121,30 +1133,6 @@
       ],
       "name_zh_en": "family history - grandmother",
       "description_en": "2024 year length 2, type is character"
-    },
-    {
-      "seq": 8,
-      "name_zh": "醫療機構縣市鄉鎮市區代碼",
-      "name_en": "CITY",
-      "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照死因統計檔。",
-      "table": "H_BHP_BCS_UNIT",
-      "available_notes": [],
-      "name_zh_en": "medical_institution_county_city_township_code",
-      "description_en": "code referenced to cause of death statistics file."
-    },
-    {
-      "seq": 9,
-      "name_zh": "醫療機構權屬別",
-      "name_en": "HOS",
-      "type": "Char",
-      "length": 2,
-      "description_zh": "代碼參照醫療機構現況檔。",
-      "table": "H_BHP_BCS_UNIT",
-      "available_notes": [],
-      "name_zh_en": "ownership category of medical facility",
-      "description_en": "Codes referenced from the current medical institution file."
     },
     {
       "seq": 9,
@@ -1163,6 +1151,18 @@
       ],
       "name_zh_en": "maternal grandmother's medical history",
       "description_en": "2024 year length 2, type is character"
+    },
+    {
+      "seq": 9,
+      "name_zh": "醫療機構權屬別",
+      "name_en": "HOS",
+      "type": "Char",
+      "length": 2,
+      "description_zh": "代碼參照醫療機構現況檔。",
+      "table": "H_BHP_BCS_UNIT",
+      "available_notes": [],
+      "name_zh_en": "ownership category of medical facility",
+      "description_en": "Codes referenced from the current medical institution file."
     },
     {
       "seq": 10,
