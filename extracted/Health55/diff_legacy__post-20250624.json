@@ -19,18 +19,6 @@
     },
     {
       "seq": 1,
-      "name_zh": "糞便潛血檢測流水號",
-      "name_en": "FOBTSERIAL",
-      "type": "Char",
-      "length": 8,
-      "description_zh": "",
-      "table": "H_BHP_CCS_FOBT",
-      "available_notes": [],
-      "name_zh_en": "Fecal occult blood test serial number",
-      "description_en": ""
-    },
-    {
-      "seq": 1,
       "name_zh": "大腸鏡檢查報告流水號",
       "name_en": "CUTSERIAL",
       "type": "Char",
@@ -39,6 +27,18 @@
       "table": "H_BHP_CCS_CUT",
       "available_notes": [],
       "name_zh_en": "Colonoscopy report serial number",
+      "description_en": ""
+    },
+    {
+      "seq": 1,
+      "name_zh": "糞便潛血檢測流水號",
+      "name_en": "FOBTSERIAL",
+      "type": "Char",
+      "length": 8,
+      "description_zh": "",
+      "table": "H_BHP_CCS_FOBT",
+      "available_notes": [],
+      "name_zh_en": "Fecal occult blood test serial number",
       "description_en": ""
     },
     {
@@ -55,6 +55,18 @@
     },
     {
       "seq": 2,
+      "name_zh": "糞便潛血檢測流水號",
+      "name_en": "FOBTSERIAL",
+      "type": "Char",
+      "length": 8,
+      "description_zh": "",
+      "table": "H_BHP_CCS_CONF",
+      "available_notes": [],
+      "name_zh_en": "Fecal occult blood test serial number",
+      "description_en": ""
+    },
+    {
+      "seq": 2,
       "name_zh": "大腸確診流水號",
       "name_en": "CONFIRMSERIAL",
       "type": "Char",
@@ -64,6 +76,18 @@
       "available_notes": [],
       "name_zh_en": "Colorectal confirmatory diagnosis serial number",
       "description_en": ""
+    },
+    {
+      "seq": 2,
+      "name_zh": "證件來源",
+      "name_en": "PASSPORT",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "1：身分證；2：護照",
+      "table": "H_BHP_CCS_PD",
+      "available_notes": [],
+      "name_zh_en": "document source",
+      "description_en": "1: national ID; 2: passport"
     },
     {
       "seq": 2,
@@ -82,42 +106,6 @@
       ],
       "name_zh_en": "payment method",
       "description_en": "1: Preventive health care;\n2: Non-preventive health care costs\n3: NHI medical benefits\n4: Other public budget subsidies\n5: Self-paid health examination\n9: Other\nFrom 1 August ROC 105 (2016), items 3, 4, 5 and 9 were added and item 2 was discontinued."
-    },
-    {
-      "seq": 2,
-      "name_zh": "糞便潛血檢測流水號",
-      "name_en": "FOBTSERIAL",
-      "type": "Char",
-      "length": 8,
-      "description_zh": "",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "Fecal occult blood test serial number",
-      "description_en": ""
-    },
-    {
-      "seq": 2,
-      "name_zh": "證件來源",
-      "name_en": "PASSPORT",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "1：身分證；2：護照",
-      "table": "H_BHP_CCS_PD",
-      "available_notes": [],
-      "name_zh_en": "document source",
-      "description_en": "1: national ID; 2: passport"
-    },
-    {
-      "seq": 3,
-      "name_zh": "身分證字號",
-      "name_en": "SICKID",
-      "type": "Char",
-      "length": 20,
-      "description_zh": "",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "National ID number",
-      "description_en": ""
     },
     {
       "seq": 3,
@@ -144,6 +132,18 @@
       "description_en": ""
     },
     {
+      "seq": 3,
+      "name_zh": "身分證字號",
+      "name_en": "SICKID",
+      "type": "Char",
+      "length": 20,
+      "description_zh": "",
+      "table": "H_BHP_CCS_CONF",
+      "available_notes": [],
+      "name_zh_en": "National ID number",
+      "description_en": ""
+    },
+    {
       "seq": 4,
       "name_zh": "身分證字號",
       "name_en": "SICKID",
@@ -154,6 +154,18 @@
       "available_notes": [],
       "name_zh_en": "National ID number",
       "description_en": "Encrypted. National ID number or alien residence permit number"
+    },
+    {
+      "seq": 5,
+      "name_zh": "居住地代碼",
+      "name_en": "LIVINGAREA",
+      "type": "Char",
+      "length": 4,
+      "description_zh": "詳譯碼說明\n99開頭為國外行政區",
+      "table": "H_BHP_CCS_PD",
+      "available_notes": [],
+      "name_zh_en": "Residence code",
+      "description_en": "See code table\nCodes starting with 99 are foreign administrative areas"
     },
     {
       "seq": 5,
@@ -181,18 +193,6 @@
     },
     {
       "seq": 5,
-      "name_zh": "居住地代碼",
-      "name_en": "LIVINGAREA",
-      "type": "Char",
-      "length": 4,
-      "description_zh": "詳譯碼說明\n99開頭為國外行政區",
-      "table": "H_BHP_CCS_PD",
-      "available_notes": [],
-      "name_zh_en": "Residence code",
-      "description_en": "See code table\nCodes starting with 99 are foreign administrative areas"
-    },
-    {
-      "seq": 5,
       "name_zh": "沒有接受確診理由",
       "name_en": "FOLLOWREASON",
       "type": "Char",
@@ -217,15 +217,15 @@
     },
     {
       "seq": 6,
-      "name_zh": "大腸鏡檢查日期",
-      "name_en": "CUTDATE",
+      "name_zh": "戶籍地代碼",
+      "name_en": "REGAREA",
       "type": "Char",
-      "length": 8,
-      "description_zh": "年4碼+月 2碼+日2碼西元年YYYYMMDD其他數值：不詳",
-      "table": "H_BHP_CCS_CUT",
+      "length": 4,
+      "description_zh": "詳譯碼說明\n9999：遷出國外",
+      "table": "H_BHP_CCS_PD",
       "available_notes": [],
-      "name_zh_en": "colonoscopy examination date",
-      "description_en": "year 4 digits + month 2 digits + day 2 digits in Western calendar YYYYMMDD; other values: unknown"
+      "name_zh_en": "household registration code",
+      "description_en": "detail translation explanation 9999: migration abroad"
     },
     {
       "seq": 6,
@@ -241,27 +241,27 @@
     },
     {
       "seq": 6,
-      "name_zh": "戶籍地代碼",
-      "name_en": "REGAREA",
+      "name_zh": "大腸鏡檢查日期",
+      "name_en": "CUTDATE",
       "type": "Char",
-      "length": 4,
-      "description_zh": "詳譯碼說明\n9999：遷出國外",
-      "table": "H_BHP_CCS_PD",
+      "length": 8,
+      "description_zh": "年4碼+月 2碼+日2碼西元年YYYYMMDD其他數值：不詳",
+      "table": "H_BHP_CCS_CUT",
       "available_notes": [],
-      "name_zh_en": "household registration code",
-      "description_en": "detail translation explanation 9999: migration abroad"
+      "name_zh_en": "colonoscopy examination date",
+      "description_en": "year 4 digits + month 2 digits + day 2 digits in Western calendar YYYYMMDD; other values: unknown"
     },
     {
       "seq": 7,
-      "name_zh": "確診醫療院所代碼",
-      "name_en": "CONFIRMUNIT",
+      "name_zh": "父母、兄弟姊妹、子女有無其他癌",
+      "name_en": "Q4_FAMILY",
       "type": "Char",
-      "length": 20,
-      "description_zh": "經加密處理，為辨別院所鍵值。",
-      "table": "H_BHP_CCS_CONF",
+      "length": 1,
+      "description_zh": "0：無；1：有；2：不知道",
+      "table": "H_BHP_CCS_FOBT",
       "available_notes": [],
-      "name_zh_en": "confirmed medical institution code",
-      "description_en": "encrypted value for hospital key."
+      "name_zh_en": "Whether parents, siblings or children have other cancer",
+      "description_en": "0: No; 1: Yes; 2: Don't know"
     },
     {
       "seq": 7,
@@ -277,6 +277,18 @@
     },
     {
       "seq": 7,
+      "name_zh": "確診醫療院所代碼",
+      "name_en": "CONFIRMUNIT",
+      "type": "Char",
+      "length": 20,
+      "description_zh": "經加密處理，為辨別院所鍵值。",
+      "table": "H_BHP_CCS_CONF",
+      "available_notes": [],
+      "name_zh_en": "confirmed medical institution code",
+      "description_en": "encrypted value for hospital key."
+    },
+    {
+      "seq": 7,
       "name_zh": "檢查方法-大腸鏡",
       "name_en": "CHECKMETHOD1",
       "type": "Char",
@@ -286,30 +298,6 @@
       "available_notes": [],
       "name_zh_en": "Examination method - colonoscopy",
       "description_en": "0: no; 1: yes"
-    },
-    {
-      "seq": 7,
-      "name_zh": "父母、兄弟姊妹、子女有無其他癌",
-      "name_en": "Q4_FAMILY",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：無；1：有；2：不知道",
-      "table": "H_BHP_CCS_FOBT",
-      "available_notes": [],
-      "name_zh_en": "Whether parents, siblings or children have other cancer",
-      "description_en": "0: No; 1: Yes; 2: Don't know"
-    },
-    {
-      "seq": 8,
-      "name_zh": "檢查醫療院所代碼",
-      "name_en": "CHECKUNIT",
-      "type": "Char",
-      "length": 20,
-      "description_zh": "經加密處理，為辨別院所鍵值。",
-      "table": "H_BHP_CCS_FOBT",
-      "available_notes": [],
-      "name_zh_en": "inpatient medical facility code",
-      "description_en": "encrypted value for hospital key."
     },
     {
       "seq": 8,
@@ -322,6 +310,18 @@
       "available_notes": [],
       "name_zh_en": "Examination method: sigmoidoscopy",
       "description_en": "0: no; 1: yes"
+    },
+    {
+      "seq": 8,
+      "name_zh": "檢查醫療院所代碼",
+      "name_en": "CHECKUNIT",
+      "type": "Char",
+      "length": 20,
+      "description_zh": "經加密處理，為辨別院所鍵值。",
+      "table": "H_BHP_CCS_FOBT",
+      "available_notes": [],
+      "name_zh_en": "inpatient medical facility code",
+      "description_en": "encrypted value for hospital key."
     },
     {
       "seq": 8,
@@ -349,6 +349,30 @@
     },
     {
       "seq": 9,
+      "name_zh": "門診日期",
+      "name_en": "CHECKDATE",
+      "type": "Char",
+      "length": 8,
+      "description_zh": "西元年YYYYMMDD",
+      "table": "H_BHP_CCS_FOBT",
+      "available_notes": [],
+      "name_zh_en": "Outpatient visit date",
+      "description_en": "year AD YYYYMMDD"
+    },
+    {
+      "seq": 9,
+      "name_zh": "檢查方法-大腸鋇劑攝影",
+      "name_en": "CHECKMETHOD3",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0：無；1：有",
+      "table": "H_BHP_CCS_CUT",
+      "available_notes": [],
+      "name_zh_en": "Examination method: barium enema",
+      "description_en": "0: no; 1: yes"
+    },
+    {
+      "seq": 9,
       "name_zh": "檢查方法",
       "name_en": "CONFIRMWAY",
       "type": "Char",
@@ -367,18 +391,6 @@
     },
     {
       "seq": 9,
-      "name_zh": "門診日期",
-      "name_en": "CHECKDATE",
-      "type": "Char",
-      "length": 8,
-      "description_zh": "西元年YYYYMMDD",
-      "table": "H_BHP_CCS_FOBT",
-      "available_notes": [],
-      "name_zh_en": "Outpatient visit date",
-      "description_en": "year AD YYYYMMDD"
-    },
-    {
-      "seq": 9,
       "name_zh": "身分證字號檢誤",
       "name_en": "SICKID_ROC",
       "type": "Char",
@@ -388,30 +400,6 @@
       "available_notes": [],
       "name_zh_en": "National ID number check error",
       "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
-    },
-    {
-      "seq": 9,
-      "name_zh": "檢查方法-大腸鋇劑攝影",
-      "name_en": "CHECKMETHOD3",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：無；1：有",
-      "table": "H_BHP_CCS_CUT",
-      "available_notes": [],
-      "name_zh_en": "Examination method: barium enema",
-      "description_en": "0: no; 1: yes"
-    },
-    {
-      "seq": 10,
-      "name_zh": "檢查方法-其他",
-      "name_en": "CHECKMETHOD4",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：無；1：有",
-      "table": "H_BHP_CCS_CUT",
-      "available_notes": [],
-      "name_zh_en": "Examination method - other",
-      "description_en": "0: no; 1: yes"
     },
     {
       "seq": 10,
@@ -424,6 +412,18 @@
       "available_notes": [],
       "name_zh_en": "Fecal occult blood test facility code",
       "description_en": "encrypted value for hospital key."
+    },
+    {
+      "seq": 10,
+      "name_zh": "檢查方法-其他",
+      "name_en": "CHECKMETHOD4",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0：無；1：有",
+      "table": "H_BHP_CCS_CUT",
+      "available_notes": [],
+      "name_zh_en": "Examination method - other",
+      "description_en": "0: no; 1: yes"
     },
     {
       "seq": 10,
@@ -463,15 +463,15 @@
     },
     {
       "seq": 12,
-      "name_zh": "癌症治療",
-      "name_en": "TREATMENT",
+      "name_zh": "檢查範圍",
+      "name_en": "CHECKSCOPE",
       "type": "Char",
-      "length": 1,
-      "description_zh": "0：無\n1：有\n其他數值：不詳",
-      "table": "H_BHP_CCS_CONF",
+      "length": 6,
+      "description_zh": "可複選。\n1：盲腸；2：升結腸；3：橫結腸；4：降結腸；5：乙狀結腸；6：直腸；7：其他\n其他數值：不詳",
+      "table": "H_BHP_CCS_CUT",
       "available_notes": [],
-      "name_zh_en": "Cancer treatment",
-      "description_en": "0: No\n1: Yes\nOther values: Unknown"
+      "name_zh_en": "Examination Scope",
+      "description_en": "Optional. 1: Appendicitis; 2: Ascending Colon; 3: Transverse Colon; 4: Descending Colon; 5: Sigmoid Colon; 6: Rectum; 7: Other; other values: Unclear"
     },
     {
       "seq": 12,
@@ -487,27 +487,15 @@
     },
     {
       "seq": 12,
-      "name_zh": "檢查範圍",
-      "name_en": "CHECKSCOPE",
+      "name_zh": "癌症治療",
+      "name_en": "TREATMENT",
       "type": "Char",
-      "length": 6,
-      "description_zh": "可複選。\n1：盲腸；2：升結腸；3：橫結腸；4：降結腸；5：乙狀結腸；6：直腸；7：其他\n其他數值：不詳",
-      "table": "H_BHP_CCS_CUT",
+      "length": 1,
+      "description_zh": "0：無\n1：有\n其他數值：不詳",
+      "table": "H_BHP_CCS_CONF",
       "available_notes": [],
-      "name_zh_en": "Examination Scope",
-      "description_en": "Optional. 1: Appendicitis; 2: Ascending Colon; 3: Transverse Colon; 4: Descending Colon; 5: Sigmoid Colon; 6: Rectum; 7: Other; other values: Unclear"
-    },
-    {
-      "seq": 13,
-      "name_zh": "檢驗結果數值",
-      "name_en": "FOBTRESULTNUM",
-      "type": "Char",
-      "length": 5,
-      "description_zh": "",
-      "table": "H_BHP_CCS_FOBT",
-      "available_notes": [],
-      "name_zh_en": "Test result value",
-      "description_en": ""
+      "name_zh_en": "Cancer treatment",
+      "description_en": "0: No\n1: Yes\nOther values: Unknown"
     },
     {
       "seq": 13,
@@ -523,6 +511,18 @@
     },
     {
       "seq": 13,
+      "name_zh": "檢驗結果數值",
+      "name_en": "FOBTRESULTNUM",
+      "type": "Char",
+      "length": 5,
+      "description_zh": "",
+      "table": "H_BHP_CCS_FOBT",
+      "available_notes": [],
+      "name_zh_en": "Test result value",
+      "description_en": ""
+    },
+    {
+      "seq": 13,
       "name_zh": "未做癌症治療的原因",
       "name_en": "TREATMENTREASON",
       "type": "Char",
@@ -532,6 +532,18 @@
       "available_notes": [],
       "name_zh_en": "Reason cancer treatment was not given",
       "description_en": "not provided"
+    },
+    {
+      "seq": 14,
+      "name_zh": "癌症治療醫院代碼",
+      "name_en": "TREATMENTUNIT",
+      "type": "Char",
+      "length": 20,
+      "description_zh": "經加密處理，為辨別院所鍵值。",
+      "table": "H_BHP_CCS_CONF",
+      "available_notes": [],
+      "name_zh_en": "cancer treatment hospital code",
+      "description_en": "encrypted value for hospital key."
     },
     {
       "seq": 14,
@@ -564,16 +576,22 @@
       "description_en": ""
     },
     {
-      "seq": 14,
-      "name_zh": "癌症治療醫院代碼",
-      "name_en": "TREATMENTUNIT",
+      "seq": 15,
+      "name_zh": "其他定量試劑商品名稱",
+      "name_en": "FOBTTESTNAME",
       "type": "Char",
-      "length": 20,
-      "description_zh": "經加密處理，為辨別院所鍵值。",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "cancer treatment hospital code",
-      "description_en": "encrypted value for hospital key."
+      "length": 30,
+      "description_zh": "112年起無",
+      "table": "H_BHP_CCS_FOBT",
+      "available_notes": [
+        {
+          "roc_year": 112,
+          "ad_year": 2023,
+          "marker": "起"
+        }
+      ],
+      "name_zh_en": "Other quantitative reagent brand name",
+      "description_en": "None from ROC year 112 (AD 2023) onward."
     },
     {
       "seq": 15,
@@ -606,24 +624,6 @@
       "description_en": "starting from 112 year"
     },
     {
-      "seq": 15,
-      "name_zh": "其他定量試劑商品名稱",
-      "name_en": "FOBTTESTNAME",
-      "type": "Char",
-      "length": 30,
-      "description_zh": "112年起無",
-      "table": "H_BHP_CCS_FOBT",
-      "available_notes": [
-        {
-          "roc_year": 112,
-          "ad_year": 2023,
-          "marker": "起"
-        }
-      ],
-      "name_zh_en": "Other quantitative reagent brand name",
-      "description_en": "None from ROC year 112 (AD 2023) onward."
-    },
-    {
       "seq": 16,
       "name_zh": "身分證字號檢誤",
       "name_en": "SICKID_ROC",
@@ -634,18 +634,6 @@
       "available_notes": [],
       "name_zh_en": "National ID number check error",
       "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
-    },
-    {
-      "seq": 16,
-      "name_zh": "性別",
-      "name_en": "SICKID_S",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "1：男；2：女；9：不詳",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "Sex",
-      "description_en": "1: male; 2: female; 9: unknown"
     },
     {
       "seq": 16,
@@ -666,16 +654,28 @@
       "description_en": "Multiple selections allowed.\n1: Cecum; 2: Ascending colon; 3: Transverse colon; 4: Descending colon; 5: Sigmoid colon; 6: Rectum; 7: Other\nOther values: Unknown; not available from ROC 112 (2023)"
     },
     {
-      "seq": 17,
-      "name_zh": "確診醫療院所權屬別",
-      "name_en": "CONFIRMUNIT_HOS",
+      "seq": 16,
+      "name_zh": "性別",
+      "name_en": "SICKID_S",
       "type": "Char",
-      "length": 2,
-      "description_zh": "代碼參照醫療機構現況檔。",
+      "length": 1,
+      "description_zh": "1：男；2：女；9：不詳",
       "table": "H_BHP_CCS_CONF",
       "available_notes": [],
-      "name_zh_en": "Ownership type of confirmatory diagnosis facility",
-      "description_en": "Codes referenced from the current medical institution file."
+      "name_zh_en": "Sex",
+      "description_en": "1: male; 2: female; 9: unknown"
+    },
+    {
+      "seq": 17,
+      "name_zh": "性別",
+      "name_en": "SICKID_S",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "1：男；2：女；9：不詳",
+      "table": "H_BHP_CCS_FOBT",
+      "available_notes": [],
+      "name_zh_en": "Sex",
+      "description_en": "1: male; 2: female; 9: unknown"
     },
     {
       "seq": 17,
@@ -691,15 +691,27 @@
     },
     {
       "seq": 17,
-      "name_zh": "性別",
-      "name_en": "SICKID_S",
+      "name_zh": "確診醫療院所權屬別",
+      "name_en": "CONFIRMUNIT_HOS",
       "type": "Char",
-      "length": 1,
-      "description_zh": "1：男；2：女；9：不詳",
-      "table": "H_BHP_CCS_FOBT",
+      "length": 2,
+      "description_zh": "代碼參照醫療機構現況檔。",
+      "table": "H_BHP_CCS_CONF",
       "available_notes": [],
-      "name_zh_en": "Sex",
-      "description_en": "1: male; 2: female; 9: unknown"
+      "name_zh_en": "Ownership type of confirmatory diagnosis facility",
+      "description_en": "Codes referenced from the current medical institution file."
+    },
+    {
+      "seq": 18,
+      "name_zh": "確診醫療院所縣市",
+      "name_en": "CONFIRMUNIT_CITY",
+      "type": "Char",
+      "length": 4,
+      "description_zh": "代碼參照醫療機構現況檔。",
+      "table": "H_BHP_CCS_CONF",
+      "available_notes": [],
+      "name_zh_en": "County/city of confirmatory diagnosis facility",
+      "description_en": "Codes referenced from the current medical institution file."
     },
     {
       "seq": 18,
@@ -726,18 +738,6 @@
       "description_en": "Code Referenced from Basic Medical Institution Data File."
     },
     {
-      "seq": 18,
-      "name_zh": "確診醫療院所縣市",
-      "name_en": "CONFIRMUNIT_CITY",
-      "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照醫療機構現況檔。",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "County/city of confirmatory diagnosis facility",
-      "description_en": "Codes referenced from the current medical institution file."
-    },
-    {
       "seq": 19,
       "name_zh": "癌症治療醫院權屬別",
       "name_en": "TREATMENTUNIT_HOS",
@@ -760,6 +760,18 @@
       "available_notes": [],
       "name_zh_en": "County/city of examining healthcare facility",
       "description_en": "Code Referenced from Basic Medical Institution Data File."
+    },
+    {
+      "seq": 20,
+      "name_zh": "癌症治療醫院縣市",
+      "name_en": "TREATMENTUNIT_CITY",
+      "type": "Char",
+      "length": 4,
+      "description_zh": "代碼參照醫療機構現況檔。",
+      "table": "H_BHP_CCS_CONF",
+      "available_notes": [],
+      "name_zh_en": "County/city of cancer treatment hospital",
+      "description_en": "Codes referenced from the current medical institution file."
     },
     {
       "seq": 20,
@@ -790,18 +802,6 @@
       ],
       "name_zh_en": "polyp removal pathological report indicates adenoma whether it is severe dysplasia",
       "description_en": "1: Yes; 2: No; 3: Uncertain;\nOther values: Unknown\nNone from ROC 112 (2023)"
-    },
-    {
-      "seq": 20,
-      "name_zh": "癌症治療醫院縣市",
-      "name_en": "TREATMENTUNIT_CITY",
-      "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照醫療機構現況檔。",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "County/city of cancer treatment hospital",
-      "description_en": "Codes referenced from the current medical institution file."
     },
     {
       "seq": 21,
@@ -885,6 +885,18 @@
   "removed": [
     {
       "seq": 1,
+      "name_zh": "大腸鏡檢查報告流水號",
+      "name_en": "CUT_SEQ",
+      "type": "Char",
+      "length": 6,
+      "description_zh": "",
+      "table": "H_BHP_CCS_CUT",
+      "available_notes": [],
+      "name_zh_en": "Colonoscopy report serial number",
+      "description_en": ""
+    },
+    {
+      "seq": 1,
       "name_zh": "身分證字號",
       "name_en": "ID",
       "type": "Char",
@@ -918,42 +930,6 @@
       "available_notes": [],
       "name_zh_en": "National ID number",
       "description_en": "Encrypted. National ID number or alien residence permit number"
-    },
-    {
-      "seq": 1,
-      "name_zh": "大腸鏡檢查報告流水號",
-      "name_en": "CUT_SEQ",
-      "type": "Char",
-      "length": 6,
-      "description_zh": "",
-      "table": "H_BHP_CCS_CUT",
-      "available_notes": [],
-      "name_zh_en": "Colonoscopy report serial number",
-      "description_en": ""
-    },
-    {
-      "seq": 2,
-      "name_zh": "糞便潛血檢測流水號",
-      "name_en": "FOBT_SEQ",
-      "type": "Char",
-      "length": 8,
-      "description_zh": "",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "Fecal occult blood test serial number",
-      "description_en": ""
-    },
-    {
-      "seq": 2,
-      "name_zh": "大腸確診流水號",
-      "name_en": "CONF_SEQ",
-      "type": "Char",
-      "length": 7,
-      "description_zh": "",
-      "table": "H_BHP_CCS_CUT",
-      "available_notes": [],
-      "name_zh_en": "Colorectal confirmatory diagnosis serial number",
-      "description_en": ""
     },
     {
       "seq": 2,
@@ -969,6 +945,18 @@
     },
     {
       "seq": 2,
+      "name_zh": "糞便潛血檢測流水號",
+      "name_en": "FOBT_SEQ",
+      "type": "Char",
+      "length": 8,
+      "description_zh": "",
+      "table": "H_BHP_CCS_CONF",
+      "available_notes": [],
+      "name_zh_en": "Fecal occult blood test serial number",
+      "description_en": ""
+    },
+    {
+      "seq": 2,
       "name_zh": "身分證字號檢誤",
       "name_en": "ID_ROC",
       "type": "Char",
@@ -980,40 +968,16 @@
       "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
     },
     {
-      "seq": 3,
-      "name_zh": "身分證字號",
-      "name_en": "ID",
+      "seq": 2,
+      "name_zh": "大腸確診流水號",
+      "name_en": "CONF_SEQ",
       "type": "Char",
-      "length": 12,
-      "description_zh": "",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "National ID number",
-      "description_en": ""
-    },
-    {
-      "seq": 3,
-      "name_zh": "糞便潛血檢測流水號",
-      "name_en": "FOBT_SEQ",
-      "type": "Char",
-      "length": 8,
+      "length": 7,
       "description_zh": "",
       "table": "H_BHP_CCS_CUT",
       "available_notes": [],
-      "name_zh_en": "Fecal occult blood test serial number",
+      "name_zh_en": "Colorectal confirmatory diagnosis serial number",
       "description_en": ""
-    },
-    {
-      "seq": 3,
-      "name_zh": "身分證字號檢誤",
-      "name_en": "ID_ROC",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：身分證字號符合編碼原則；\n1：不符合",
-      "table": "H_BHP_CCS_FOBT",
-      "available_notes": [],
-      "name_zh_en": "National ID number check error",
-      "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
     },
     {
       "seq": 3,
@@ -1028,6 +992,54 @@
       "description_en": "1: national ID; 2: passport"
     },
     {
+      "seq": 3,
+      "name_zh": "糞便潛血檢測流水號",
+      "name_en": "FOBT_SEQ",
+      "type": "Char",
+      "length": 8,
+      "description_zh": "",
+      "table": "H_BHP_CCS_CUT",
+      "available_notes": [],
+      "name_zh_en": "Fecal occult blood test serial number",
+      "description_en": ""
+    },
+    {
+      "seq": 3,
+      "name_zh": "身分證字號",
+      "name_en": "ID",
+      "type": "Char",
+      "length": 12,
+      "description_zh": "",
+      "table": "H_BHP_CCS_CONF",
+      "available_notes": [],
+      "name_zh_en": "National ID number",
+      "description_en": ""
+    },
+    {
+      "seq": 3,
+      "name_zh": "身分證字號檢誤",
+      "name_en": "ID_ROC",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0：身分證字號符合編碼原則；\n1：不符合",
+      "table": "H_BHP_CCS_FOBT",
+      "available_notes": [],
+      "name_zh_en": "National ID number check error",
+      "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
+    },
+    {
+      "seq": 4,
+      "name_zh": "身分證字號",
+      "name_en": "ID",
+      "type": "Char",
+      "length": 12,
+      "description_zh": "經加密處理。國民身分證統一編號，或外籍居留證號碼",
+      "table": "H_BHP_CCS_CUT",
+      "available_notes": [],
+      "name_zh_en": "National ID number",
+      "description_en": "Encrypted. National ID number or alien residence permit number"
+    },
+    {
       "seq": 4,
       "name_zh": "性別",
       "name_en": "ID_S",
@@ -1064,16 +1076,28 @@
       "description_en": ""
     },
     {
-      "seq": 4,
-      "name_zh": "身分證字號",
-      "name_en": "ID",
+      "seq": 5,
+      "name_zh": "身分證字號檢誤",
+      "name_en": "ID_ROC",
       "type": "Char",
-      "length": 12,
-      "description_zh": "經加密處理。國民身分證統一編號，或外籍居留證號碼",
+      "length": 1,
+      "description_zh": "0：身分證字號符合編碼原則；\n1：不符合",
       "table": "H_BHP_CCS_CUT",
       "available_notes": [],
-      "name_zh_en": "National ID number",
-      "description_en": "Encrypted. National ID number or alien residence permit number"
+      "name_zh_en": "National ID number check error",
+      "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
+    },
+    {
+      "seq": 5,
+      "name_zh": "性別",
+      "name_en": "ID_S",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "1：男；2：女；9：不詳",
+      "table": "H_BHP_CCS_CONF",
+      "available_notes": [],
+      "name_zh_en": "Sex",
+      "description_en": "1: male; 2: female; 9: unknown"
     },
     {
       "seq": 5,
@@ -1092,30 +1116,6 @@
       ],
       "name_zh_en": "payment method",
       "description_en": "1: Preventive health care;\n2: Non-preventive health care costs\n3: NHI medical benefits\n4: Other public budget subsidies\n5: Self-paid health examination\n9: Other\nFrom 1 August ROC 105 (2016), items 3, 4, 5 and 9 were added and item 2 was discontinued."
-    },
-    {
-      "seq": 5,
-      "name_zh": "性別",
-      "name_en": "ID_S",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "1：男；2：女；9：不詳",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "Sex",
-      "description_en": "1: male; 2: female; 9: unknown"
-    },
-    {
-      "seq": 5,
-      "name_zh": "身分證字號檢誤",
-      "name_en": "ID_ROC",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：身分證字號符合編碼原則；\n1：不符合",
-      "table": "H_BHP_CCS_CUT",
-      "available_notes": [],
-      "name_zh_en": "National ID number check error",
-      "description_en": "0: National ID number conforms to coding rules; 1: Does not conform"
     },
     {
       "seq": 6,
@@ -1143,15 +1143,15 @@
     },
     {
       "seq": 7,
-      "name_zh": "沒有接受確診理由",
-      "name_en": "F_REASON",
+      "name_zh": "父母、兄弟姊妹、子女有無大腸癌",
+      "name_en": "FAMILY_1",
       "type": "Char",
       "length": 1,
-      "description_zh": "1：無法聯繫\n2：出國\n3：搬家\n4：死亡\n5：拒做\n6：其他",
-      "table": "H_BHP_CCS_CONF",
+      "description_zh": "0：無；1：有；2：不知道",
+      "table": "H_BHP_CCS_FOBT",
       "available_notes": [],
-      "name_zh_en": "no confirmed diagnosis reason",
-      "description_en": "1: Unreachable; 2: Abroad; 3: Moved; 4: Deceased; 5: Refused; 6: Other"
+      "name_zh_en": "Whether parents, siblings or children have colorectal cancer",
+      "description_en": "0: No; 1: Yes; 2: Don't know"
     },
     {
       "seq": 7,
@@ -1167,15 +1167,15 @@
     },
     {
       "seq": 7,
-      "name_zh": "父母、兄弟姊妹、子女有無大腸癌",
-      "name_en": "FAMILY_1",
+      "name_zh": "沒有接受確診理由",
+      "name_en": "F_REASON",
       "type": "Char",
       "length": 1,
-      "description_zh": "0：無；1：有；2：不知道",
-      "table": "H_BHP_CCS_FOBT",
+      "description_zh": "1：無法聯繫\n2：出國\n3：搬家\n4：死亡\n5：拒做\n6：其他",
+      "table": "H_BHP_CCS_CONF",
       "available_notes": [],
-      "name_zh_en": "Whether parents, siblings or children have colorectal cancer",
-      "description_en": "0: No; 1: Yes; 2: Don't know"
+      "name_zh_en": "no confirmed diagnosis reason",
+      "description_en": "1: Unreachable; 2: Abroad; 3: Moved; 4: Deceased; 5: Refused; 6: Other"
     },
     {
       "seq": 7,
@@ -1188,30 +1188,6 @@
       "available_notes": [],
       "name_zh_en": "Colonoscopy healthcare facility code",
       "description_en": "encrypted value for hospital key."
-    },
-    {
-      "seq": 8,
-      "name_zh": "沒有接受確診理由-其他敘述",
-      "name_en": "F_MEMO",
-      "type": "Char",
-      "length": 100,
-      "description_zh": "不提供",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "Reason for not receiving confirmed diagnosis: other, description",
-      "description_en": "not provided"
-    },
-    {
-      "seq": 8,
-      "name_zh": "大腸鏡檢查醫療院所縣市",
-      "name_en": "CUT_CITY",
-      "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照醫療機構現況檔。",
-      "table": "H_BHP_CCS_CUT",
-      "available_notes": [],
-      "name_zh_en": "county of colorectal endoscopy medical institution",
-      "description_en": "Codes referenced from the current medical institution file."
     },
     {
       "seq": 8,
@@ -1238,6 +1214,30 @@
       "description_en": "detail translation explanation 9999: migration abroad"
     },
     {
+      "seq": 8,
+      "name_zh": "大腸鏡檢查醫療院所縣市",
+      "name_en": "CUT_CITY",
+      "type": "Char",
+      "length": 4,
+      "description_zh": "代碼參照醫療機構現況檔。",
+      "table": "H_BHP_CCS_CUT",
+      "available_notes": [],
+      "name_zh_en": "county of colorectal endoscopy medical institution",
+      "description_en": "Codes referenced from the current medical institution file."
+    },
+    {
+      "seq": 8,
+      "name_zh": "沒有接受確診理由-其他敘述",
+      "name_en": "F_MEMO",
+      "type": "Char",
+      "length": 100,
+      "description_zh": "不提供",
+      "table": "H_BHP_CCS_CONF",
+      "available_notes": [],
+      "name_zh_en": "Reason for not receiving confirmed diagnosis: other, description",
+      "description_en": "not provided"
+    },
+    {
       "seq": 9,
       "name_zh": "原住民",
       "name_en": "NATIVE",
@@ -1248,6 +1248,18 @@
       "available_notes": [],
       "name_zh_en": "Indigenous",
       "description_en": "1: yes; 2: no"
+    },
+    {
+      "seq": 9,
+      "name_zh": "檢查醫療院所代碼",
+      "name_en": "CHECK_UNIT",
+      "type": "Char",
+      "length": 9,
+      "description_zh": "經加密處理，為辨別院所鍵值。",
+      "table": "H_BHP_CCS_FOBT",
+      "available_notes": [],
+      "name_zh_en": "inpatient medical facility code",
+      "description_en": "encrypted value for hospital key."
     },
     {
       "seq": 9,
@@ -1274,28 +1286,16 @@
       "description_en": "encrypted value for hospital key."
     },
     {
-      "seq": 9,
-      "name_zh": "檢查醫療院所代碼",
-      "name_en": "CHECK_UNIT",
+      "seq": 10,
+      "name_zh": "檢查醫療院所縣市",
+      "name_en": "CHECK_CITY",
       "type": "Char",
-      "length": 9,
-      "description_zh": "經加密處理，為辨別院所鍵值。",
+      "length": 4,
+      "description_zh": "代碼參照醫事機構基本資料檔。",
       "table": "H_BHP_CCS_FOBT",
       "available_notes": [],
-      "name_zh_en": "inpatient medical facility code",
-      "description_en": "encrypted value for hospital key."
-    },
-    {
-      "seq": 10,
-      "name_zh": "大腸鏡檢查日期",
-      "name_en": "CUT_DATE",
-      "type": "Char",
-      "length": 8,
-      "description_zh": "年4碼+月 2碼+日2碼西元年YYYYMMDD其他數值：不詳",
-      "table": "H_BHP_CCS_CUT",
-      "available_notes": [],
-      "name_zh_en": "colonoscopy examination date",
-      "description_en": "year 4 digits + month 2 digits + day 2 digits in Western calendar YYYYMMDD; other values: unknown"
+      "name_zh_en": "County/city of examining healthcare facility",
+      "description_en": "Code Referenced from Basic Medical Institution Data File."
     },
     {
       "seq": 10,
@@ -1311,27 +1311,27 @@
     },
     {
       "seq": 10,
-      "name_zh": "檢查醫療院所縣市",
-      "name_en": "CHECK_CITY",
+      "name_zh": "大腸鏡檢查日期",
+      "name_en": "CUT_DATE",
       "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照醫事機構基本資料檔。",
-      "table": "H_BHP_CCS_FOBT",
+      "length": 8,
+      "description_zh": "年4碼+月 2碼+日2碼西元年YYYYMMDD其他數值：不詳",
+      "table": "H_BHP_CCS_CUT",
       "available_notes": [],
-      "name_zh_en": "County/city of examining healthcare facility",
-      "description_en": "Code Referenced from Basic Medical Institution Data File."
+      "name_zh_en": "colonoscopy examination date",
+      "description_en": "year 4 digits + month 2 digits + day 2 digits in Western calendar YYYYMMDD; other values: unknown"
     },
     {
       "seq": 11,
-      "name_zh": "檢查醫療院所權屬別",
-      "name_en": "CHECK_HOS",
+      "name_zh": "確診醫療院所權屬別",
+      "name_en": "CONF_HOS",
       "type": "Char",
       "length": 2,
-      "description_zh": "代碼參照醫事機構基本資料檔。",
-      "table": "H_BHP_CCS_FOBT",
+      "description_zh": "代碼參照醫療機構現況檔。",
+      "table": "H_BHP_CCS_CONF",
       "available_notes": [],
-      "name_zh_en": "institutional ownership of examination medical facility",
-      "description_en": "Code Referenced from Basic Medical Institution Data File."
+      "name_zh_en": "Ownership type of confirmatory diagnosis facility",
+      "description_en": "Codes referenced from the current medical institution file."
     },
     {
       "seq": 11,
@@ -1347,27 +1347,15 @@
     },
     {
       "seq": 11,
-      "name_zh": "確診醫療院所權屬別",
-      "name_en": "CONF_HOS",
+      "name_zh": "檢查醫療院所權屬別",
+      "name_en": "CHECK_HOS",
       "type": "Char",
       "length": 2,
-      "description_zh": "代碼參照醫療機構現況檔。",
-      "table": "H_BHP_CCS_CONF",
+      "description_zh": "代碼參照醫事機構基本資料檔。",
+      "table": "H_BHP_CCS_FOBT",
       "available_notes": [],
-      "name_zh_en": "Ownership type of confirmatory diagnosis facility",
-      "description_en": "Codes referenced from the current medical institution file."
-    },
-    {
-      "seq": 12,
-      "name_zh": "檢查方法-乙狀結腸鏡",
-      "name_en": "CHECK_M_2",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：無；1：有",
-      "table": "H_BHP_CCS_CUT",
-      "available_notes": [],
-      "name_zh_en": "Examination method: sigmoidoscopy",
-      "description_en": "0: no; 1: yes"
+      "name_zh_en": "institutional ownership of examination medical facility",
+      "description_en": "Code Referenced from Basic Medical Institution Data File."
     },
     {
       "seq": 12,
@@ -1392,6 +1380,18 @@
       "available_notes": [],
       "name_zh_en": "Outpatient visit date",
       "description_en": "year AD YYYYMMDD"
+    },
+    {
+      "seq": 12,
+      "name_zh": "檢查方法-乙狀結腸鏡",
+      "name_en": "CHECK_M_2",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0：無；1：有",
+      "table": "H_BHP_CCS_CUT",
+      "available_notes": [],
+      "name_zh_en": "Examination method: sigmoidoscopy",
+      "description_en": "0: no; 1: yes"
     },
     {
       "seq": 13,
@@ -1437,18 +1437,6 @@
     },
     {
       "seq": 14,
-      "name_zh": "檢查方法-其他",
-      "name_en": "CHECK_M_4",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：無；1：有",
-      "table": "H_BHP_CCS_CUT",
-      "available_notes": [],
-      "name_zh_en": "Examination method - other",
-      "description_en": "0: no; 1: yes"
-    },
-    {
-      "seq": 14,
       "name_zh": "診斷結果",
       "name_en": "CONF_RESULT",
       "type": "Char",
@@ -1458,6 +1446,18 @@
       "available_notes": [],
       "name_zh_en": "result of diagnosis",
       "description_en": "0：normal 1：hemorrhoids 2：ulcerative colitis 3：polyps 4：colorectal cancer 5、9：other"
+    },
+    {
+      "seq": 14,
+      "name_zh": "檢查方法-其他",
+      "name_en": "CHECK_M_4",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0：無；1：有",
+      "table": "H_BHP_CCS_CUT",
+      "available_notes": [],
+      "name_zh_en": "Examination method - other",
+      "description_en": "0: no; 1: yes"
     },
     {
       "seq": 14,
@@ -1473,18 +1473,6 @@
     },
     {
       "seq": 15,
-      "name_zh": "糞便潛血檢驗機構權屬別",
-      "name_en": "FOBT_HOS",
-      "type": "Char",
-      "length": 2,
-      "description_zh": "代碼參照醫事機構基本資料檔。",
-      "table": "H_BHP_CCS_FOBT",
-      "available_notes": [],
-      "name_zh_en": "Ownership type of fecal occult blood test facility",
-      "description_en": "Code Referenced from Basic Medical Institution Data File."
-    },
-    {
-      "seq": 15,
       "name_zh": "檢查方法-其他之敘述",
       "name_en": "CHECK_M_O",
       "type": "Char",
@@ -1494,6 +1482,18 @@
       "available_notes": [],
       "name_zh_en": "Examination method: other, description",
       "description_en": ""
+    },
+    {
+      "seq": 15,
+      "name_zh": "糞便潛血檢驗機構權屬別",
+      "name_en": "FOBT_HOS",
+      "type": "Char",
+      "length": 2,
+      "description_zh": "代碼參照醫事機構基本資料檔。",
+      "table": "H_BHP_CCS_FOBT",
+      "available_notes": [],
+      "name_zh_en": "Ownership type of fecal occult blood test facility",
+      "description_en": "Code Referenced from Basic Medical Institution Data File."
     },
     {
       "seq": 16,
@@ -1509,18 +1509,6 @@
     },
     {
       "seq": 16,
-      "name_zh": "癌症治療",
-      "name_en": "TREAT",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：無\n1：有\n其他數值：不詳",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "Cancer treatment",
-      "description_en": "0: No\n1: Yes\nOther values: Unknown"
-    },
-    {
-      "seq": 16,
       "name_zh": "檢查範圍",
       "name_en": "CHECK_SCOPE",
       "type": "Char",
@@ -1532,16 +1520,16 @@
       "description_en": "Optional. 1: Appendicitis; 2: Ascending Colon; 3: Transverse Colon; 4: Descending Colon; 5: Sigmoid Colon; 6: Rectum; 7: Other; other values: Unclear"
     },
     {
-      "seq": 17,
-      "name_zh": "診斷結果",
-      "name_en": "CUT_RESULT",
+      "seq": 16,
+      "name_zh": "癌症治療",
+      "name_en": "TREAT",
       "type": "Char",
       "length": 1,
-      "description_zh": "0：正常 1：痔瘡；2：潰瘍性大腸炎；3：瘜肉；4：大腸癌；5：其他",
-      "table": "H_BHP_CCS_CUT",
+      "description_zh": "0：無\n1：有\n其他數值：不詳",
+      "table": "H_BHP_CCS_CONF",
       "available_notes": [],
-      "name_zh_en": "result of diagnosis",
-      "description_en": "0: normal 1: hemorrhoids; 2: ulcerative colitis; 3: polyp; 4: colorectal cancer; 5: other"
+      "name_zh_en": "Cancer treatment",
+      "description_en": "0: No\n1: Yes\nOther values: Unknown"
     },
     {
       "seq": 17,
@@ -1568,6 +1556,18 @@
       "description_en": ""
     },
     {
+      "seq": 17,
+      "name_zh": "診斷結果",
+      "name_en": "CUT_RESULT",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0：正常 1：痔瘡；2：潰瘍性大腸炎；3：瘜肉；4：大腸癌；5：其他",
+      "table": "H_BHP_CCS_CUT",
+      "available_notes": [],
+      "name_zh_en": "result of diagnosis",
+      "description_en": "0: normal 1: hemorrhoids; 2: ulcerative colitis; 3: polyp; 4: colorectal cancer; 5: other"
+    },
+    {
       "seq": 18,
       "name_zh": "瘜肉數目",
       "name_en": "PLUG_NUM",
@@ -1577,6 +1577,18 @@
       "table": "H_BHP_CCS_CUT",
       "available_notes": [],
       "name_zh_en": "Number of polyps",
+      "description_en": ""
+    },
+    {
+      "seq": 18,
+      "name_zh": "檢驗結果數值",
+      "name_en": "FOBT_NUM",
+      "type": "Char",
+      "length": 5,
+      "description_zh": "",
+      "table": "H_BHP_CCS_FOBT",
+      "available_notes": [],
+      "name_zh_en": "Test result value",
       "description_en": ""
     },
     {
@@ -1592,16 +1604,16 @@
       "description_en": "encrypted value for hospital key."
     },
     {
-      "seq": 18,
-      "name_zh": "檢驗結果數值",
-      "name_en": "FOBT_NUM",
+      "seq": 19,
+      "name_zh": "癌症治療醫院縣市",
+      "name_en": "TREAT_CITY",
       "type": "Char",
-      "length": 5,
-      "description_zh": "",
-      "table": "H_BHP_CCS_FOBT",
+      "length": 4,
+      "description_zh": "代碼參照醫療機構現況檔。",
+      "table": "H_BHP_CCS_CONF",
       "available_notes": [],
-      "name_zh_en": "Test result value",
-      "description_en": ""
+      "name_zh_en": "County/city of cancer treatment hospital",
+      "description_en": "Codes referenced from the current medical institution file."
     },
     {
       "seq": 19,
@@ -1620,18 +1632,6 @@
       ],
       "name_zh_en": "quantitative reagent product name",
       "description_en": "0: Eiken\n1: Kyowa (1st-generation\nHM-JACK)\n2: Other (discontinued from 1 August ROC 105 (2016))\n3: Kyowa (2nd-generation\nHM-JACKarc)"
-    },
-    {
-      "seq": 19,
-      "name_zh": "癌症治療醫院縣市",
-      "name_en": "TREAT_CITY",
-      "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照醫療機構現況檔。",
-      "table": "H_BHP_CCS_CONF",
-      "available_notes": [],
-      "name_zh_en": "County/city of cancer treatment hospital",
-      "description_en": "Codes referenced from the current medical institution file."
     },
     {
       "seq": 19,
