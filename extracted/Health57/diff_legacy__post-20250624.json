@@ -31,6 +31,18 @@
     },
     {
       "seq": 1,
+      "name_zh": "身分證字號",
+      "name_en": "SICKID",
+      "type": "Char",
+      "length": 20,
+      "description_zh": "經加密處理。身分證字號或外籍居留證號碼(如無居留證號碼為護照號碼)。",
+      "table": "H_BHP_OMS_PD",
+      "available_notes": [],
+      "name_zh_en": "National ID number",
+      "description_en": "encrypted. identity number or foreign resident permit number (if no resident permit number, passport number)."
+    },
+    {
+      "seq": 1,
       "name_zh": "篩檢流水號",
       "name_en": "ORALSERIAL",
       "type": "Char",
@@ -42,16 +54,16 @@
       "description_en": ""
     },
     {
-      "seq": 1,
-      "name_zh": "身分證字號",
-      "name_en": "SICKID",
+      "seq": 2,
+      "name_zh": "篩檢流水號",
+      "name_en": "ORALSERIAL",
       "type": "Char",
-      "length": 20,
-      "description_zh": "經加密處理。身分證字號或外籍居留證號碼(如無居留證號碼為護照號碼)。",
-      "table": "H_BHP_OMS_PD",
+      "length": 8,
+      "description_zh": "",
+      "table": "H_BHP_OMS_CONFIRM",
       "available_notes": [],
-      "name_zh_en": "National ID number",
-      "description_en": "encrypted. identity number or foreign resident permit number (if no resident permit number, passport number)."
+      "name_zh_en": "Screening serial number",
+      "description_en": ""
     },
     {
       "seq": 2,
@@ -90,28 +102,16 @@
       "description_en": ""
     },
     {
-      "seq": 2,
-      "name_zh": "篩檢流水號",
-      "name_en": "ORALSERIAL",
+      "seq": 3,
+      "name_zh": "身分證字號",
+      "name_en": "SICKID",
       "type": "Char",
-      "length": 8,
-      "description_zh": "",
+      "length": 20,
+      "description_zh": "經加密處理。身分證字號或外籍居留證號碼(如無居留證號碼為護照號碼)。",
       "table": "H_BHP_OMS_CONFIRM",
       "available_notes": [],
-      "name_zh_en": "Screening serial number",
-      "description_en": ""
-    },
-    {
-      "seq": 3,
-      "name_zh": "篩檢地點",
-      "name_en": "LOCATION",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "1：社區或職場設站篩檢；\n2：醫療院所。",
-      "table": "H_BHP_OMS_CHECK",
-      "available_notes": [],
-      "name_zh_en": "screening location",
-      "description_en": "1: Community or workplace screening station; 2: Medical facility"
+      "name_zh_en": "National ID number",
+      "description_en": "encrypted. identity number or foreign resident permit number (if no resident permit number, passport number)."
     },
     {
       "seq": 3,
@@ -127,15 +127,15 @@
     },
     {
       "seq": 3,
-      "name_zh": "身分證字號",
-      "name_en": "SICKID",
+      "name_zh": "篩檢地點",
+      "name_en": "LOCATION",
       "type": "Char",
-      "length": 20,
-      "description_zh": "經加密處理。身分證字號或外籍居留證號碼(如無居留證號碼為護照號碼)。",
-      "table": "H_BHP_OMS_CONFIRM",
+      "length": 1,
+      "description_zh": "1：社區或職場設站篩檢；\n2：醫療院所。",
+      "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
-      "name_zh_en": "National ID number",
-      "description_en": "encrypted. identity number or foreign resident permit number (if no resident permit number, passport number)."
+      "name_zh_en": "screening location",
+      "description_en": "1: Community or workplace screening station; 2: Medical facility"
     },
     {
       "seq": 4,
@@ -163,18 +163,6 @@
     },
     {
       "seq": 5,
-      "name_zh": "沒有接受確診理由",
-      "name_en": "FOLLOWREASON",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "詳譯碼說明",
-      "table": "H_BHP_OMS_CONFIRM",
-      "available_notes": [],
-      "name_zh_en": "no confirmed diagnosis reason",
-      "description_en": "detailed translation explanation"
-    },
-    {
-      "seq": 5,
       "name_zh": "病理切片醫院代碼",
       "name_en": "CUTUNIT",
       "type": "Char",
@@ -186,16 +174,16 @@
       "description_en": "Encrypted key value for identifying healthcare institutions."
     },
     {
-      "seq": 6,
-      "name_zh": "戶籍地代碼",
-      "name_en": "REGAREA",
+      "seq": 5,
+      "name_zh": "沒有接受確診理由",
+      "name_en": "FOLLOWREASON",
       "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照死因統計檔。",
-      "table": "H_BHP_OMS_PD",
+      "length": 1,
+      "description_zh": "詳譯碼說明",
+      "table": "H_BHP_OMS_CONFIRM",
       "available_notes": [],
-      "name_zh_en": "household registration code",
-      "description_en": "code referenced to cause of death statistics file."
+      "name_zh_en": "no confirmed diagnosis reason",
+      "description_en": "detailed translation explanation"
     },
     {
       "seq": 6,
@@ -208,6 +196,18 @@
       "available_notes": [],
       "name_zh_en": "Oral examination result_1",
       "description_en": "detailed translation explanation"
+    },
+    {
+      "seq": 6,
+      "name_zh": "戶籍地代碼",
+      "name_en": "REGAREA",
+      "type": "Char",
+      "length": 4,
+      "description_zh": "代碼參照死因統計檔。",
+      "table": "H_BHP_OMS_PD",
+      "available_notes": [],
+      "name_zh_en": "household registration code",
+      "description_en": "code referenced to cause of death statistics file."
     },
     {
       "seq": 6,
@@ -247,18 +247,6 @@
     },
     {
       "seq": 7,
-      "name_zh": "原住民",
-      "name_en": "NATIVEMARK",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "1：是 2：否",
-      "table": "H_BHP_OMS_PD",
-      "available_notes": [],
-      "name_zh_en": "Indigenous",
-      "description_en": "1: yes 2: no"
-    },
-    {
-      "seq": 7,
       "name_zh": "確診日期",
       "name_en": "CONFIRMDATE",
       "type": "Char",
@@ -268,6 +256,18 @@
       "available_notes": [],
       "name_zh_en": "confirmed date",
       "description_en": "YYYYMMDD"
+    },
+    {
+      "seq": 7,
+      "name_zh": "原住民",
+      "name_en": "NATIVEMARK",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "1：是 2：否",
+      "table": "H_BHP_OMS_PD",
+      "available_notes": [],
+      "name_zh_en": "Indigenous",
+      "description_en": "1: yes 2: no"
     },
     {
       "seq": 8,
@@ -319,18 +319,6 @@
     },
     {
       "seq": 9,
-      "name_zh": "檢查醫療院所代碼",
-      "name_en": "CHECKUNIT",
-      "type": "Char",
-      "length": 20,
-      "description_zh": "經加密處理，為辨別醫療機構的鍵值。",
-      "table": "H_BHP_OMS_CHECK",
-      "available_notes": [],
-      "name_zh_en": "inpatient medical facility code",
-      "description_en": "Encrypted key value for identifying healthcare institutions."
-    },
-    {
-      "seq": 9,
       "name_zh": "身分證字號檢誤",
       "name_en": "SICKID_ROC",
       "type": "Char",
@@ -354,16 +342,16 @@
       "description_en": "1: Male; 2: Female; 9: Unknown"
     },
     {
-      "seq": 10,
-      "name_zh": "身分證字號檢誤",
-      "name_en": "SICKID_ROC",
+      "seq": 9,
+      "name_zh": "檢查醫療院所代碼",
+      "name_en": "CHECKUNIT",
       "type": "Char",
-      "length": 1,
-      "description_zh": "0：身分證字號符合編碼原則\n1：不符合。",
-      "table": "H_BHP_OMS_CUT",
+      "length": 20,
+      "description_zh": "經加密處理，為辨別醫療機構的鍵值。",
+      "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
-      "name_zh_en": "National ID number check error",
-      "description_en": "0: National ID number conforms to the coding rules; 1: does not conform."
+      "name_zh_en": "inpatient medical facility code",
+      "description_en": "Encrypted key value for identifying healthcare institutions."
     },
     {
       "seq": 10,
@@ -376,6 +364,18 @@
       "available_notes": [],
       "name_zh_en": "diagnosis-pathology",
       "description_en": "detailed translation explanation"
+    },
+    {
+      "seq": 10,
+      "name_zh": "身分證字號檢誤",
+      "name_en": "SICKID_ROC",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0：身分證字號符合編碼原則\n1：不符合。",
+      "table": "H_BHP_OMS_CUT",
+      "available_notes": [],
+      "name_zh_en": "National ID number check error",
+      "description_en": "0: National ID number conforms to the coding rules; 1: does not conform."
     },
     {
       "seq": 10,
@@ -403,18 +403,6 @@
     },
     {
       "seq": 11,
-      "name_zh": "檢查結果",
-      "name_en": "ORALRESULT",
-      "type": "Char",
-      "length": 2,
-      "description_zh": "詳譯碼說明",
-      "table": "H_BHP_OMS_CHECK",
-      "available_notes": [],
-      "name_zh_en": "Examination Result",
-      "description_en": "detailed translation explanation"
-    },
-    {
-      "seq": 11,
       "name_zh": "病理切片醫院層級",
       "name_en": "CUTUNIT_HOS",
       "type": "Char",
@@ -426,16 +414,16 @@
       "description_en": "Codes referenced from the current medical institution file."
     },
     {
-      "seq": 12,
-      "name_zh": "治療醫院代碼",
-      "name_en": "TREATMENTUNIT",
+      "seq": 11,
+      "name_zh": "檢查結果",
+      "name_en": "ORALRESULT",
       "type": "Char",
-      "length": 20,
-      "description_zh": "經加密處理，為辨別醫療機構的鍵值。",
-      "table": "H_BHP_OMS_CONFIRM",
+      "length": 2,
+      "description_zh": "詳譯碼說明",
+      "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
-      "name_zh_en": "hospital code",
-      "description_en": "Encrypted key value for identifying healthcare institutions."
+      "name_zh_en": "Examination Result",
+      "description_en": "detailed translation explanation"
     },
     {
       "seq": 12,
@@ -448,6 +436,18 @@
       "available_notes": [],
       "name_zh_en": "Region of pathology biopsy hospital",
       "description_en": "code referenced to cause of death statistics file."
+    },
+    {
+      "seq": 12,
+      "name_zh": "治療醫院代碼",
+      "name_en": "TREATMENTUNIT",
+      "type": "Char",
+      "length": 20,
+      "description_zh": "經加密處理，為辨別醫療機構的鍵值。",
+      "table": "H_BHP_OMS_CONFIRM",
+      "available_notes": [],
+      "name_zh_en": "hospital code",
+      "description_en": "Encrypted key value for identifying healthcare institutions."
     },
     {
       "seq": 12,
@@ -468,7 +468,7 @@
       "type": "Char",
       "length": 1,
       "description_zh": "0：身分證字號符合編碼原則\n1：不符合。",
-      "table": "H_BHP_OMS_CHECK",
+      "table": "H_BHP_OMS_CONFIRM",
       "available_notes": [],
       "name_zh_en": "National ID number check error",
       "description_en": "0: National ID number conforms to the coding rules; 1: does not conform."
@@ -480,7 +480,7 @@
       "type": "Char",
       "length": 1,
       "description_zh": "0：身分證字號符合編碼原則\n1：不符合。",
-      "table": "H_BHP_OMS_CONFIRM",
+      "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
       "name_zh_en": "National ID number check error",
       "description_en": "0: National ID number conforms to the coding rules; 1: does not conform."
@@ -492,7 +492,7 @@
       "type": "Char",
       "length": 1,
       "description_zh": "1：男性 2：女性 9：不詳。",
-      "table": "H_BHP_OMS_CONFIRM",
+      "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
       "name_zh_en": "gender by ID number",
       "description_en": "1: Male; 2: Female; 9: Unknown"
@@ -504,7 +504,7 @@
       "type": "Char",
       "length": 1,
       "description_zh": "1：男性 2：女性 9：不詳。",
-      "table": "H_BHP_OMS_CHECK",
+      "table": "H_BHP_OMS_CONFIRM",
       "available_notes": [],
       "name_zh_en": "gender by ID number",
       "description_en": "1: Male; 2: Female; 9: Unknown"
@@ -535,18 +535,6 @@
     },
     {
       "seq": 16,
-      "name_zh": "確診醫院地區",
-      "name_en": "CONFIRMUNIT_CITY",
-      "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照死因統計檔。",
-      "table": "H_BHP_OMS_CONFIRM",
-      "available_notes": [],
-      "name_zh_en": "Region of confirmed diagnosis hospital",
-      "description_en": "code referenced to cause of death statistics file."
-    },
-    {
-      "seq": 16,
       "name_zh": "檢查醫療院所地區",
       "name_en": "CHECKUNIT_CITY",
       "type": "Char",
@@ -555,6 +543,18 @@
       "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
       "name_zh_en": "inpatient hospital location",
+      "description_en": "code referenced to cause of death statistics file."
+    },
+    {
+      "seq": 16,
+      "name_zh": "確診醫院地區",
+      "name_en": "CONFIRMUNIT_CITY",
+      "type": "Char",
+      "length": 4,
+      "description_zh": "代碼參照死因統計檔。",
+      "table": "H_BHP_OMS_CONFIRM",
+      "available_notes": [],
+      "name_zh_en": "Region of confirmed diagnosis hospital",
       "description_en": "code referenced to cause of death statistics file."
     },
     {
@@ -583,18 +583,6 @@
     },
     {
       "seq": 18,
-      "name_zh": "治療醫院地區",
-      "name_en": "TREATMENTUNIT_CITY",
-      "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照死因統計檔。",
-      "table": "H_BHP_OMS_CONFIRM",
-      "available_notes": [],
-      "name_zh_en": "Region of treatment hospital",
-      "description_en": "code referenced to cause of death statistics file."
-    },
-    {
-      "seq": 18,
       "name_zh": "轉診醫療院所地區",
       "name_en": "TRANSFERUNIT_CITY",
       "type": "Char",
@@ -603,6 +591,18 @@
       "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
       "name_zh_en": "referral medical institution area",
+      "description_en": "code referenced to cause of death statistics file."
+    },
+    {
+      "seq": 18,
+      "name_zh": "治療醫院地區",
+      "name_en": "TREATMENTUNIT_CITY",
+      "type": "Char",
+      "length": 4,
+      "description_zh": "代碼參照死因統計檔。",
+      "table": "H_BHP_OMS_CONFIRM",
+      "available_notes": [],
+      "name_zh_en": "Region of treatment hospital",
       "description_en": "code referenced to cause of death statistics file."
     }
   ],
@@ -626,18 +626,6 @@
       "type": "Char",
       "length": 8,
       "description_zh": "",
-      "table": "H_BHP_OMS_CHECK",
-      "available_notes": [],
-      "name_zh_en": "Screening serial number",
-      "description_en": ""
-    },
-    {
-      "seq": 1,
-      "name_zh": "篩檢流水號",
-      "name_en": "ORAL_SEQ",
-      "type": "Char",
-      "length": 8,
-      "description_zh": "",
       "table": "H_BHP_OMS_CUT",
       "available_notes": [],
       "name_zh_en": "Screening serial number",
@@ -654,6 +642,42 @@
       "available_notes": [],
       "name_zh_en": "National ID number",
       "description_en": "encrypted. identity number or foreign resident permit number (if no resident permit number, passport number)."
+    },
+    {
+      "seq": 1,
+      "name_zh": "篩檢流水號",
+      "name_en": "ORAL_SEQ",
+      "type": "Char",
+      "length": 8,
+      "description_zh": "",
+      "table": "H_BHP_OMS_CHECK",
+      "available_notes": [],
+      "name_zh_en": "Screening serial number",
+      "description_en": ""
+    },
+    {
+      "seq": 2,
+      "name_zh": "身分證字號",
+      "name_en": "ID",
+      "type": "Char",
+      "length": 12,
+      "description_zh": "經加密處理。身分證字號或外籍居留證號碼(如無居留證號碼為護照號碼)。",
+      "table": "H_BHP_OMS_CHECK",
+      "available_notes": [],
+      "name_zh_en": "National ID number",
+      "description_en": "encrypted. identity number or foreign resident permit number (if no resident permit number, passport number)."
+    },
+    {
+      "seq": 2,
+      "name_zh": "確診流水號",
+      "name_en": "CON_S_NO",
+      "type": "Char",
+      "length": 6,
+      "description_zh": "",
+      "table": "H_BHP_OMS_CONFIRM",
+      "available_notes": [],
+      "name_zh_en": "Confirmed diagnosis serial number",
+      "description_en": ""
     },
     {
       "seq": 2,
@@ -669,18 +693,6 @@
     },
     {
       "seq": 2,
-      "name_zh": "身分證字號",
-      "name_en": "ID",
-      "type": "Char",
-      "length": 12,
-      "description_zh": "經加密處理。身分證字號或外籍居留證號碼(如無居留證號碼為護照號碼)。",
-      "table": "H_BHP_OMS_CHECK",
-      "available_notes": [],
-      "name_zh_en": "National ID number",
-      "description_en": "encrypted. identity number or foreign resident permit number (if no resident permit number, passport number)."
-    },
-    {
-      "seq": 2,
       "name_zh": "性別",
       "name_en": "ID_S",
       "type": "Char",
@@ -692,16 +704,16 @@
       "description_en": "1: Male; 2: Female; 9: Unknown"
     },
     {
-      "seq": 2,
-      "name_zh": "確診流水號",
-      "name_en": "CON_S_NO",
+      "seq": 3,
+      "name_zh": "身分證字號",
+      "name_en": "ID",
       "type": "Char",
-      "length": 6,
-      "description_zh": "",
+      "length": 12,
+      "description_zh": "經加密處理。身分證字號或外籍居留證號碼(如無居留證號碼為護照號碼)。",
       "table": "H_BHP_OMS_CONFIRM",
       "available_notes": [],
-      "name_zh_en": "Confirmed diagnosis serial number",
-      "description_en": ""
+      "name_zh_en": "National ID number",
+      "description_en": "encrypted. identity number or foreign resident permit number (if no resident permit number, passport number)."
     },
     {
       "seq": 3,
@@ -710,7 +722,7 @@
       "type": "Char",
       "length": 12,
       "description_zh": "經加密處理。身分證字號或外籍居留證號碼(如無居留證號碼為護照號碼)。",
-      "table": "H_BHP_OMS_CONFIRM",
+      "table": "H_BHP_OMS_CUT",
       "available_notes": [],
       "name_zh_en": "National ID number",
       "description_en": "encrypted. identity number or foreign resident permit number (if no resident permit number, passport number)."
@@ -740,42 +752,6 @@
       "description_en": "1: Male; 2: Female; 9: Unknown"
     },
     {
-      "seq": 3,
-      "name_zh": "身分證字號",
-      "name_en": "ID",
-      "type": "Char",
-      "length": 12,
-      "description_zh": "經加密處理。身分證字號或外籍居留證號碼(如無居留證號碼為護照號碼)。",
-      "table": "H_BHP_OMS_CUT",
-      "available_notes": [],
-      "name_zh_en": "National ID number",
-      "description_en": "encrypted. identity number or foreign resident permit number (if no resident permit number, passport number)."
-    },
-    {
-      "seq": 4,
-      "name_zh": "身分證字號性別",
-      "name_en": "ID_S",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "1：男性 2：女性 9：不詳。",
-      "table": "H_BHP_OMS_CONFIRM",
-      "available_notes": [],
-      "name_zh_en": "gender by ID number",
-      "description_en": "1: Male; 2: Female; 9: Unknown"
-    },
-    {
-      "seq": 4,
-      "name_zh": "身分證字號檢誤",
-      "name_en": "ID_ROC",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：身分證字號符合編碼原則\n1：不符合。",
-      "table": "H_BHP_OMS_CHECK",
-      "available_notes": [],
-      "name_zh_en": "ID number validity check",
-      "description_en": "0: National ID number conforms to the coding rules; 1: Does not conform."
-    },
-    {
       "seq": 4,
       "name_zh": "證件來源",
       "name_en": "ID_TYPE",
@@ -800,16 +776,28 @@
       "description_en": "1: Male; 2: Female; 9: Unknown"
     },
     {
-      "seq": 5,
-      "name_zh": "支付方式",
-      "name_en": "PAYWAY",
+      "seq": 4,
+      "name_zh": "身分證字號檢誤",
+      "name_en": "ID_ROC",
       "type": "Char",
       "length": 1,
-      "description_zh": "1：預防保健；\n2：非預防保健費用\n3：健保醫療給付；\n4：其他公務預算補助；\n5：自費健康檢查；\n6：矯正機關(Oral99.OralA\n1070116匯入)\n9：其他\n(3459於1050801 啟用,不再收\n2)",
+      "description_zh": "0：身分證字號符合編碼原則\n1：不符合。",
       "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
-      "name_zh_en": "payment method",
-      "description_en": "1: Preventive health care;\n2: Non-preventive health care costs\n3: NHI medical benefits;\n4: Other public budget subsidies;\n5: Self-paid health examination;\n6: Correctional institutions (Oral99.OralA\nimported 2018/01/16)\n9: Other\n(3459 activated on 2016/08/01 (ROC 105/08/01); code\n2 no longer collected)"
+      "name_zh_en": "ID number validity check",
+      "description_en": "0: National ID number conforms to the coding rules; 1: Does not conform."
+    },
+    {
+      "seq": 4,
+      "name_zh": "身分證字號性別",
+      "name_en": "ID_S",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "1：男性 2：女性 9：不詳。",
+      "table": "H_BHP_OMS_CONFIRM",
+      "available_notes": [],
+      "name_zh_en": "gender by ID number",
+      "description_en": "1: Male; 2: Female; 9: Unknown"
     },
     {
       "seq": 5,
@@ -836,16 +824,16 @@
       "description_en": "0: National ID number conforms to the coding rules; 1: Does not conform."
     },
     {
-      "seq": 6,
-      "name_zh": "病理切片醫院代碼",
-      "name_en": "CUT_UNIT",
+      "seq": 5,
+      "name_zh": "支付方式",
+      "name_en": "PAYWAY",
       "type": "Char",
-      "length": 9,
-      "description_zh": "經加密處理，為辨別醫療機構的鍵值。",
-      "table": "H_BHP_OMS_CUT",
+      "length": 1,
+      "description_zh": "1：預防保健；\n2：非預防保健費用\n3：健保醫療給付；\n4：其他公務預算補助；\n5：自費健康檢查；\n6：矯正機關(Oral99.OralA\n1070116匯入)\n9：其他\n(3459於1050801 啟用,不再收\n2)",
+      "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
-      "name_zh_en": "Pathology biopsy hospital code",
-      "description_en": "Encrypted key value for identifying healthcare institutions."
+      "name_zh_en": "payment method",
+      "description_en": "1: Preventive health care;\n2: Non-preventive health care costs\n3: NHI medical benefits;\n4: Other public budget subsidies;\n5: Self-paid health examination;\n6: Correctional institutions (Oral99.OralA\nimported 2018/01/16)\n9: Other\n(3459 activated on 2016/08/01 (ROC 105/08/01); code\n2 no longer collected)"
     },
     {
       "seq": 6,
@@ -858,6 +846,18 @@
       "available_notes": [],
       "name_zh_en": "screening location",
       "description_en": "1: Community or workplace screening station; 2: Medical facility"
+    },
+    {
+      "seq": 6,
+      "name_zh": "病理切片醫院代碼",
+      "name_en": "CUT_UNIT",
+      "type": "Char",
+      "length": 9,
+      "description_zh": "經加密處理，為辨別醫療機構的鍵值。",
+      "table": "H_BHP_OMS_CUT",
+      "available_notes": [],
+      "name_zh_en": "Pathology biopsy hospital code",
+      "description_en": "Encrypted key value for identifying healthcare institutions."
     },
     {
       "seq": 7,
@@ -873,18 +873,6 @@
     },
     {
       "seq": 7,
-      "name_zh": "居住地代碼",
-      "name_en": "LIVING",
-      "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照死因統計檔。",
-      "table": "H_BHP_OMS_PD",
-      "available_notes": [],
-      "name_zh_en": "Residence code",
-      "description_en": "code referenced to cause of death statistics file."
-    },
-    {
-      "seq": 7,
       "name_zh": "沒有接受確診理由",
       "name_en": "F_REASON",
       "type": "Char",
@@ -894,6 +882,18 @@
       "available_notes": [],
       "name_zh_en": "no confirmed diagnosis reason",
       "description_en": "detailed translation explanation"
+    },
+    {
+      "seq": 7,
+      "name_zh": "居住地代碼",
+      "name_en": "LIVING",
+      "type": "Char",
+      "length": 4,
+      "description_zh": "代碼參照死因統計檔。",
+      "table": "H_BHP_OMS_PD",
+      "available_notes": [],
+      "name_zh_en": "Residence code",
+      "description_en": "code referenced to cause of death statistics file."
     },
     {
       "seq": 8,
@@ -933,18 +933,6 @@
     },
     {
       "seq": 9,
-      "name_zh": "口腔檢查結果_1",
-      "name_en": "ORAL_RESULT_1",
-      "type": "Char",
-      "length": 2,
-      "description_zh": "詳譯碼說明",
-      "table": "H_BHP_OMS_CUT",
-      "available_notes": [],
-      "name_zh_en": "Oral examination result_1",
-      "description_en": "detailed translation explanation"
-    },
-    {
-      "seq": 9,
       "name_zh": "原住民",
       "name_en": "NATIVE",
       "type": "Char",
@@ -954,6 +942,18 @@
       "available_notes": [],
       "name_zh_en": "Indigenous",
       "description_en": "1: yes 2: no"
+    },
+    {
+      "seq": 9,
+      "name_zh": "口腔檢查結果_1",
+      "name_en": "ORAL_RESULT_1",
+      "type": "Char",
+      "length": 2,
+      "description_zh": "詳譯碼說明",
+      "table": "H_BHP_OMS_CUT",
+      "available_notes": [],
+      "name_zh_en": "Oral examination result_1",
+      "description_en": "detailed translation explanation"
     },
     {
       "seq": 9,
@@ -981,18 +981,6 @@
     },
     {
       "seq": 10,
-      "name_zh": "口腔切片日期",
-      "name_en": "CUT_DATE",
-      "type": "Char",
-      "length": 8,
-      "description_zh": "西元年YYYYMMDD",
-      "table": "H_BHP_OMS_CUT",
-      "available_notes": [],
-      "name_zh_en": "oral cavity biopsy date",
-      "description_en": "year AD YYYYMMDD"
-    },
-    {
-      "seq": 10,
       "name_zh": "確診醫院地區",
       "name_en": "CONF_CITY",
       "type": "Char",
@@ -1004,16 +992,28 @@
       "description_en": "code referenced to cause of death statistics file."
     },
     {
-      "seq": 11,
-      "name_zh": "檢查醫療院所地區",
-      "name_en": "CHECK_CITY",
+      "seq": 10,
+      "name_zh": "口腔切片日期",
+      "name_en": "CUT_DATE",
       "type": "Char",
-      "length": 4,
-      "description_zh": "代碼參照死因統計檔。",
-      "table": "H_BHP_OMS_CHECK",
+      "length": 8,
+      "description_zh": "西元年YYYYMMDD",
+      "table": "H_BHP_OMS_CUT",
       "available_notes": [],
-      "name_zh_en": "inpatient hospital location",
-      "description_en": "code referenced to cause of death statistics file."
+      "name_zh_en": "oral cavity biopsy date",
+      "description_en": "year AD YYYYMMDD"
+    },
+    {
+      "seq": 11,
+      "name_zh": "病理診斷(確診)結果",
+      "name_en": "CUT_RESULT",
+      "type": "Char",
+      "length": 2,
+      "description_zh": "詳譯碼說明",
+      "table": "H_BHP_OMS_CUT",
+      "available_notes": [],
+      "name_zh_en": "pathological_diagnosis确诊结果",
+      "description_en": "detailed translation explanation"
     },
     {
       "seq": 11,
@@ -1029,27 +1029,15 @@
     },
     {
       "seq": 11,
-      "name_zh": "病理診斷(確診)結果",
-      "name_en": "CUT_RESULT",
+      "name_zh": "檢查醫療院所地區",
+      "name_en": "CHECK_CITY",
       "type": "Char",
-      "length": 2,
-      "description_zh": "詳譯碼說明",
-      "table": "H_BHP_OMS_CUT",
+      "length": 4,
+      "description_zh": "代碼參照死因統計檔。",
+      "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
-      "name_zh_en": "pathological_diagnosis确诊结果",
-      "description_en": "detailed translation explanation"
-    },
-    {
-      "seq": 12,
-      "name_zh": "切片流水號",
-      "name_en": "CUT_SEQ",
-      "type": "Char",
-      "length": 6,
-      "description_zh": "",
-      "table": "H_BHP_OMS_CUT",
-      "available_notes": [],
-      "name_zh_en": "Biopsy serial number",
-      "description_en": ""
+      "name_zh_en": "inpatient hospital location",
+      "description_en": "code referenced to cause of death statistics file."
     },
     {
       "seq": 12,
@@ -1065,6 +1053,18 @@
     },
     {
       "seq": 12,
+      "name_zh": "切片流水號",
+      "name_en": "CUT_SEQ",
+      "type": "Char",
+      "length": 6,
+      "description_zh": "",
+      "table": "H_BHP_OMS_CUT",
+      "available_notes": [],
+      "name_zh_en": "Biopsy serial number",
+      "description_en": ""
+    },
+    {
+      "seq": 12,
       "name_zh": "確診日期",
       "name_en": "CONF_DATE",
       "type": "Char",
@@ -1074,18 +1074,6 @@
       "available_notes": [],
       "name_zh_en": "confirmed date",
       "description_en": "YYYYMMDD"
-    },
-    {
-      "seq": 13,
-      "name_zh": "門診日期",
-      "name_en": "CHECK_DATE",
-      "type": "Char",
-      "length": 8,
-      "description_zh": "西元年YYYYMMDD",
-      "table": "H_BHP_OMS_CHECK",
-      "available_notes": [],
-      "name_zh_en": "Outpatient visit date",
-      "description_en": "year AD YYYYMMDD"
     },
     {
       "seq": 13,
@@ -1100,6 +1088,18 @@
       "description_en": "0: none 1: present"
     },
     {
+      "seq": 13,
+      "name_zh": "門診日期",
+      "name_en": "CHECK_DATE",
+      "type": "Char",
+      "length": 8,
+      "description_zh": "西元年YYYYMMDD",
+      "table": "H_BHP_OMS_CHECK",
+      "available_notes": [],
+      "name_zh_en": "Outpatient visit date",
+      "description_en": "year AD YYYYMMDD"
+    },
+    {
       "seq": 14,
       "name_zh": "檢查結果",
       "name_en": "ORAL_RESULT",
@@ -1109,6 +1109,18 @@
       "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
       "name_zh_en": "Examination Result",
+      "description_en": "detailed translation explanation"
+    },
+    {
+      "seq": 14,
+      "name_zh": "診斷結果(臨床診斷)",
+      "name_en": "CONF_RESULT",
+      "type": "Char",
+      "length": 2,
+      "description_zh": "詳譯碼說明",
+      "table": "H_BHP_OMS_CONFIRM",
+      "available_notes": [],
+      "name_zh_en": "diagnosis(result clinical)",
       "description_en": "detailed translation explanation"
     },
     {
@@ -1128,18 +1140,6 @@
       ],
       "name_zh_en": "",
       "description_en": ""
-    },
-    {
-      "seq": 14,
-      "name_zh": "診斷結果(臨床診斷)",
-      "name_en": "CONF_RESULT",
-      "type": "Char",
-      "length": 2,
-      "description_zh": "詳譯碼說明",
-      "table": "H_BHP_OMS_CONFIRM",
-      "available_notes": [],
-      "name_zh_en": "diagnosis(result clinical)",
-      "description_en": "detailed translation explanation"
     },
     {
       "seq": 15,
@@ -1185,18 +1185,6 @@
     },
     {
       "seq": 16,
-      "name_zh": "治療醫院代碼",
-      "name_en": "TREAT_UNIT",
-      "type": "Char",
-      "length": 9,
-      "description_zh": "經加密處理，為辨別醫療機構的鍵值。",
-      "table": "H_BHP_OMS_CONFIRM",
-      "available_notes": [],
-      "name_zh_en": "hospital code",
-      "description_en": "Encrypted key value for identifying healthcare institutions."
-    },
-    {
-      "seq": 16,
       "name_zh": "轉診醫療院所地區",
       "name_en": "TRANS_CITY",
       "type": "Char",
@@ -1206,6 +1194,18 @@
       "available_notes": [],
       "name_zh_en": "referral medical institution area",
       "description_en": "code referenced to cause of death statistics file."
+    },
+    {
+      "seq": 16,
+      "name_zh": "治療醫院代碼",
+      "name_en": "TREAT_UNIT",
+      "type": "Char",
+      "length": 9,
+      "description_zh": "經加密處理，為辨別醫療機構的鍵值。",
+      "table": "H_BHP_OMS_CONFIRM",
+      "available_notes": [],
+      "name_zh_en": "hospital code",
+      "description_en": "Encrypted key value for identifying healthcare institutions."
     },
     {
       "seq": 17,
