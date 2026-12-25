@@ -225,7 +225,7 @@
       "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
       "name_zh_en": "chewing betel nut",
-      "description_en": "detailed translation explanation"
+      "description_en": "See the codebook."
     },
     {
       "seq": 8,
@@ -237,7 +237,7 @@
       "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
       "name_zh_en": "smoking",
-      "description_en": "detailed translation explanation"
+      "description_en": "See the codebook."
     },
     {
       "seq": 9,
@@ -273,7 +273,7 @@
       "table": "H_BHP_OMS_CHECK",
       "available_notes": [],
       "name_zh_en": "Examination Result",
-      "description_en": "detailed translation explanation"
+      "description_en": "See the codebook."
     },
     {
       "seq": 12,
@@ -417,7 +417,7 @@
       "table": "H_BHP_OMS_CONFIRM",
       "available_notes": [],
       "name_zh_en": "no confirmed diagnosis reason",
-      "description_en": "detailed translation explanation"
+      "description_en": "See the codebook."
     },
     {
       "seq": 6,
@@ -464,8 +464,8 @@
       "description_zh": "詳譯碼說明",
       "table": "H_BHP_OMS_CONFIRM",
       "available_notes": [],
-      "name_zh_en": "diagnosis(result clinical)",
-      "description_en": "detailed translation explanation"
+      "name_zh_en": "Clinical diagnosis result",
+      "description_en": "See the codebook."
     },
     {
       "seq": 10,
@@ -476,8 +476,8 @@
       "description_zh": "詳譯碼說明",
       "table": "H_BHP_OMS_CONFIRM",
       "available_notes": [],
-      "name_zh_en": "diagnosis-pathology",
-      "description_en": "detailed translation explanation"
+      "name_zh_en": "Pathological diagnosis result",
+      "description_en": "See the codebook."
     },
     {
       "seq": 11,
@@ -645,7 +645,7 @@
       "table": "H_BHP_OMS_CUT",
       "available_notes": [],
       "name_zh_en": "Oral examination result_1",
-      "description_en": "detailed translation explanation"
+      "description_en": "See the codebook."
     },
     {
       "seq": 7,
@@ -668,8 +668,8 @@
       "description_zh": "詳譯碼說明",
       "table": "H_BHP_OMS_CUT",
       "available_notes": [],
-      "name_zh_en": "pathological_diagnosis确诊结果",
-      "description_en": "detailed translation explanation"
+      "name_zh_en": "Pathological diagnosis (confirmed) result",
+      "description_en": "See the codebook."
     },
     {
       "seq": 9,
@@ -1090,42 +1090,37 @@
       "field_zh": "診斷結果-病理診斷",
       "entries": [
         {
-          "code": "診斷結果(臨床診斷)代碼",
-          "label_zh": "診斷結果(臨床診斷)說明",
-          "label_en": "Description of diagnosis result (clinical diagnosis)"
-        },
-        {
           "code": "21",
           "label_zh": "口腔癌",
-          "label_en": "oral cancer"
+          "label_en": "Oral cancer"
         },
         {
           "code": "22",
           "label_zh": "上皮變異",
-          "label_en": "epithelial variation"
+          "label_en": "Epithelial dysplasia"
         },
         {
           "code": "23",
           "label_zh": "輕度上皮變異",
-          "label_en": "mild epithelial variation"
+          "label_en": "Mild epithelial dysplasia"
         },
         {
           "code": "24",
           "label_zh": "中度上皮變異",
-          "label_en": "moderate epithelial variation"
+          "label_en": "Moderate epithelial dysplasia"
         },
         {
           "code": "25",
           "label_zh": "重度上皮變異",
-          "label_en": "severe epithelial variation"
+          "label_en": "Severe epithelial dysplasia"
         },
         {
           "code": "26(99)",
           "label_zh": "其他。改為 99.其他(1050801)",
-          "label_en": "Other. Changed to 99. Other (ROC 1050801, i.e., 2016-08-01)"
+          "label_en": "Other. Changed to code 99 (Other) on 2016-08-01 (ROC 1050801)."
         }
       ],
-      "field_en": "diagnosis-pathology"
+      "field_en": "Pathological diagnosis result"
     },
     "CUTRESULT": {
       "field_zh": "病理診斷(確診)結果",
@@ -1133,130 +1128,269 @@
         {
           "code": "0",
           "label_zh": "正常 (100年後無此欄位)",
-          "label_en": "normal (after 100 years, this field does not exist)"
+          "label_en": "Normal (not used after ROC year 100, i.e. 2011)",
+          "section": "Earlier form: printed first, without a heading"
         },
         {
           "code": "1",
           "label_zh": "鱗狀細胞增生",
-          "label_en": "squamous cell hyperplasia"
+          "label_en": "Squamous cell hyperplasia",
+          "section": "Earlier form: printed first, without a heading"
         },
         {
           "code": "2",
           "label_zh": "上皮過度角化",
-          "label_en": "epithelial hyperplasia"
+          "label_en": "Epithelial hyperkeratosis",
+          "section": "Earlier form: printed first, without a heading"
         },
         {
           "code": "3",
           "label_zh": "輕度上皮變異",
-          "label_en": "mild epithelial variation"
+          "label_en": "Mild epithelial dysplasia",
+          "section": "Earlier form: printed first, without a heading"
         },
         {
           "code": "4",
           "label_zh": "中度上皮變異",
-          "label_en": "moderate epithelial variation"
+          "label_en": "Moderate epithelial dysplasia",
+          "section": "Earlier form: printed first, without a heading"
         },
         {
           "code": "5",
           "label_zh": "重度上皮變異",
-          "label_en": "severe epithelial variation"
+          "label_en": "Severe epithelial dysplasia",
+          "section": "Earlier form: printed first, without a heading"
         },
         {
           "code": "6",
           "label_zh": "原位癌（carcinoma in situ），",
-          "label_en": "in situ carcinoma,"
+          "label_en": "Carcinoma in situ",
+          "section": "Earlier form: printed first, without a heading"
         },
         {
           "code": "7",
-          "label_zh": "鱗狀細胞癌 a 疣狀增生 b 口腔黏膜下纖維化 c 扁平苔癬 d 疣狀癌",
-          "label_en": "squamous cell carcinoma a verrucous hyperplasia b oral mucosal fibrosis c lichen planus d verrucous cancer"
+          "label_zh": "鱗狀細胞癌",
+          "label_en": "Squamous cell carcinoma",
+          "section": "Earlier form: printed first, without a heading"
+        },
+        {
+          "code": "a",
+          "label_zh": "疣狀增生",
+          "label_en": "Verrucous hyperplasia",
+          "section": "Earlier form: printed first, without a heading"
+        },
+        {
+          "code": "b",
+          "label_zh": "口腔黏膜下纖維化",
+          "label_en": "Oral submucous fibrosis",
+          "section": "Earlier form: printed first, without a heading"
+        },
+        {
+          "code": "c",
+          "label_zh": "扁平苔癬",
+          "label_en": "Lichen planus",
+          "section": "Earlier form: printed first, without a heading"
+        },
+        {
+          "code": "d",
+          "label_zh": "疣狀癌",
+          "label_en": "Verrucous carcinoma",
+          "section": "Earlier form: printed first, without a heading"
         },
         {
           "code": "8",
-          "label_zh": "其他(others) 106年表單版本 2025年07月22日",
-          "label_en": "Others, ROC 106 (2017) form version, 22 July 2025"
+          "label_zh": "其他(others)",
+          "label_en": "Other",
+          "section": "Earlier form: printed first, without a heading"
         },
         {
           "code": "00",
-          "label_zh": "無明顯異常上皮過度角化或上皮增生(Hyperkeratosis 輕度上皮變異（mild dysplasia,SIN1, basal",
-          "label_en": "no significant abnormality hyperkeratosis or epithelial hyperplasia (mild dysplasia, SIN1, basal"
+          "label_zh": "無明顯異常",
+          "label_en": "No obvious abnormality",
+          "section": "ROC 106 (2017) form version 106年表單版本"
+        },
+        {
+          "code": "02",
+          "label_zh": "上皮過度角化或上皮增生(Hyperkeratosis and/or epithelial hyperplasia）",
+          "label_en": "Hyperkeratosis and/or epithelial hyperplasia",
+          "section": "ROC 106 (2017) form version 106年表單版本"
+        },
+        {
+          "code": "03",
+          "label_zh": "輕度上皮變異（mild dysplasia,SIN1, basal cell hyperplasia）",
+          "label_en": "Mild epithelial dysplasia (SIN1, basal cell hyperplasia)",
+          "section": "ROC 106 (2017) form version 106年表單版本"
         },
         {
           "code": "04",
-          "label_zh": "中度上皮變異（moderate dysplasia, SIN2,",
-          "label_en": "moderate dysplasia（中度上皮变异性）SIN2,"
+          "label_zh": "中度上皮變異（moderate dysplasia, SIN2, atypical hyperplasia)",
+          "label_en": "Moderate epithelial dysplasia (SIN2, atypical hyperplasia)",
+          "section": "ROC 106 (2017) form version 106年表單版本"
         },
         {
           "code": "05",
-          "label_zh": "a重ty度pic上al皮 hy變pe異rp（lassieav)e re dysplasia, SIN3,",
-          "label_en": "severe epithelial dysplasia (SIN3)"
+          "label_zh": "重度上皮變異（severe dysplasia, SIN3, atypical hyperplasia)",
+          "label_en": "Severe epithelial dysplasia (SIN3, atypical hyperplasia)",
+          "section": "ROC 106 (2017) form version 106年表單版本"
         },
         {
           "code": "06",
-          "label_zh": "a原ty位pic癌al（ hycparecripnloasmiaa) in situ）",
-          "label_en": "Carcinoma in situ (atypical hyperplasia, carcinoma in situ)"
+          "label_zh": "原位癌（carcinoma in situ）",
+          "label_en": "Carcinoma in situ",
+          "section": "ROC 106 (2017) form version 106年表單版本"
         },
         {
           "code": "07",
           "label_zh": "鱗狀細胞癌（squamous cell carcinoma）",
-          "label_en": "squamous cell carcinoma"
+          "label_en": "Squamous cell carcinoma",
+          "section": "ROC 106 (2017) form version 106年表單版本"
+        },
+        {
+          "code": "e",
+          "label_zh": "Well differentiated",
+          "label_en": "Well differentiated",
+          "section": "ROC 106 (2017) form version 106年表單版本"
+        },
+        {
+          "code": "f",
+          "label_zh": "moderately differentiated",
+          "label_en": "Moderately differentiated",
+          "section": "ROC 106 (2017) form version 106年表單版本"
+        },
+        {
+          "code": "g",
+          "label_zh": "poorly differentiated",
+          "label_en": "Poorly differentiated",
+          "section": "ROC 106 (2017) form version 106年表單版本"
+        },
+        {
+          "code": "09",
+          "label_zh": "Benign epithelial tumours(Papillomas, Granular cell tumors, etc.)",
+          "label_en": "Benign epithelial tumours (papillomas, granular cell tumours, etc.)",
+          "section": "ROC 106 (2017) form version 106年表單版本"
         },
         {
           "code": "10",
           "label_zh": "炎症反應(Chronic inflammation)",
-          "label_en": "chronic inflammation"
+          "label_en": "Chronic inflammation",
+          "section": "ROC 106 (2017) form version 106年表單版本"
         },
         {
           "code": "11",
           "label_zh": "疣狀癌（Verrucous carcinoma）",
-          "label_en": "verrucous carcinoma（疣狀癌）"
+          "label_en": "Verrucous carcinoma",
+          "section": "ROC 106 (2017) form version 106年表單版本"
         },
         {
           "code": "12",
           "label_zh": "others malignant",
-          "label_en": ""
-        },
-        {
-          "code": "99",
-          "label_zh": "其他(others) 113年表單版本",
-          "label_en": "Others, ROC 113 (2024) form version"
-        },
-        {
-          "code": "00",
-          "label_zh": "正常上皮過度角化或上皮增生(Hyperkeratosis 輕度上皮變異（mild dysplasia,SIN1, basal 中度上皮變異（moderate dysplasia, SIN2, 重度上皮變異（severe dysplasia, SIN3,",
-          "label_en": "Normal epithelium, hyperkeratosis or epithelial hyperplasia (Hyperkeratosis; mild epithelial dysplasia (mild dysplasia, SIN1, basal; moderate epithelial dysplasia (moderate dysplasia, SIN2; severe epithelial dysplasia (severe dysplasia, SIN3,"
-        },
-        {
-          "code": "06",
-          "label_zh": "原位癌（carcinoma in situ） 口腔鱗狀細胞癌（Oral Squamous cell 其他惡性度未定之非鱗狀上皮病變",
-          "label_en": "in situ carcinoma (carcinoma in situ) oral squamous cell carcinoma (other non-squamous epithelial lesions of uncertain恶性程度)"
-        },
-        {
-          "code": "08",
-          "label_zh": "potential, 2025年07月22日",
-          "label_en": "potential July 22, 2025"
-        },
-        {
-          "code": "09",
-          "label_zh": "其他良性病變(other benign lesions) 非典型鱗狀病變，惡性度未定(Atypical",
-          "label_en": "other benign lesions(atypical squamous cell changes, uncertain malignancy)"
-        },
-        {
-          "code": "10",
-          "label_zh": "squamous lesions or atypia with uncertain 口咽鱗狀細胞癌(Oropharyngeal squamous 其他惡性腫瘤(Others malignant tumors:",
-          "label_en": "squamous lesions or atypia with uncertain; Oropharyngeal squamous cell carcinoma (Oropharyngeal squamous; Other malignant tumors (Others malignant tumors:"
-        },
-        {
-          "code": "12",
-          "label_zh": "salivary gland carcinoma, other 疣狀病變/增生(Verrucous lesion, Verrucous 口腔黏膜下纖維化症(Oral submucous fibrosis) 扁平苔癬或類扁平苔癬反應(lichen planus,",
-          "label_en": "salivary gland carcinoma, other  Wart-like lesions/hyperplasia (Verrucous lesion, Verrucous oral mucosa submucosal fibrosis, Oral submucous fibrosis, lichen planus or lichenoid reaction"
+          "label_en": "Other malignant tumours",
+          "section": "ROC 106 (2017) form version 106年表單版本"
         },
         {
           "code": "99",
           "label_zh": "其他(others)",
-          "label_en": "others"
+          "label_en": "Other",
+          "section": "ROC 106 (2017) form version 106年表單版本"
+        },
+        {
+          "code": "00",
+          "label_zh": "正常",
+          "label_en": "Normal",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "02",
+          "label_zh": "上皮過度角化或上皮增生(Hyperkeratosis and/or epithelial hyperplasia）",
+          "label_en": "Hyperkeratosis and/or epithelial hyperplasia",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "03",
+          "label_zh": "輕度上皮變異（mild dysplasia,SIN1, basal cell hyperplasia）",
+          "label_en": "Mild epithelial dysplasia (SIN1, basal cell hyperplasia)",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "04",
+          "label_zh": "中度上皮變異（moderate dysplasia, SIN2, atypical hyperplasia)",
+          "label_en": "Moderate epithelial dysplasia (SIN2, atypical hyperplasia)",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "05",
+          "label_zh": "重度上皮變異（severe dysplasia, SIN3, atypical hyperplasia)",
+          "label_en": "Severe epithelial dysplasia (SIN3, atypical hyperplasia)",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "06",
+          "label_zh": "原位癌（carcinoma in situ）",
+          "label_en": "Carcinoma in situ",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "07",
+          "label_zh": "口腔鱗狀細胞癌（Oral Squamous cell carcinoma , including verrucous carcinoma, adenosquamous carcinoma）",
+          "label_en": "Oral squamous cell carcinoma (including verrucous carcinoma and adenosquamous carcinoma)",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "08",
+          "label_zh": "其他惡性度未定之非鱗狀上皮病變(squamous lesions with uncertain malignant potential, including salivary gland neoplasm, atypical spindle cells, atypical lymphoid cells...)",
+          "label_en": "Other non-squamous epithelial lesions of uncertain malignant potential (including salivary gland neoplasm, atypical spindle cells, atypical lymphoid cells, etc.)",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "09",
+          "label_zh": "其他良性病變(other benign lesions)",
+          "label_en": "Other benign lesions",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "10",
+          "label_zh": "非典型鱗狀病變，惡性度未定(Atypical squamous lesions or atypia with uncertain malignant potential)",
+          "label_en": "Atypical squamous lesions or atypia of uncertain malignant potential",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "11",
+          "label_zh": "口咽鱗狀細胞癌(Oropharyngeal squamous cell carcinoma)",
+          "label_en": "Oropharyngeal squamous cell carcinoma",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "12",
+          "label_zh": "其他惡性腫瘤(Others malignant tumors: salivary gland carcinoma, other carcinoma, sarcoma lymphoma, melanoma…)",
+          "label_en": "Other malignant tumours (salivary gland carcinoma, other carcinoma, sarcoma, lymphoma, melanoma, etc.)",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "14",
+          "label_zh": "疣狀病變/增生(Verrucous lesion, Verrucous hyperplasia, atypical verrucous hyperplasia)",
+          "label_en": "Verrucous lesion or hyperplasia (verrucous lesion, verrucous hyperplasia, atypical verrucous hyperplasia)",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "15",
+          "label_zh": "口腔黏膜下纖維化症(Oral submucous fibrosis)",
+          "label_en": "Oral submucous fibrosis",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "16",
+          "label_zh": "扁平苔癬或類扁平苔癬反應(lichen planus, lichenoid reaction)",
+          "label_en": "Lichen planus or lichenoid reaction",
+          "section": "ROC 113 (2024) form version 113年表單版本"
+        },
+        {
+          "code": "99",
+          "label_zh": "其他(others)",
+          "label_en": "Other",
+          "section": "ROC 113 (2024) form version 113年表單版本"
         }
       ],
-      "field_en": "pathological_diagnosis确诊结果",
+      "field_en": "Pathological diagnosis (confirmed) result",
       "grid": {
         "header": [
           "口腔切片結果代碼",
@@ -1332,15 +1466,15 @@
           ],
           [
             "04",
-            "中度上皮變異（moderate dysplasia, SIN2,"
+            "中度上皮變異（moderate dysplasia, SIN2, atypical hyperplasia)"
           ],
           [
             "05",
-            "a重ty度pic上al皮 hy變pe異rp（lassieav)e re dysplasia, SIN3,"
+            "重度上皮變異（severe dysplasia, SIN3, atypical hyperplasia)"
           ],
           [
             "06",
-            "a原ty位pic癌al（ hycparecripnloasmiaa) in situ）"
+            "原位癌（carcinoma in situ）"
           ],
           [
             "07",
@@ -1446,7 +1580,8 @@
             "其他(others)"
           ]
         ]
-      }
+      },
+      "note": "The manual prints three lists for this field: a first list without a heading, then the ROC 106 (2017) and ROC 113 (2024) form versions. The same code can mean different things in different lists (for example 09, 10, 11 and 12), so read a code together with its form version; the VERSION field, added from ROC 113, records the form version. Codes e, f and g are printed directly under 07 in the 106 list. For code 08 in the 113 list the manual's own English says \"squamous lesions\" while its Chinese says 非鱗狀上皮病變 (non-squamous); the English label here follows the Chinese. In this manual the 106-list rows for 04 and 05 are cut off on the page after \"SIN2,\" and \"SIN3,\"; the rest (\"atypical hyperplasia)\") is in the PDF's text layer and is shown here."
     }
   },
   "raw_text_first_page": "2025年07月22日\n癌症篩檢—口腔癌篩檢檔\n(HEALTH-57：H_BHP_OMS)\n資料庫使用手冊\n一、 檔案內容說明\n檔案代號 H_BHP_OMS 資料筆數 H_BHP_OMS_PD113：418,311筆\nH_BHP_OMS_ CHECK113：420,673筆\nH_BHP_OMS_ CONFIRM113：24,818筆\nH_BHP_OMS_ CUT113：18,207筆\n(以2024年資料為例)\n中文檔名 1. 口腔癌篩檢-個案基本資料檔 英文檔名 Oral Mucosal Screeing\n(H_BHP_OMS_PD)\n2. 口腔癌篩檢-篩檢資料檔\n(H_BHP_OMS_ CHECK)\n3. 口腔癌篩檢-口腔癌確診檔\n(H_BHP_OMS_ CONFIRM)\n4. 口腔癌篩檢-切片資料檔\n(H_BHP_OMS_ CUT)\n檔案大小 H_BHP_OMS_PD113：21 MB 欄位數 1. H_BHP_OMS_PD：10\nH_BHP_OMS_ CHECK113：50 2. H_BHP_OMS_ CHECK：18\nMB 3. H_BHP_OMS_ CONFIRM：18\nH_BHP_OMS_ CONFIRM113：5 4. H_BHP_OMS_ CUT：13\nMB\nH_BHP_OMS_ CUT113：2 MB\n(以2024年資料為例)\n譯碼簿 2025/06/24初版\n屬性 歷史資料檔 週期 無\n更新日期 2025/07/22 更新\n資料描述 1. 國民健康署自民國 99 年起擴大辦理 4 項癌症（大腸癌、口腔癌、乳癌及子宮頸\n癌）篩檢服務，透過全民健保預防保健服務特約醫事服務機構全面提供大腸癌、\n乳癌、子宮頸癌與口腔癌篩檢，並將大腸癌、口腔癌篩檢納入預防保健服務項\n目，及擴大乳癌篩檢對象至 40 歲以上至未滿 45 歲二等親乳癌高危險群（即其\n母親、女兒、姊妹、祖母或外祖母曾患有乳癌）之婦女。\n2. 政府補助 30 歲以上嚼檳榔(含戒除)及吸菸民眾，18 歲以上嚼檳榔之原住民，兩年一次免\n費口腔黏膜檢查。\n3. 口腔癌篩檢檔資料內容:\n1",

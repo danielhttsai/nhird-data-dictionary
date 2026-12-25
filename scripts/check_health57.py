@@ -20,6 +20,15 @@ CONF_CODES = "00 08 09 10 11 12 13 14 15 16 17(99) 20".split()
 RE_CODES = "00 20 12 13 08 09 10 14 15 16 99".split()
 RE_TITLE = "Clinical diagnosis (re-examination) result"
 PD_LEGACY = "ID ID_S ID_ROC ID_TYPE SEX BIRTH_YM LIVING REG NATIVE".split()
+PATHO_CODES = "21 22 23 24 25 26(99)".split()
+# CUT_RESULT is printed as three lists (pp. 11-13): a first list with no heading,
+# then the 106 and 113 form versions. Codes repeat across lists with other meanings.
+CUT_LISTS = [
+    "0 1 2 3 4 5 6 7 a b c d 8".split(),
+    "00 02 03 04 05 06 07 e f g 09 10 11 12 99".split(),
+    "00 02 03 04 05 06 07 08 09 10 11 12 14 15 16 99".split(),
+]
+CUT_HEADINGS = ["106年表單版本", "113年表單版本"]
 
 
 def read(path):
@@ -28,6 +37,36 @@ def read(path):
 
 def key(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
+
+
+def squash(text):
+    """Extraction drops or adds spaces inside Latin text; compare without them."""
+    return "".join(text.split())
+
+
+def check_pathology(version, d, patho, cut, scoped):
+    cbs = d["codebooks"]
+    assert [e["code"] for e in cbs[patho]["entries"]] == PATHO_CODES, f"{version}: PATHO codes"
+    assert cbs[patho]["field_en"] == "Pathological diagnosis result"
+    entries = cbs[cut]["entries"]
+    sections = list(dict.fromkeys(e["section"] for e in entries))
+    assert len(sections) == 3, f"{version}: CUT_RESULT is three lists"
+    lists = [[e["code"] for e in entries if e["section"] == s] for s in sections]
+    assert lists == CUT_LISTS, f"{version}: CUT_RESULT codes merged, missing or duplicated"
+    assert cbs[cut]["field_en"] == "Pathological diagnosis (confirmed) result"
+    assert "form version" in cbs[cut]["note"]
+    # the table as printed: same rows in the same order, the two headings between the lists
+    rows = cbs[cut]["grid"]["rows"]
+    assert [r[0] for r in rows if len(r) == 1] == CUT_HEADINGS
+    assert [[r[0], squash(r[1])] for r in rows if len(r) == 2] == \
+        [[e["code"], squash(e["label_zh"])] for e in entries], f"{version}: CUT_RESULT grid"
+    for name in (patho, cut):
+        for e in cbs[name]["entries"]:
+            assert e["label_en"] == scoped[key(e["label_zh"])], (version, name, e)
+            assert "variation" not in e["label_en"], "上皮變異 is epithelial dysplasia"
+    fields = {(f["table"], f["name_en"]): f for f in d["fields"]}
+    assert fields["H_BHP_OMS_CONFIRM", patho]["name_zh_en"] == cbs[patho]["field_en"]
+    assert fields["H_BHP_OMS_CUT", cut]["name_zh_en"] == cbs[cut]["field_en"]
 
 
 def validate():
@@ -47,9 +86,9 @@ def validate():
     assert cache_for_manual(shared, "Health01") == shared
     assert shared[key("白斑")] == "vitiligo", "shared cache was modified"
 
-    for version, oral, conf in [
-        ("legacy", "ORAL_RESULT", "CONF_RESULT"),
-        ("post-20250624", "ORALRESULT", "CONFIRMRESULT"),
+    for version, oral, conf, patho, cut in [
+        ("legacy", "ORAL_RESULT", "CONF_RESULT", "PATHO", "CUT_RESULT"),
+        ("post-20250624", "ORALRESULT", "CONFIRMRESULT", "PATHOLOGICAL", "CUTRESULT"),
     ]:
         d = read(f"extracted/Health57/{version}.json")
         versions[version] = d
@@ -65,6 +104,7 @@ def validate():
         for name in [oral, conf] + (["RE_EXAMINATION_RESULT"] if version == "legacy" else []):
             for e in cbs[name]["entries"]:
                 assert e["label_en"] == scoped[key(e["label_zh"])], (version, name, e)
+        check_pathology(version, d, patho, cut, scoped)
         pd = [f for f in d["fields"] if f["table"] == "H_BHP_OMS_PD"]
         table = next(t for t in d["tables"] if t["code_short"] == "H_BHP_OMS_PD")
         if version == "legacy":
@@ -96,4 +136,4 @@ def validate():
 
 if __name__ == "__main__":
     validate()
-    print("HEALTH57: PASS — archived PDF hashes, PD rows, codebooks, translations, scoped cache and diff.")
+    print("HEALTH57: PASS — archived PDF hashes, PD rows, codebooks (incl. pathology), translations, scoped cache and diff.")
