@@ -65,6 +65,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 from refresh_state import load_pending, save_pending, write_state
+from translation_overrides import cache_for_manual
 
 if __name__ == "__main__":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
@@ -147,6 +148,9 @@ def load_cache() -> dict[str, str]:
 def stamp_english(data: dict, cache: dict[str, str]) -> None:
     """Give a freshly extracted file the English the cache already knows
     (what translate.py --stamp-only does, for one file)."""
+    code = data.get("code") or str(data.get("source_pdf", "")).split("_", 1)[0]
+    cache = cache_for_manual(cache, code)
+
     def t(obj, en_map):
         for zh_key, en_key in en_map.items():
             zh = (obj.get(zh_key) or "").strip()
@@ -525,7 +529,7 @@ def main():
         v, key, ours, out_path = job["v"], job["key"], job["ours"], job["out_path"]
         label = f"{v['code']} / {v['version_id']}"
         if not job["reason"]:
-            m = Merge(cache, job["old_text"], job["new_text"])
+            m = Merge(cache_for_manual(cache, v["code"]), job["old_text"], job["new_text"])
             ours = m.file(job["base"], ours, job["new"])
             ours["pdf_sha256"] = v["sha256"]
             ours["pdf_url"] = v.get("pdf_url", "")

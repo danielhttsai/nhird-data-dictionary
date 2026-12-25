@@ -26,7 +26,8 @@
     "fields:H_BHP_BCS_DATA": "The legacy manual's header says 51 fields but its table prints 53; shown as printed (the 2025/06/24 manual declares and prints 49)."
   },
   "Health57/legacy": {
-    "fields:H_BHP_OMS_CONFIRM": "The legacy manual's header says 18 fields but its table prints 19; shown as printed."
+    "fields:H_BHP_OMS_CONFIRM": "The legacy manual's header says 18 fields but its table prints 19; shown as printed.",
+    "fields:H_BHP_OMS_PD": "The 2026-11-24 legacy manual declares 10 fields on p. 1 but prints exactly 9 numbered rows (ID through NATIVE) on p. 3; shown as printed. BIRTH_Y is row 10 only in the post-20250624 manual (p. 3); do not infer a legacy field."
   },
   "Health81/legacy": {
     "ref:HOS": "The 權屬別 (HOS) code table is printed in other manuals (e.g. Health01), not in this one."

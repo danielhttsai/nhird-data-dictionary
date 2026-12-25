@@ -39,6 +39,7 @@ SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 from merge_upstream import (load_cache, sha_text, _safe, FILE_EN, FIELD_EN, CB_EN, ENTRY_EN,  # noqa: E402
                             ALL_EN, _field_key, unify)
+from translation_overrides import cache_for_manual
 
 W = re.compile(r"\s+")
 HAN = re.compile(r"[一-鿿]")
@@ -105,6 +106,7 @@ def hand_edited(cur, base_val) -> bool:
 
 def rebuild(old: dict, new: dict, cache, known, keep_missing: bool, report: list,
             base: dict | None = None) -> dict:
+    cache = cache_for_manual(cache, old.get("code", ""))
     out = dict(old)
     pr = new.get("printed") or {}
     if pr.get("code_tables"):

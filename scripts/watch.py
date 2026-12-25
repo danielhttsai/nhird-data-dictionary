@@ -47,6 +47,14 @@ print(comp.stdout.strip())
 if comp.returncode != 0:
     bad = True
 
+# 1c) context-specific oral screening terminology and codebook regressions
+health57 = subprocess.run([sys.executable, os.path.join(HERE, 'check_health57.py')],
+                          capture_output=True, text=True, encoding='utf-8',
+                          errors='replace', cwd=ROOT)
+print(health57.stdout.strip() or health57.stderr.strip())
+if health57.returncode != 0:
+    bad = True
+
 # 2) live listing: absolute coverage check + delta vs baseline
 try:
     now = live_codes()

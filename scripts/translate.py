@@ -20,6 +20,8 @@ from pathlib import Path
 
 import httpx
 
+from translation_overrides import cache_for_manual
+
 # Force UTF-8 stdout/stderr so rare CJK in progress lines never crashes the run.
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
@@ -177,7 +179,7 @@ def stamp_translations(cache: dict[str, str], only_files: list[str] | None = Non
     def t(s):
         if not s:
             return ""
-        return cache.get(sha(s), "")
+        return local_cache.get(sha(s), "")
 
     n_files = 0
     for json_path in sorted(EXTRACTED.glob("*/*.json")):
@@ -190,6 +192,7 @@ def stamp_translations(cache: dict[str, str], only_files: list[str] | None = Non
         if only_files and json_path.parent.name not in only_files:
             continue
         d = json.loads(json_path.read_text(encoding="utf-8"))
+        local_cache = cache_for_manual(cache, json_path.parent.name)
         for f in d.get("fields", []):
             f["name_zh_en"] = t(f.get("name_zh", ""))
             f["description_en"] = t(f.get("description_zh", ""))
