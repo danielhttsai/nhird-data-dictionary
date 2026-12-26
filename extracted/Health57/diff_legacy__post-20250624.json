@@ -3,7 +3,7 @@
   "earlier_version_id": "legacy",
   "later_version_id": "post-20250624",
   "earlier_field_count": 61,
-  "later_field_count": 59,
+  "later_field_count": 61,
   "added": [
     {
       "seq": 1,
@@ -1124,24 +1124,6 @@
       "description_en": "See the codebook."
     },
     {
-      "seq": 14,
-      "name_zh": "臨床診斷（複檢）結果",
-      "name_en": "RE_EXAMINATION_RESULT",
-      "type": "Char",
-      "length": 2,
-      "description_zh": "詳譯碼簿說明\n114年起新增。",
-      "table": "H_BHP_OMS_CUT",
-      "available_notes": [
-        {
-          "roc_year": 114,
-          "ad_year": 2025,
-          "marker": "起"
-        }
-      ],
-      "name_zh_en": "Clinical diagnosis (re-examination) result",
-      "description_en": "See the codebook. Added from ROC year 114 (2025)."
-    },
-    {
       "seq": 15,
       "name_zh": "轉診醫療院所代碼",
       "name_en": "TRANS_UNIT",
@@ -1164,24 +1146,6 @@
       "available_notes": [],
       "name_zh_en": "Pathological diagnosis result",
       "description_en": "See the codebook."
-    },
-    {
-      "seq": 15,
-      "name_zh": "病理切片",
-      "name_en": "HASCUT",
-      "type": "Char",
-      "length": 1,
-      "description_zh": "0：無；1：有\n114年起新增。",
-      "table": "H_BHP_OMS_CUT",
-      "available_notes": [
-        {
-          "roc_year": 114,
-          "ad_year": 2025,
-          "marker": "起"
-        }
-      ],
-      "name_zh_en": "Pathology biopsy",
-      "description_en": "0: No; 1: Yes. Added from ROC year 114 (2025)."
     },
     {
       "seq": 16,

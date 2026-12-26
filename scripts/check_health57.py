@@ -133,7 +133,7 @@ def validate():
         assert [e["code"] for e in entries] == ORAL_CODES, f"{version}: missing/duplicate oral codes"
         assert [[e["code"], e["label_zh"]] for e in entries] == cb["grid"]["rows"]
         assert [e["code"] for e in cbs[conf]["entries"]] == CONF_CODES
-        for name in [oral, conf] + (["RE_EXAMINATION_RESULT"] if version == "legacy" else []):
+        for name in [oral, conf, "RE_EXAMINATION_RESULT"]:
             for e in cbs[name]["entries"]:
                 assert e["label_en"] == scoped[key(e["label_zh"])], (version, name, e)
         check_pathology(version, d, patho, cut, scoped)
@@ -157,6 +157,28 @@ def validate():
             assert [f["seq"] for f in pd] == list(range(1, 11))
             assert table["field_count_declared"] == table["fields_parsed"] == 10
             assert (pd[-1]["name_en"], pd[-1]["type"], pd[-1]["length"]) == ("BIRTH_Y", "Char", 4)
+            assert d["field_count_declared"] == len(d["fields"]) == 61
+            assert d["field_count_parts"] == [10, 18, 18, 15]
+            assert d["doc_last_updated"] == manifest["doc_last_updated"] == "2026-11-24"
+            cut_table = next(t for t in d["tables"] if t["code_short"] == "H_BHP_OMS_CUT")
+            assert cut_table["field_count_declared"] == cut_table["fields_parsed"] == 15
+            check_table = next(t for t in d["tables"] if t["code_short"] == "H_BHP_OMS_CHECK")
+            assert check_table["field_count_declared"] == check_table["fields_parsed"] == 18
+            assert (check_table["file_size_raw"], cut_table["file_size_raw"]) == ("64 MB", "2 MB")
+            confirm = next(f for f in d["fields"] if f["table"] == "H_BHP_OMS_CONFIRM" and f["name_en"] == "CONFIRMUNIT_HOS")
+            assert (confirm["seq"], confirm["type"], confirm["length"]) == (15, "Char", 2)
+            reexam = cbs["RE_EXAMINATION_RESULT"]
+            assert reexam["field_en"] == RE_TITLE
+            assert [e["code"] for e in reexam["entries"]] == RE_CODES
+            fields = {f["name_en"]: f for f in d["fields"] if f["table"] == "H_BHP_OMS_CUT"}
+            assert sorted(f["seq"] for f in fields.values()) == list(range(1, 16))
+            for name, seq, length in [("RE_EXAMINATION_RESULT", 14, 2), ("HASCUT", 15, 1)]:
+                f = fields[name]
+                assert (f["seq"], f["type"], f["length"]) == (seq, "Char", length)
+                assert f["description_en"] == scoped[key(f["description_zh"])]
+                assert (f["available_notes"][0]["roc_year"], f["available_notes"][0]["ad_year"]) == (114, 2025)
+            assert d["printed"]["code_tables"]["RE_EXAMINATION_RESULT"] == 11
+
 
     # Structural diff includes full field objects for additions/removals.
     diff = read("extracted/Health57/diff_legacy__post-20250624.json")
