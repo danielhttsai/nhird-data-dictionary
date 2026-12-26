@@ -1,5 +1,5 @@
 """Crawl the MOHW Department of Statistics database-manual listing
-(https://dep.mohw.gov.tw/DOS/lp-2503-113-xCat-DOS_dc002-N-20.html, N = 1, 2, …)
+(both dc002 and dc013, using the published pagination)
 and bring raw_pdfs/ and manifest.json up to date with it.
 
 Each listing row carries TWO date columns (first-published, last-updated, ROC
@@ -29,6 +29,7 @@ import sys
 import time
 import warnings
 from dataclasses import dataclass, asdict
+from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -49,7 +50,21 @@ RAW_DIR = ROOT / "raw_pdfs"
 MANIFEST = ROOT / "manifest.json"
 
 LIST_URL = "https://dep.mohw.gov.tw/DOS/lp-2503-113-xCat-DOS_dc002-{n}-20.html"
+# dc002 is the original listing; dc013 contains the new applicability versions.
+LIST_URLS = (LIST_URL, LIST_URL.replace("dc002", "dc013"))
+PAGE_SIZE = 20
 MAX_LIST_PAGES = 40
+PAGER_RE = re.compile(r"共(\d+)筆資料，第(\d+)/(\d+)頁，?")
+# Preserve the existing parser's scope. These four *specific* dc002 rows are
+# not ingested by the current parser: two non-manual counts and two titles with
+# hyphenated prefixes that need a separate identity/curation review. Do not
+# silently exclude other newly unrecognised rows.
+KNOWN_DC002_SKIPS = frozenset({
+    "Health-102_COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔(2021-2022)",
+    "Society-12-1_台灣地區老人健康之社會因素與生物指標研究調查檔",
+    "衛生福利資料檔筆數",
+    "衛生福利資料檔筆數(20250624起適用)",
+})
 UA = "nhird-data-dictionary-fetcher/0.1 (https://github.com)"
 
 # Code at the start of the title: e.g. "Health01_..." or "Welfare10_..." or "Society12-1_..."
@@ -252,22 +267,117 @@ def get(client: httpx.Client, url: str, timeout: int = 60, tries: int = 3) -> ht
     raise AssertionError("unreachable")
 
 
+def checked_listing_page(html: str, url: str, n: int,
+                         allowed_skips: frozenset[str]) -> tuple[int, int, list[PdfVersion], set[str]]:
+    """Validate the actual table and both pager copies before accepting a page.
+
+    The pager counts *all* listing rows, including non-manual entries. Compare
+    that count to raw rows, not to the result of CODE_RE filtering.
+    """
+    def fail(reason: str):
+        raise RuntimeError(f"Incomplete MOHW listing {url}: {reason}")
+
+    tree = HTMLParser(html)
+    pagers = tree.css("section.page")
+    if len(pagers) != 2:
+        fail("missing/changed pagination")
+    metadata = []
+    for pager in pagers:
+        info = pager.css_first("span.hidden-xs")
+        current = pager.css_first("li.here a[href]")
+        match = PAGER_RE.fullmatch(re.sub(r"\s+", "", info.text(strip=True))) if info else None
+        if not match or current is None or urljoin(url, current.attributes["href"].strip()) != url:
+            fail("wrong category/page or unreadable pager")
+        metadata.append(tuple(map(int, match.groups())))
+    if metadata[0] != metadata[1]:
+        fail("pagination copies disagree")
+    total, page, last = metadata[0]
+    if not (total > 0 and page == n <= last <= MAX_LIST_PAGES
+            and last == (total + PAGE_SIZE - 1) // PAGE_SIZE):
+        fail("invalid or excessive page count")
+
+    tables = tree.css("section.listTb table")
+    if len(tables) != 1:
+        fail("missing/ambiguous listing table")
+    raw = tables[0].css("tbody tr")
+    if len(raw) != min(PAGE_SIZE, total - (n - 1) * PAGE_SIZE):
+        fail("raw row count disagrees with pagination")
+
+    # Reconcile the existing parser with the actual row title, two dates and
+    # first download link. Any silently dropped or spurious manual is unsafe.
+    expected = {}
+    titles = set()
+    for row in raw:
+        t = row.css_first("td.title")
+        title = t.text(strip=True) if t else ""
+        if not title or title in titles:
+            fail("missing/repeated title")
+        titles.add(title)
+        if title in allowed_skips:
+            print(f"   ! existing parser excludes: {title}")
+            continue
+        code, _ = normalize_code(title)
+        if not code:
+            fail(f"unrecognised title: {title}")
+        dates = [x.text(strip=True) for x in row.css("td time")]
+        if len(dates) != 2 or not all(ROC_DATE_RE.fullmatch(x) for x in dates):
+            fail(f"missing/invalid dates: {title}")
+        dates = [parse_roc_date(x) for x in dates]
+        try:
+            for value in dates:
+                date.fromisoformat(value)
+        except ValueError:
+            fail(f"invalid calendar date: {title}")
+        hrefs = [x.attributes.get("href", "") for x in row.css("a[href]")]
+        link = next((x for x in hrefs if "/dl-" in x), "")
+        if not link:
+            fail(f"missing download link: {title}")
+        link = urljoin("https://www.mohw.gov.tw/", link)
+        expected[title] = (code, detect_version(title)[0], dates[0], dates[1], link)
+
+    parsed = parse_listing(tables[0].html, n)
+    actual = {v.name_zh: (v.code, v.version_id, v.doc_first_published,
+                         v.doc_last_updated, v.detail_url) for v in parsed}
+    if len(actual) != len(parsed) or actual != expected:
+        fail("parsed rows do not reconcile with listing table")
+    return total, last, parsed, titles
+
+
 def crawl_listing(client: httpx.Client) -> list[PdfVersion]:
-    """Walk the listing pages until one adds nothing new (past the last page the
-    site serves the last page again)."""
+    """Return only after both categories have been read completely.
+
+    A 200 error page, partial list, stale duplicate or changing pagination
+    must abort the refresh, not be treated as an authoritative withdrawal.
+    """
     versions: list[PdfVersion] = []
-    seen: set[str] = set()
-    for n in range(1, MAX_LIST_PAGES + 1):
-        url = LIST_URL.format(n=n)
-        r = get(client, url)
-        r.encoding = "utf-8"
-        rows = [v for v in parse_listing(r.text, n) if v.detail_url not in seen]
-        print(f"[page {n}] {url}  new rows: {len(rows)}")
-        if not rows:
-            break
-        seen.update(v.detail_url for v in rows)
-        versions.extend(rows)
-        time.sleep(0.4)
+    for template in LIST_URLS:
+        seen_titles: set[str] = set()
+        seen_urls: set[str] = set()
+        expected = None
+        n = 1
+        while True:
+            url = template.format(n=n)
+            r = get(client, url)
+            r.encoding = "utf-8"
+            total, last, rows, titles = checked_listing_page(
+                r.text, url, n, KNOWN_DC002_SKIPS if template == LIST_URL else frozenset())
+            if expected is None:
+                expected = (total, last)
+            elif expected != (total, last):
+                raise RuntimeError(f"MOHW pagination changed during crawl: {url}")
+            urls = {v.detail_url for v in rows}
+            if seen_titles & titles or seen_urls & urls or len(urls) != len(rows):
+                raise RuntimeError(f"MOHW repeated listing rows: {url}")
+            seen_titles.update(titles)
+            seen_urls.update(urls)
+            versions.extend(rows)
+            print(f"[page {n}/{last}] {url}  manual rows: {len(rows)}")
+            if n == last:
+                if len(seen_titles) != total or not seen_urls:
+                    raise RuntimeError(f"MOHW listing incomplete: {url}")
+                break
+            n += 1
+            time.sleep(0.4)
     return versions
 
 

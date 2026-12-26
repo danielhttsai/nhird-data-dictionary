@@ -1,7 +1,7 @@
 # NHIRD / HWDC Data Dictionary
 
 A browsable, version-controlled visualization of every field in every public **MOHW Health and Welfare Data Center (HWDC)** database manual — the same PDFs at
-<https://dep.mohw.gov.tw/DOS/lp-2503-113-xCat-DOS_dc002-1-20.html>.
+<https://dep.mohw.gov.tw/DOS/lp-2503-113-xCat-DOS_dc002-1-20.html> and the newer applicability listing <https://dep.mohw.gov.tw/DOS/lp-2503-113-xCat-DOS_dc013-1-20.html>.
 
 For each file (Health01, Welfare10, Society17, …) the site shows:
 - File-level metadata (CHN / EN name, record count, frequency, primary keys)
@@ -17,7 +17,7 @@ It also carries a **drug code lookup** (`/drugs`): 45,000 NHI drug codes with pr
 (deployment URL will appear after first GH Pages publish)
 
 ## How it stays current
-`.github/workflows/refresh-mohw-pdfs.yml` runs every Monday. It re-crawls the MOHW listing, commits what changed and redeploys the site.
+`.github/workflows/refresh-mohw-pdfs.yml` runs every Monday. It re-crawls both MOHW listing categories (original and 20250624 applicability), commits what changed and redeploys the site. Pagination, raw row counts and parsed rows must reconcile for both categories before downloads or unlisted status updates begin. An incomplete or changed listing aborts the refresh rather than falsely marking manuals as withdrawn.
 
 The JSON in `extracted/` is curated: it carries the translations, hand corrections, OCR-recovered tables and code tables built from other sources. So a revised PDF is never re-extracted over it. `scripts/merge_upstream.py` extracts the old and the new PDF, and applies to the curated JSON only what differs between the two; a value edited by hand is kept and the upstream change reported instead. `manifest.json` is merged the same way: entries that do not come from the listing (files unpacked from the survey ZIPs, the TWCR manuals, files added by hand) are left alone.
 
