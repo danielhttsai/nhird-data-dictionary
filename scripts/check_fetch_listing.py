@@ -88,11 +88,29 @@ class ListingTest(unittest.TestCase):
     def test_known_exclusions_and_unrecognised_title(self):
         fixture = pages()
         skips = sorted(f.KNOWN_DC002_SKIPS)
-        fixture[f.LIST_URLS[0].format(n=1)] = page("dc002", 1, 5, 1,
+        fixture[f.LIST_URLS[0].format(n=1)] = page("dc002", 1, 1+len(skips), 1,
             [manual("Health01_舊版", 1)] + [manual(t, 900+i) for i, t in enumerate(skips)])
         self.assertEqual(len(crawl(fixture)), 3)
         fixture[f.LIST_URLS[0].format(n=1)] = page("dc002", 1, 2, 1,
             [manual("Health01_舊版", 1), manual("Unexpected database", 2)])
+        with self.assertRaises(RuntimeError):
+            crawl(fixture)
+
+    def test_health102_exact_alias(self):
+        title = "Health-102_COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔(2021-2022)"
+        self.assertEqual(f.normalize_code(title), ("Health102","Health"))
+        self.assertEqual(f.detect_version(title)[0], "legacy")
+        self.assertNotIn(title, f.KNOWN_DC002_SKIPS)
+        self.assertEqual(len(f.KNOWN_DC002_SKIPS), 3)
+        for other in (*f.KNOWN_DC002_SKIPS, title.replace("2021-2022","2021-2023"), "Health-103_其他"):
+            self.assertEqual(f.normalize_code(other), (None,None))
+        old = f.LIST_URLS[0].format(n=1)
+        new = f.LIST_URLS[1].format(n=1)
+        fixture = {old: page("dc002",1,4,1,[manual(title,95601)] + [manual(t,900+i) for i,t in enumerate(sorted(f.KNOWN_DC002_SKIPS))]),
+                   new: page("dc013",1,1,1,[manual("Health102_COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔(20250624起適用)",100539)])}
+        rows=crawl(fixture)
+        self.assertEqual([(r.code,r.version_id) for r in rows],[("Health102","legacy"),("Health102","post-20250624")])
+        fixture[old]=page("dc002",1,1,1,[manual(title.replace("2021-2022","2021-2023"),95601)])
         with self.assertRaises(RuntimeError):
             crawl(fixture)
 

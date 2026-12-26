@@ -27,6 +27,7 @@ function safeName(name) {
 // filename.
 function cleanListingTitle(s) {
   if (!s) return '';
+  if (s === 'Health-102_COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔(2021-2022)') return 'COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔';
   let t = String(s)
     // Drop the code prefix incl. a "-N" suffix (Society12-1) and any separator
     // that follows it (underscore, space, or dash).

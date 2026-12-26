@@ -60,7 +60,6 @@ PAGER_RE = re.compile(r"共(\d+)筆資料，第(\d+)/(\d+)頁，?")
 # hyphenated prefixes that need a separate identity/curation review. Do not
 # silently exclude other newly unrecognised rows.
 KNOWN_DC002_SKIPS = frozenset({
-    "Health-102_COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔(2021-2022)",
     "Society-12-1_台灣地區老人健康之社會因素與生物指標研究調查檔",
     "衛生福利資料檔筆數",
     "衛生福利資料檔筆數(20250624起適用)",
@@ -142,6 +141,9 @@ def detect_version(name_zh: str) -> tuple[str, str]:
 
 
 def normalize_code(title: str) -> tuple[str | None, str | None]:
+    # Exact reviewed legacy title; never broaden the generic prefix regex.
+    if title == "Health-102_COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔(2021-2022)":
+        return "Health102", "Health"
     m = CODE_RE.match(title)
     if not m:
         return None, None
@@ -191,7 +193,7 @@ def parse_listing(html: str, page_no: int) -> list[PdfVersion]:
         # Title is typically the first long text part
         title = ""
         for t in text_parts:
-            if CODE_RE.match(t):
+            if normalize_code(t)[0]:
                 title = t
                 break
         if not title:

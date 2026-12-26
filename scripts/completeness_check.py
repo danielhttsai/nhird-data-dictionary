@@ -61,6 +61,45 @@ def check(d: dict) -> list[tuple[str, str]]:
     rows = len({(f.get("table"), f.get("seq")) for f in fields})
     if not tables and d.get("field_count_declared") is not None and rows != d["field_count_declared"]:
         out.append(("fields", f"header declares {d['field_count_declared']} fields, shown {rows}"))
+    # Health102 has two source-reviewed editions with different schemas. Fail
+    # closed if a refresh silently drops the second table, source metadata or
+    # curated English, or changes the reviewed source identity.
+    if d.get("code") == "Health102" and d.get("version_id") in ("legacy", "post-20250624"):
+        legacy = d["version_id"] == "legacy"
+        sha = ("1cf7340aeb98646b3238fd018d59a162486f3d9cd4183209d5e038ab1b8bc1ec"
+               if legacy else "15ab40ff300d0f88a9918deea02c4548fd38e6a051a3dba15557391652f0db90")
+        brand, date = ("Brand", "InoculationDate") if legacy else ("BRAND", "INOCULATIONDATE")
+        id_width = 12 if legacy else 20
+        part1 = [("ID" if legacy else "IDNO", id_width),
+                 ("ID_ROC" if legacy else "IDNO_ROC", 1), ("BIRTH_YM", 10),
+                 ("Sex" if legacy else "GENDER", 1)]
+        for n in range(1, 11):
+            part1.extend([(brand + str(n), 11 if n in (3, 10) else 14), (date + str(n), 10)])
+        part2 = [("ID", id_width), ("BIRTH_YM", 10), ("Covid_DiagnosedDate", 10),
+                 ("Covid_DeathStatus", 1), ("Covid_ModerateorSevere_Status", 1)]
+        part2.insert(1 if legacy else 5, ("ID_ROC", 1))
+        expected = [(t, i, k, "Char", n) for t, ps in (("part1", part1), ("part2", part2))
+                    for i, (k, n) in enumerate(ps, 1)]
+        actual = [(x.get("table"), x.get("seq"), x.get("name_en"), x.get("type"), x.get("length"))
+                  for x in fields]
+        codes = ["AZ", "Moderna", "BioNTech", "Medigen", "Janssen", "Sinopharm", "Sinovac",
+                 "Bharat", "Novavax", "SputnikV", "bModerna_BA1", "bModerna_BA4/5",
+                 "Novavax_XBB", "Moderna_XBB"]
+        books_ok = (set(cbs) == {brand + str(n) for n in range(1, 11)}
+                    and all([e.get("code") for e in cb.get("entries", [])] == codes
+                            and all(e.get("label_zh") and e.get("label_en") for e in cb["entries"])
+                            for cb in cbs.values()))
+        if (d.get("pdf_sha256") != sha or d.get("page_count") != 6
+                or actual != expected or d.get("field_count_declared") != 30
+                or (d.get("printed") or {}).get("field_rows") != 30 or not books_ok
+                or any(not x.get("name_zh_en") or not x.get("description_en") for x in fields)
+                or [t.get("source_table_code") for t in tables] != ["H_CDC_COVID19_1", "H_CDC_COVID19_2"]
+                or [t.get("field_count_declared") for t in tables] != [24, 6]
+                or not d.get("primary_keys_raw") or not d.get("primary_keys_en")
+                or not d.get("file_size_raw") or "31 December 2023" not in d.get("data_description_en", "")
+                or "31 December 2022" not in d.get("data_description_en", "")
+                or "20 March 2023" not in d.get("data_description_en", "")):
+            out.append(("health102_source", "Reviewed Health102 source, exact field schema, bilingual metadata or shared Ecode coverage changed; re-review the manual."))
     printed = d.get("printed") or {}
     # Society17 2017–2020 has one physical field for each file+column code,
     # but the manuals print 83 additional year-specific definitions. Count
