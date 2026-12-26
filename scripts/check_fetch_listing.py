@@ -101,18 +101,26 @@ class ListingTest(unittest.TestCase):
         self.assertEqual(f.normalize_code(title), ("Health102","Health"))
         self.assertEqual(f.detect_version(title)[0], "legacy")
         self.assertNotIn(title, f.KNOWN_DC002_SKIPS)
-        self.assertEqual(len(f.KNOWN_DC002_SKIPS), 3)
+        self.assertEqual(len(f.KNOWN_DC002_SKIPS), 2)
         for other in (*f.KNOWN_DC002_SKIPS, title.replace("2021-2022","2021-2023"), "Health-103_其他"):
             self.assertEqual(f.normalize_code(other), (None,None))
         old = f.LIST_URLS[0].format(n=1)
         new = f.LIST_URLS[1].format(n=1)
-        fixture = {old: page("dc002",1,4,1,[manual(title,95601)] + [manual(t,900+i) for i,t in enumerate(sorted(f.KNOWN_DC002_SKIPS))]),
+        fixture = {old: page("dc002",1,3,1,[manual(title,95601)] + [manual(t,900+i) for i,t in enumerate(sorted(f.KNOWN_DC002_SKIPS))]),
                    new: page("dc013",1,1,1,[manual("Health102_COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔(20250624起適用)",100539)])}
         rows=crawl(fixture)
         self.assertEqual([(r.code,r.version_id) for r in rows],[("Health102","legacy"),("Health102","post-20250624")])
         fixture[old]=page("dc002",1,1,1,[manual(title.replace("2021-2022","2021-2023"),95601)])
         with self.assertRaises(RuntimeError):
             crawl(fixture)
+
+    def test_sebas_exact_alias(self):
+        title = "Society-12-1_台灣地區老人健康之社會因素與生物指標研究調查檔"
+        self.assertEqual(f.normalize_code(title), ("Society12-1", "Society"))
+        self.assertNotIn(title, f.KNOWN_DC002_SKIPS)
+        self.assertEqual(f.detect_version(title)[0], "legacy")
+        self.assertEqual(f.normalize_code("Society-12-1_其他"), (None,None))
+        self.assertEqual(f.normalize_code("Society12_其他"), ("Society12","Society"))
 
     def test_fail_closed(self):
         u1 = f.LIST_URLS[0].format(n=1)

@@ -1,6 +1,7 @@
 // Build the site/static/data/ payload from ../extracted and ../manifest.json.
 // Runs before vite dev / build.
 import fs from 'node:fs';
+import {clearSebasAppendix,prepareSebasAppendix,checkSebasManifest} from './prepare-sebas-appendix.js';
 import path from 'node:path';
 import { clearSociety17Appendix, prepareSociety17Appendix, society17VariantSearch } from './prepare-society17-appendix.js';
 
@@ -14,6 +15,7 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(path.join(OUT, 'file'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'fields'), { recursive: true });
 clearSociety17Appendix(OUT);
+clearSebasAppendix(OUT);
 
 // Mirror scripts/extract_all.py _safe(): make a filename-safe slug from a
 // version_id (Unicode word chars + dash kept, everything else → "_", cap 80).
@@ -27,6 +29,7 @@ function safeName(name) {
 // filename.
 function cleanListingTitle(s) {
   if (!s) return '';
+  if (s === 'Society-12-1_台灣地區老人健康之社會因素與生物指標研究調查檔') return '台灣地區老人健康之社會因素與生物指標研究調查檔';
   if (s === 'Health-102_COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔(2021-2022)') return 'COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔';
   let t = String(s)
     // Drop the code prefix incl. a "-N" suffix (Society12-1) and any separator
@@ -110,7 +113,7 @@ const CANON_EN = {
   Health99: 'Adult Preventive Health Service Database',
   Society10: '2013 National Health Interview Survey',
   Society12: 'Social Environmental Biomarker of Aging Study (SEBAS)',
-  'Society12-1': 'Social Environmental Biomarker of Aging Study (SEBAS)',
+  'Society12-1': 'Social Environment and Biomarkers of Aging Study (SEBAS)',
   Society17: 'Survey Questionnaires (by Age Group), Physical Examination & 24-Hour Diet Recall',
   Welfare04: 'Low-income and Middle-income Family Living Condition Survey',
   Welfare05: 'Senior Citizen Condition Survey 2013',
@@ -145,6 +148,7 @@ function cleanEnglishName(s) {
 }
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
+checkSebasManifest(manifest);
 const qa = fs.existsSync(QA) ? JSON.parse(fs.readFileSync(QA, 'utf8')) : { entries: [] };
 const qaByKey = new Map(qa.entries.map(e => [`${e.code}|${e.version_id}`, e]));
 
@@ -297,7 +301,7 @@ for (const [code, versions] of byCode) {
       );
       fields_file = fname;
     }
-    const appendix_file = prepareSociety17Appendix(ROOT, OUT, code, v, ex);
+    const appendix_file = prepareSociety17Appendix(ROOT, OUT, code, v, ex) || prepareSebasAppendix(ROOT, OUT, code, v, ex);
     const garbled = ex ? isGarbled(ex) : false;
     return {
       ...v,
@@ -340,7 +344,7 @@ for (const [code, versions] of byCode) {
         ...(f.table ? { t: f.table } : {}),
         // Survey (xls) fields already carry their question text in name_zh,
         // so skip the description there to keep the global index lean.
-        d: society17VariantSearch(code, v, f) ?? (v.file_type === 'xls' ? '' : (f.description_zh || '').slice(0, 70))
+        d: society17VariantSearch(code, v, f) ?? (code === 'Society12-1' && v.file_type === 'xls' ? (f.description_en || '').slice(0,70) : v.file_type === 'xls' ? '' : (f.description_zh || '').slice(0, 70))
       });
     }
   }

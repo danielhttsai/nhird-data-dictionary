@@ -236,6 +236,14 @@ def main():
         low = stem.lower()
 
         scanned += 1
+        if code == "Society12-1":
+            if stem not in {"2000譯碼本_v2", "2006譯碼本_v2"}:
+                raise ValueError(f"Unreviewed SEBAS workbook: {xp.name}")
+            wave = wave_from_name(stem)
+            version_id = f"{parent_vid}__xls_{wave}_{safe(stem)[:20]}"
+            if (code, version_id) not in have:
+                raise ValueError(f"SEBAS workbook requires source and bilingual audit: {version_id}")
+            continue  # retain reviewed fields; Laboratory Values is not a field sheet
         fields = parse_excel(xp)
         if len(fields) < 3:
             continue

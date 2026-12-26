@@ -35,9 +35,25 @@ def fix_zip_name(name: str) -> str:
     return name
 
 
-def derive_wave_id(stem: str, code: str = "") -> tuple[str, str]:
+def derive_wave_id(stem: str, code: str = "", source_parent: str = "", parent_version: str = "") -> tuple[str, str]:
     """Return (wave_id, wave_label) from a PDF filename stem."""
     s = stem
+    if code == "Society12-1":
+        if s == "資料庫使用手冊_Society12-1_台灣地區老人健康之社會因素與生物指標研究調查檔":
+            return "wave_SEBAS_manual", "SEBAS manual"
+        if s == "資料庫使用手冊_Society12-1_台灣地區老人健康之社會因素與生物指標研究調查檔(20250624起適⽤)":
+            return "wave_資料庫使用手冊_Society12-1_台灣地區老人健康之社會因素與生物指標研究調查檔_202506", "SEBAS manual"
+        if s == "12小時尿液、血液檢體收集問卷":
+            if source_parent == "西元2006年(民國95年)":
+                return "wave_AD2006_12小時尿液_血液檢體收集問卷", "2006 · " + s
+            if source_parent == "西元2000年(民國89年)":
+                return "wave_12小時尿液_血液檢體收集問卷", "2000 · " + s
+            raise ValueError(f"Unreviewed SEBAS specimen form directory: {source_parent!r}")
+        names = {"健康檢查記錄表": "2000", "初訪問卷": "2000",
+                 "健康檢查紀錄表": "2006", "壓力感受量表": "2006", "家訪問卷": "2006"}
+        if s in names and source_parent.startswith("西元" + names[s] + "年"):
+            return "wave_" + s, names[s] + " · " + s
+        raise ValueError(f"Unreviewed SEBAS PDF identity: {stem!r} {source_parent!r}")
     # Society20 contains two distinct 2021 survey instruments. Use their
     # stable source identities, rather than a revision-date suffix, so that
     # the same member is registered consistently across applicability versions.
@@ -100,6 +116,8 @@ def main():
                     if info.is_dir():
                         continue
                     fname = fix_zip_name(info.filename)
+                    if v["code"] == "Society12-1" and Path(fname).name.startswith("~$"):
+                        continue
                     out_path = target / fname
                     out_path.parent.mkdir(parents=True, exist_ok=True)
                     with z.open(info) as src, out_path.open("wb") as dst:
@@ -115,7 +133,7 @@ def main():
         # Welfare19 111年 0-6 / 6-12 / 12-18) share a year: the wave id is then made
         # unique with the part of the name that tells them apart. The manual that
         # already holds the plain id keeps it, so existing links still resolve.
-        ids = {p: derive_wave_id(p.stem, v["code"]) for p in pdfs}
+        ids = {p: derive_wave_id(p.stem, v["code"], p.parent.name, v["version_id"]) for p in pdfs}
         registered = {(x["code"], x["version_id"]): x.get("local_filename") for x in versions}
         taken: dict[str, Path] = {}
         for p in pdfs:

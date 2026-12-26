@@ -55,12 +55,9 @@ LIST_URLS = (LIST_URL, LIST_URL.replace("dc002", "dc013"))
 PAGE_SIZE = 20
 MAX_LIST_PAGES = 40
 PAGER_RE = re.compile(r"共(\d+)筆資料，第(\d+)/(\d+)頁，?")
-# Preserve the existing parser's scope. These four *specific* dc002 rows are
-# not ingested by the current parser: two non-manual counts and two titles with
-# hyphenated prefixes that need a separate identity/curation review. Do not
-# silently exclude other newly unrecognised rows.
+# Two non-manual count tables remain excluded; reviewed exact aliases are handled below.
+# Do not silently exclude other newly unrecognised rows.
 KNOWN_DC002_SKIPS = frozenset({
-    "Society-12-1_台灣地區老人健康之社會因素與生物指標研究調查檔",
     "衛生福利資料檔筆數",
     "衛生福利資料檔筆數(20250624起適用)",
 })
@@ -144,6 +141,8 @@ def normalize_code(title: str) -> tuple[str | None, str | None]:
     # Exact reviewed legacy title; never broaden the generic prefix regex.
     if title == "Health-102_COVID-19疫苗接種與COVID-19確診、中重症及死亡資料檔(2021-2022)":
         return "Health102", "Health"
+    if title == "Society-12-1_台灣地區老人健康之社會因素與生物指標研究調查檔":
+        return "Society12-1", "Society"
     m = CODE_RE.match(title)
     if not m:
         return None, None

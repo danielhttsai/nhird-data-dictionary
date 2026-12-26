@@ -16,11 +16,19 @@ export const load = async ({ fetch, params, url }) => {
   const withFields = (file.versions || []).filter((v) => v.fields_file);
   const target =
     withFields.find((v) => v.version_id === wanted) ||
+    (file.code === 'Society12-1' ? withFields.filter((v) => v.file_type === 'xls' && v.field_count > 0).at(-1) : null) ||
     withFields.filter((v) => v.file_type !== 'xls').at(-1) ||
     withFields.at(-1);
 
   const occurrences = [];
-  if (target) {
+  // A bare SEBAS field route can name a variable that exists only in 2000.
+  // Prefer the newest released codebook containing it, but never override a
+  // valid explicit version query (including a blank instrument).
+  const explicit = withFields.find(v => v.version_id === wanted);
+  const candidates = file.code === 'Society12-1' && !explicit
+    ? withFields.filter(v => v.file_type === 'xls' && v.field_count > 0).slice().reverse()
+    : target ? [target] : [];
+  for (const target of candidates) {
     const fr = await fetch(`${base}/data/fields/${target.fields_file}`);
     if (fr.ok) {
       const fd = await fr.json();
@@ -39,6 +47,7 @@ export const load = async ({ fetch, params, url }) => {
           codebook: fd.codebooks?.[params.name] || (f.table ? fd.codebooks?.[f.name_en] : null)
             || (f.codebook_ref ? fd.codebooks?.[f.codebook_ref] : null) || null
         });
+        break;
       }
     }
   }

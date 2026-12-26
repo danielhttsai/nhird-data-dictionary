@@ -69,6 +69,30 @@
           <p class="whitespace-pre-line leading-relaxed text-slate-500 text-sm mt-2">{latest.field.description_zh}</p>
         {/if}
       </div>
+      {#if latest.field.value_labels_en || latest.field.value_labels}
+        <div class="col-span-2">
+          <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold mb-1">Value labels / 欄位代碼描述</div>
+          <p class="whitespace-pre-line">{latest.field.value_labels_en || latest.field.value_labels}</p>
+          {#if latest.field.value_labels && latest.field.value_labels !== latest.field.value_labels_en}<p class="whitespace-pre-line text-slate-500">{latest.field.value_labels}</p>{/if}
+        </div>
+      {/if}
+      {#if latest.field.supplementary_en || latest.field.supplementary_zh}
+        <div class="col-span-2">
+          <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold mb-1">Supplementary notes / 補充說明</div>
+          <p class="whitespace-pre-line">{latest.field.supplementary_en || latest.field.supplementary_zh}</p>
+          {#if latest.field.supplementary_zh !== latest.field.supplementary_en}<p class="whitespace-pre-line text-slate-500">{latest.field.supplementary_zh}</p>{/if}
+        </div>
+      {/if}
+      {#if latest.field.source_markers?.length}
+        <div class="col-span-2">
+          <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold mb-1">Source document marks / 欄位來源</div>
+          {#each latest.field.source_markers as marker}<p>{marker.column}: {marker.instrument} — {marker.raw}</p>{/each}
+        </div>
+      {/if}
+      {#if code === 'Society12-1' && latest.field.source_excel_row}
+        <div class="col-span-2"><p>Codebook · Excel row {latest.field.source_excel_row}</p>
+        <a class="text-brand-700 hover:underline" href="{base}/file/{code}/?v={latest.version_id}">← Wave dictionary and shared appendix / 年度譯碼簿與共用附錄</a></div>
+      {/if}
       {#if latest.field.purpose_zh}
         <div class="col-span-2">
           <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold mb-1">Purpose <span class="normal-case font-normal">收錄目的</span></div>

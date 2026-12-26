@@ -10,7 +10,7 @@
   // empty 0-field wave.
   const withData = file.versions.filter(v => (v.field_count || 0) > 0 && !v.garbled);
   const pdfWf = withData.filter(v => v.file_type !== 'xls');
-  const richest = withData.slice().sort((a, b) => (b.field_count || 0) - (a.field_count || 0))[0];
+  const richest = withData.slice().sort((a, b) => (b.field_count || 0) - (a.field_count || 0) || (file.code === 'Society12-1' ? Number(b.version_id.startsWith('post-20250624')) - Number(a.version_id.startsWith('post-20250624')) : 0))[0];
   const defaultV = pdfWf.at(-1) || richest || file.versions.find(v => v.fields_file) || file.versions.at(-1);
   let selectedId = $state(defaultV?.version_id || '');
   // Static HTML is prerendered without the query parameter. Don't show an
@@ -169,7 +169,7 @@
         <label class="text-xs uppercase tracking-wide text-slate-500 font-semibold">
           Version / 檔案
           <span class="ml-1 normal-case text-slate-400 font-normal">
-            ({file.versions.filter(v => v.has_extract).length} files & waves)
+            ({file.code === 'Society12-1' ? file.versions.length : file.versions.filter(v => v.has_extract).length} files & waves)
           </span>
         </label>
         <select bind:value={selectedId}
@@ -211,11 +211,23 @@
     {/if}
   </section>
 
+  {#if file.code === 'Society12-1'}
+    <details class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <summary class="font-semibold text-brand-700">Official archive, manuals and blank instruments / 原始壓縮檔、手冊及空白問卷（18）</summary>
+      <p class="text-sm text-slate-500 mt-2">These documents are not additional data-variable tables. / 此處文件並非額外資料欄位。</p>
+      <div class="mt-2 flex flex-wrap gap-2">
+        {#each file.versions.filter(v => !(v.field_count > 0)) as v}
+          <button class="text-xs px-3 py-1.5 rounded-lg border font-medium {v.version_id === selectedId ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-700 border-slate-300'}" onclick={() => selectedId = v.version_id}>{v.version_label}</button>
+        {/each}
+      </div>
+    </details>
+  {/if}
+
   {#if appendixSelectionReady && selected?.appendix_file}
     <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <a href="{base}/data/appendices/{selected.appendix_file}"
          class="font-semibold text-brand-700 hover:underline">Common appendix / 共用附錄 →</a>
-      <p class="text-sm text-slate-500 mt-1">2017–2020 · 787 bilingual entries and sampling design / 787 筆雙語紀錄及抽樣設計</p>
+      <p class="text-sm text-slate-500 mt-1">{file.code === 'Society12-1' ? '2000/2006 · bilingual coding principles, laboratory comparisons and study overview / 雙語譯碼原則、檢驗比較及調查簡介' : '2017–2020 · 787 bilingual entries and sampling design / 787 筆雙語紀錄及抽樣設計'}</p>
     </section>
   {/if}
 
@@ -356,7 +368,7 @@
       {#if selected.pdf_url}
         <p class="text-xs pt-1 border-t border-slate-100">
           <a href={selected.pdf_url} target="_blank" rel="noreferrer" class="text-brand-700 hover:underline font-semibold">
-            ↗ Original MOHW PDF ({selected.version_label})
+            ↗ Original MOHW {file.code === 'Society12-1' ? 'ZIP' : 'PDF'} ({selected.version_label})
           </a>
         </p>
       {/if}
@@ -400,7 +412,7 @@
                 <th class="text-right">Len</th>
                 <th>Description <span class="font-normal text-slate-400">描述</span></th>
                 <th>Codes</th>
-                <th>Since</th>
+                <th>{file.code === 'Society12-1' ? 'Source / notes · 來源、補充' : 'Since'}</th>
               </tr>
             </thead>
             <tbody>
@@ -451,10 +463,16 @@
                       </a>
                     {/if}
                     {#if f.value_labels}
+                      {#if f.value_labels_en && f.value_labels_en !== f.value_labels}<div class="leading-snug">{f.value_labels_en}</div>{/if}
                       <div class="leading-snug">{f.value_labels}</div>
                     {/if}
                   </td>
                   <td class="text-[11px] text-slate-600">
+                    {#if f.supplementary_en || f.supplementary_zh}
+                      <div class="whitespace-pre-line">{f.supplementary_en || f.supplementary_zh}</div>
+                      {#if f.supplementary_zh && f.supplementary_zh !== f.supplementary_en}<div class="whitespace-pre-line text-slate-500">{f.supplementary_zh}</div>{/if}
+                    {/if}
+                    {#each f.source_markers || [] as marker}<div>{marker.column}: {marker.instrument} — {marker.raw}</div>{/each}
                     {#each f.available_notes || [] as n}
                       <span class="block">{n.ad_year}{n.marker || ''}</span>
                     {/each}
