@@ -30,6 +30,16 @@ CUT_LISTS = [
 ]
 CUT_HEADINGS = ["106年表單版本", "113年表單版本"]
 
+# Exact Health57 screening facility field translations: keep source codes and sizes.
+SCREENING = {
+    "legacy": [("CHECK_UNIT", "檢查醫療院所代碼", "Screening healthcare facility code", 9),
+               ("CHECK_CITY", "檢查醫療院所地區", "Screening healthcare facility area code", 4),
+               ("CHECK_HOS", "檢查醫療院所層級", "Screening healthcare facility level", 2)],
+    "post-20250624": [("CHECKUNIT", "檢查醫療院所代碼", "Screening healthcare facility code", 20),
+                      ("CHECKUNIT_CITY", "檢查醫療院所地區", "Screening healthcare facility area code", 4),
+                      ("CHECKUNIT_HOS", "檢查醫療院所層級", "Screening healthcare facility level", 2)],
+}
+
 
 def read(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
@@ -55,6 +65,14 @@ def check_pathology(version, d, patho, cut, scoped):
     assert lists == CUT_LISTS, f"{version}: CUT_RESULT codes merged, missing or duplicated"
     assert cbs[cut]["field_en"] == "Pathological diagnosis (confirmed) result"
     assert "form version" in cbs[cut]["note"]
+    # The archived ROC 113 source has a Chinese/printed-English contradiction.
+    # Preserve the raw bilingual entry and the existing explanatory note.
+    conflict = [e for e in entries if e["code"] == "08" and "ROC 113" in e["section"]]
+    assert len(conflict) == 1, (version, cut, "ROC 113 code 08")
+    assert "非鱗狀上皮病變(squamous lesions" in conflict[0]["label_zh"]
+    assert "non-squamous epithelial lesions" in conflict[0]["label_en"]
+    assert 'English says "squamous lesions"' in cbs[cut]["note"]
+    assert "English label here follows the Chinese" in cbs[cut]["note"]
     # the table as printed: same rows in the same order, the two headings between the lists
     rows = cbs[cut]["grid"]["rows"]
     assert [r[0] for r in rows if len(r) == 1] == CUT_HEADINGS
@@ -85,6 +103,10 @@ def validate():
     assert scoped[key("扁平苔癬或類扁平苔癬反應(lichen planus, lichenoidreaction)")] == "Lichen planus or lichenoid reaction"
     assert cache_for_manual(shared, "Health01") == shared
     assert shared[key("白斑")] == "vitiligo", "shared cache was modified"
+    screening_shared = {key("檢查醫療院所代碼"): "inpatient medical facility code"}
+    assert cache_for_manual(screening_shared, "Health57")[key("檢查醫療院所代碼")] == "Screening healthcare facility code"
+    assert cache_for_manual(screening_shared, "Health01") == screening_shared
+    assert screening_shared[key("檢查醫療院所代碼")] == "inpatient medical facility code"
 
     for version, oral, conf, patho, cut in [
         ("legacy", "ORAL_RESULT", "CONF_RESULT", "PATHO", "CUT_RESULT"),
@@ -92,6 +114,16 @@ def validate():
     ]:
         d = read(f"extracted/Health57/{version}.json")
         versions[version] = d
+        # Check exact three distinct source fields and manual-specific overrides.
+        for name, zh, en, length in SCREENING[version]:
+            rows = [f for f in d["fields"] if f.get("table") == "H_BHP_OMS_CHECK" and f.get("name_en") == name]
+            assert len(rows) == 1, (version, name)
+            f = rows[0]
+            assert (f["name_zh"], f["name_zh_en"], f["type"], f["length"]) == (zh, en, "Char", length)
+            assert scoped[key(zh)] == en
+        # Tracked compact site payloads must match the full curated field/codebook objects.
+        site = read(f"site/static/data/fields/Health57__{version}.json")
+        assert site == {"fields": d["fields"], "codebooks": d["codebooks"]}, (version, "site parity")
         manifest = manifests["Health57", version]
         pdf = ROOT / "raw_pdfs" / manifest["local_filename"]
         assert hashlib.sha256(pdf.read_bytes()).hexdigest() == d["pdf_sha256"] == manifest["sha256"]
