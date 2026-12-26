@@ -58,6 +58,7 @@ function fileTitle(versions) {
 // titles, so override them with clean canonical English names. Keys are the
 // file code; both "Society12" and "Society12-1" are listed where the code varies.
 const CANON_EN = {
+  Society20: 'Adolescent Smoking and Health Behaviour Survey',
   Health01: 'Ambulatory Care Expenditures by Visits',
   Health02: 'Inpatient Expenditures by Admissions',
   Health03: 'Expenditures for Prescriptions Dispensed at Contracted Pharmacies',

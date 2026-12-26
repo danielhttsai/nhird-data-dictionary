@@ -35,9 +35,21 @@ def fix_zip_name(name: str) -> str:
     return name
 
 
-def derive_wave_id(stem: str) -> tuple[str, str]:
+def derive_wave_id(stem: str, code: str = "") -> tuple[str, str]:
     """Return (wave_id, wave_label) from a PDF filename stem."""
     s = stem
+    # Society20 contains two distinct 2021 survey instruments. Use their
+    # stable source identities, rather than a revision-date suffix, so that
+    # the same member is registered consistently across applicability versions.
+    if code == "Society20":
+        for name, wid, label in (
+            ("110年青少年健康行為調查使用手冊", "wave_ROC110_AD2021_GSHS2021", "民國 110 年 (2021) · GSHS · 健康行為"),
+            ("110年青少年吸菸行為調查使用手冊", "wave_ROC110_AD2021_GYTS2021", "民國 110 年 (2021) · GYTS · 吸菸行為"),
+            ("112年青少年吸菸暨健康行為調查檔", "wave_ROC112_AD2023_hpa_gytsgshs112_2", "民國 112 年 (2023) · 吸菸暨健康行為"),
+        ):
+            if re.fullmatch(r"資料庫使用手冊Society20_" + re.escape(name) + r"(?:\(20250624起適用\))?_\d{8}", s):
+                return wid, label
+        raise ValueError(f"Unreviewed Society20 PDF identity: {stem!r}")
     # 102年 / 102 年 (ROC year)
     m = re.search(r"(\d{2,3})\s*年", s)
     if m:
@@ -103,7 +115,7 @@ def main():
         # Welfare19 111年 0-6 / 6-12 / 12-18) share a year: the wave id is then made
         # unique with the part of the name that tells them apart. The manual that
         # already holds the plain id keeps it, so existing links still resolve.
-        ids = {p: derive_wave_id(p.stem) for p in pdfs}
+        ids = {p: derive_wave_id(p.stem, v["code"]) for p in pdfs}
         registered = {(x["code"], x["version_id"]): x.get("local_filename") for x in versions}
         taken: dict[str, Path] = {}
         for p in pdfs:
