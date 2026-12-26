@@ -62,8 +62,85 @@ def check(d: dict) -> list[tuple[str, str]]:
     if not tables and d.get("field_count_declared") is not None and rows != d["field_count_declared"]:
         out.append(("fields", f"header declares {d['field_count_declared']} fields, shown {rows}"))
     printed = d.get("printed") or {}
-    if printed.get("field_rows") and rows < printed["field_rows"]:
-        out.append(("printed_fields", f"the field table prints {printed['field_rows']} rows, shown {rows}"))
+    # Society17 2017–2020 has one physical field for each file+column code,
+    # but the manuals print 83 additional year-specific definitions. Count
+    # these only for the two reviewed source hashes and only when their
+    # complete source variants remain explicitly present. The ten printed
+    # file counts sum to 17,197; a full source-row audit found 17,280
+    # numbered occurrences, with precisely 83 repeated year-specific codes.
+    printed_rows = rows
+    society17_2017 = (
+        d.get("code") == "Society17"
+        and d.get("version_id") in (
+            "legacy__wave_資料庫使用手冊Society17_國民營養健康調查_2017-2020_",
+            "post-20250624__wave_資料庫使用手冊Society17_國民營養健康調查_2017-2020_",
+        )
+    )
+    if society17_2017:
+        pair = {
+            "legacy__wave_資料庫使用手冊Society17_國民營養健康調查_2017-2020_":
+                "c4cb3cf04547a9900cda064ae2cbfcd3c0f04575e731efdbcf3dcb8c053719f9",
+            "post-20250624__wave_資料庫使用手冊Society17_國民營養健康調查_2017-2020_":
+                "74c2612905e4d0b31afd95ccd3b2949a338ea20fffb1c694066e9f884a83ca3c",
+        }
+        valid = (
+            d.get("pdf_sha256") == pair[d["version_id"]]
+            and d.get("field_count_declared") == rows == len(fields) == 17197
+            and len({(f.get("table"), f.get("name_en")) for f in fields}) == 17197
+            and printed.get("field_rows") == 17280
+        )
+        extra = 0
+        for f in fields:
+            if "source_variants" not in f:
+                continue
+            vs = f["source_variants"]
+            if not isinstance(vs, list) or len(vs) != 2:
+                valid = False
+                continue
+            if len({json.dumps(v, ensure_ascii=False, sort_keys=True) for v in vs}) != len(vs):
+                valid = False
+            for v in vs:
+                if not isinstance(v, dict):
+                    valid = False
+                    continue
+                desc = v.get("description_zh", "")
+                label = v.get("name_zh", "")
+                pages = v.get("pdf_pages")
+                if not (
+                    re.sub(r"\s+", "", str(v.get("name_en_printed", ""))) == f.get("name_en")
+                    and v.get("seq") == f.get("source_seq")
+                    and v.get("section") == f.get("source_section")
+                    and {"文字": "Char", "數字": "Num"}.get(v.get("type_zh")) == f.get("type")
+                    and v.get("length") == f.get("length")
+                    and isinstance(label, str) and label and label in f.get("description_zh", "")
+                    and isinstance(desc, str) and re.search(r"201[789]|2020", desc)
+                    and desc in f.get("description_zh", "")
+                    and isinstance(pages, list) and pages
+                    and all(isinstance(p, int) and 7 <= p <= 1378 for p in pages)
+                ):
+                    valid = False
+            # Check the actual displayed variant structure, not just substring
+            # membership. The source page set must agree with both raw variants.
+            if all(isinstance(v, dict) and isinstance(v.get("pdf_pages"), list)
+                   and v["pdf_pages"] and all(isinstance(p, int) and 7 <= p <= 1378
+                   for p in v["pdf_pages"]) and isinstance(v.get("name_zh"), str)
+                   and isinstance(v.get("description_zh"), str)
+                   and isinstance(v.get("seq"), int) for v in vs):
+                rendered = "\n\n".join(
+                    f"〔PDF p.{', '.join(str(p) for p in sorted(set(v['pdf_pages'])))} 原序號 {v['seq']}〕{v['name_zh']}\n{v['description_zh']}".rstrip()
+                    for v in vs
+                )
+                if f.get("description_zh") != rendered or f.get("source_pdf_pages") != sorted({p for v in vs for p in v["pdf_pages"]}):
+                    valid = False
+            else:
+                valid = False
+            extra += len(vs) - 1
+        if valid and extra == 83:
+            printed_rows += extra
+        else:
+            out.append(("society17_variants", "Reviewed Society17 2017–2020 source/field/variant coverage is incomplete or changed; re-review the manual."))
+    if printed.get("field_rows") and printed_rows < printed["field_rows"]:
+        out.append(("printed_fields", f"the field table prints {printed['field_rows']} rows, shown {printed_rows}"))
 
     def has_cb(key: str, table: str | None) -> bool:
         k = f"{table}.{key}" if table else key

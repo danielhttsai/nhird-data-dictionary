@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-26T09:22:03Z",
-  "pdf_files_this_run": 6,
-  "zip_files": 2,
-  "ok": 6,
+  "generated_at": "2026-12-26T10:33:11Z",
+  "pdf_files_this_run": 2,
+  "zip_files": 0,
+  "ok": 2,
   "failed": 0,
   "skipped_existing": 0,
   "entries": [
@@ -568,6 +568,36 @@
       "warnings": [
         "B08: question says centimetres; printed description says metres (PDF p. 4); verify stored unit before analysis.",
         "English question/response translations incomplete; source Chinese verified."
+      ],
+      "errors": []
+    },
+    {
+      "code": "Society17",
+      "version_id": "legacy__wave_資料庫使用手冊Society17_國民營養健康調查_2017-2020_",
+      "type": "warn",
+      "field_count_declared": 17197,
+      "fields_parsed": 17197,
+      "codebooks_parsed": 0,
+      "warnings": [
+        "Source adult exam PDF p.1028 prints sequence 858 twice for height_staff and weight_staff; both distinct fields retained.",
+        "83 additional printed variable variants (year-specific source rows) retained; 17197 unique table-code fields.",
+        "Source questionnaire group headings and appendix not fully structured; consult original PDF.",
+        "English translations incomplete; original source Chinese retained."
+      ],
+      "errors": []
+    },
+    {
+      "code": "Society17",
+      "version_id": "post-20250624__wave_資料庫使用手冊Society17_國民營養健康調查_2017-2020_",
+      "type": "warn",
+      "field_count_declared": 17197,
+      "fields_parsed": 17197,
+      "codebooks_parsed": 0,
+      "warnings": [
+        "Source adult exam PDF p.1028 prints sequence 858 twice for height_staff and weight_staff; both distinct fields retained.",
+        "83 additional printed variable variants (year-specific source rows) retained; 17197 unique table-code fields.",
+        "Source questionnaire group headings and appendix not fully structured; consult original PDF.",
+        "English translations incomplete; original source Chinese retained."
       ],
       "errors": []
     }
