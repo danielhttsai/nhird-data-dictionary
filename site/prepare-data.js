@@ -2,6 +2,7 @@
 // Runs before vite dev / build.
 import fs from 'node:fs';
 import path from 'node:path';
+import { clearSociety17Appendix, prepareSociety17Appendix, society17VariantSearch } from './prepare-society17-appendix.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const EXTRACTED = path.join(ROOT, 'extracted');
@@ -12,6 +13,7 @@ const OUT = path.join(import.meta.dirname, 'static', 'data');
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(path.join(OUT, 'file'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'fields'), { recursive: true });
+clearSociety17Appendix(OUT);
 
 // Mirror scripts/extract_all.py _safe(): make a filename-safe slug from a
 // version_id (Unicode word chars + dash kept, everything else → "_", cap 80).
@@ -294,11 +296,13 @@ for (const [code, versions] of byCode) {
       );
       fields_file = fname;
     }
+    const appendix_file = prepareSociety17Appendix(ROOT, OUT, code, v, ex);
     const garbled = ex ? isGarbled(ex) : false;
     return {
       ...v,
       meta: metaOf(ex),
       fields_file,
+      ...(appendix_file ? { appendix_file } : {}),
       field_count: ex?.fields?.length ?? null,
       supplementary: !!ex && (ex.fields?.length || 0) === 0,
       garbled
@@ -335,7 +339,7 @@ for (const [code, versions] of byCode) {
         ...(f.table ? { t: f.table } : {}),
         // Survey (xls) fields already carry their question text in name_zh,
         // so skip the description there to keep the global index lean.
-        d: v.file_type === 'xls' ? '' : (f.description_zh || '').slice(0, 70)
+        d: society17VariantSearch(code, v, f) ?? (v.file_type === 'xls' ? '' : (f.description_zh || '').slice(0, 70))
       });
     }
   }

@@ -22,6 +22,12 @@ class Society17(unittest.TestCase):
    self.assertEqual(x['printed']['field_rows'],17280)
    fields=x['fields']
    self.assertEqual(len(fields),17197)
+   self.assertTrue(all(f.get('name_zh_en','').strip() for f in fields))
+   self.assertEqual(sum(bool(f.get('description_zh','').strip()) for f in fields),14690)
+   self.assertTrue(all(bool(f.get('description_zh','').strip()) == bool(f.get('description_en','').strip()) for f in fields))
+   self.assertTrue(x['data_description_en'].strip())
+   self.assertTrue(x['primary_keys_en'].strip())
+   self.assertNotIn('英文翻譯尚未完整',x['notes_zh'])
    self.assertEqual(len({(f['table'],f['name_en']) for f in fields}),17197)
    self.assertEqual(sum(len(f.get('source_variants',[]))-1 for f in fields if 'source_variants' in f),83)
    self.assertEqual(len(x['tables']),10)

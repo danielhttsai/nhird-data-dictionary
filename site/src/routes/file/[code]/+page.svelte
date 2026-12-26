@@ -13,11 +13,15 @@
   const richest = withData.slice().sort((a, b) => (b.field_count || 0) - (a.field_count || 0))[0];
   const defaultV = pdfWf.at(-1) || richest || file.versions.find(v => v.fields_file) || file.versions.at(-1);
   let selectedId = $state(defaultV?.version_id || '');
+  // Static HTML is prerendered without the query parameter. Don't show an
+  // appendix for the default version until the actual client selection is known.
+  let appendixSelectionReady = $state(false);
   $effect(() => {
     const v = page.url.searchParams.get('v');
     if (v && file.versions.some(x => x.version_id === v)) {
       selectedId = v;
     }
+    appendixSelectionReady = true;
   });
 
   const selected = $derived(file.versions.find(v => v.version_id === selectedId));
@@ -206,6 +210,14 @@
       </div>
     {/if}
   </section>
+
+  {#if appendixSelectionReady && selected?.appendix_file}
+    <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <a href="{base}/data/appendices/{selected.appendix_file}"
+         class="font-semibold text-brand-700 hover:underline">Common appendix / 共用附錄 →</a>
+      <p class="text-sm text-slate-500 mt-1">2017–2020 · 787 bilingual entries and sampling design / 787 筆雙語紀錄及抽樣設計</p>
+    </section>
+  {/if}
 
   {#if tables.length > 1}
     <!-- One manual, several tables -->
