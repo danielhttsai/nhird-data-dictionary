@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib,json,re,unittest,zipfile
 from process_zips import fix_zip_name,derive_wave_id
+from translation_overrides import cache_for_manual
 ROOT=Path(__file__).resolve().parent.parent
 def load(path):return json.loads(path.read_text(encoding='utf-8'))
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -37,8 +38,19 @@ class Society20(unittest.TestCase):
      self.assertEqual(len({f['name_en'] for f in d['fields']}),n)
      self.assertEqual(d['primary_keys_raw'],'無')
      self.assertIn('疫情影響',d['notes_zh'])
-     self.assertIn('英文欄位及選項翻譯尚未完整',d['notes_zh'])
-     self.assertIn('translations are incomplete',d['notes_en'])
+     self.assertNotIn('英文欄位及選項翻譯尚未完整',d['notes_zh'])
+     self.assertNotIn('translations are incomplete',d['notes_en'])
+     self.assertIn('editorial translation',d['notes_en'])
+     self.assertTrue(d['data_description_en'].strip())
+     self.assertTrue(d['notes_en'].strip())
+     self.assertTrue(d['name_zh_en'].strip())
+     self.assertEqual(d['primary_keys_en'],'none')
+     for f in d['fields']:
+      self.assertTrue(f['name_zh_en'].strip())
+      self.assertEqual(bool(f['description_zh'].strip()),bool(f['description_en'].strip()))
+      self.assertIsNone(re.search(r'[一-鿿]',f['name_zh_en']+f['description_en']))
+      if f['description_zh']: self.assertNotIn('translations incomplete',f['description_en'])
+     self.assertNotIn('English question/response translations incomplete; source Chinese verified.',d['qa']['warnings'])
      self.assertFalse(d['qa']['errors'])
      self.assertEqual(d['codebooks'],{})
      if wid.endswith('GSHS2021') or wid.endswith('hpa_gytsgshs112_2'):
@@ -53,6 +65,21 @@ class Society20(unittest.TestCase):
   smoking=pairs['wave_ROC110_AD2021_GYTS2021'][0]
   combined=pairs['wave_ROC112_AD2023_hpa_gytsgshs112_2'][0]
   self.assertNotEqual(next(f['name_zh'] for f in smoking['fields'] if f['name_en']=='B08'),next(f['name_zh'] for f in combined['fields'] if f['name_en']=='B08'))
+ def test_scoped_cache(self):
+  def key(s):return hashlib.sha1(s.encode('utf-8')).hexdigest()[:16]
+  shared={key('縣市代號'):'unrelated translation',key('白斑'):'unrelated translation'}
+  c=cache_for_manual(shared,'Society20')
+  self.assertEqual(c[key('縣市代號')],'City/county code')
+  self.assertEqual(c[key('白斑')],'unrelated translation')
+  self.assertEqual(cache_for_manual(shared,'Society17'),shared)
+  self.assertEqual(cache_for_manual(shared,'Health01'),shared)
+  for p in (ROOT/'extracted'/'Society20').glob('*.json'):
+   d=load(p)
+   for f in d['fields']:
+    self.assertEqual(c[key(f['name_zh'])],f['name_zh_en'])
+    if f['description_zh'].strip():self.assertEqual(c[key(f['description_zh'])],f['description_en'])
+   for z,e in [('data_description_zh','data_description_en'),('notes_zh','notes_en'),('primary_keys_raw','primary_keys_en'),('name_zh','name_zh_en')]:
+    self.assertEqual(c[key(d[z])],d[e])
  def test_stable_names(self):
   for name,wid in [
    ('110年青少年健康行為調查使用手冊','wave_ROC110_AD2021_GSHS2021'),

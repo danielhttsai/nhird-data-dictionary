@@ -11,7 +11,7 @@
   "update_history_raw": "",
   "update_history": [],
   "data_description_zh": "1. 本中心資料庫業經去識別化處理，刪除姓名、地址等可直接識別欄位，如有身\n分證字號、院所代碼、投保單位代號、統一編號、出生日期、就醫日期、入院\n日期等欄位均經屏蔽處理，且相關資料僅能於本部設置之獨立作業區內使用，\n並攜出經審核通過之統計結果，以確保資料應用及其揭露方式已無從識別特定\n當事人。\n2. 調查之目的係為瞭解全國青少年學生各項健康危害行為盛行狀況、不同背景特\n徵青少年健康行為之差異與不同健康危害行為之聚集（co-occurrence）、以及建\n立全國青少年學生各項健康危害行為盛行率之監測資料。\n3. 調查對象為台灣地區(含金門縣、連江縣)國中之在校學生與高中、高職、五專\n(1-3 年級)之在校學生，110 年後每兩年辦理一次調查；110 年調查對象為台灣\n地區(含金門縣、連江縣)國中、高中、高職、五專(1-3年級)之在校學生。\n4. 調查方式是採用無記名自填問卷，由各地方政府衛生局指派三至六名工作人\n員，依照協調時間至各樣本學校班級辦理學生問卷填答工作。\n5. 抽樣設計係採分層二階段集群抽樣設計，由國民健康署依據教育部公布之國\n中、高中、高職、五專(1-3年級)學生教育統計資料，編製抽樣底冊，將全國所\n有國中、高中、高職、五專依學校所在鄉鎮市區之人口密度分為四層後，各層\n採抽出機率與單位大小成比例之機率抽樣方法，先抽出樣本學校，再由樣本學\n校抽出樣本班級，中選樣本班級之全體學生均為調查對象。\n6. 調查項目包含：學生基本資料、體重及體型、飲食情形、日常及身體活動、衛\n生及生活習慣、個人安全、在校情形、心理健康、危害健康行為、兩性交往與\n性行為及懷孕、避孕、家庭狀況及HPV疫苗等相關問題。",
-  "notes_zh": "1. 本調查為無記名自填問卷，資料檔無ID識別碼，無法於其他檔案進行比對。\n2. 各年度問卷題目，及問項內容不盡相同，需比對各年度調查問卷。\n3. 本調查問卷題項對應之英文欄位名稱，請參照問卷題號對照表。\n4. 青少年健康行為調查， 95、97、99、101、103、105、107年調查國中學生， 96、\n98、100、102、104、106、108年調查高中職學生。110年起同時蒐集國中、高\n中職學生資料，108年起為兩年調查一次。\n5. 110 年度調查實施因受新型冠狀病毒肺炎(COVID-19)疫情影響，於 5 月中下旬\n後無法進入校園施測，導致調查停止，部分分層之學校回收率及完訪率均較過\n去調查年度偏低，若欲將本報告之調查結果運用於相關數據推論與長期趨勢比\n較，建議將完訪率納入資料比較限制之考量。\n\n【編者註】英文欄位及選項翻譯尚未完整；以衛福部中文手冊為準。不同調查工具即使欄位代碼相同，也不保證題目、編碼或定義可互換。 Q4（原手冊第 3 頁）題目問公分，資料描述寫公尺；保留原文，分析前確認實際資料單位。",
+  "notes_zh": "1. 本調查為無記名自填問卷，資料檔無ID識別碼，無法於其他檔案進行比對。\n2. 各年度問卷題目，及問項內容不盡相同，需比對各年度調查問卷。\n3. 本調查問卷題項對應之英文欄位名稱，請參照問卷題號對照表。\n4. 青少年健康行為調查， 95、97、99、101、103、105、107年調查國中學生， 96、\n98、100、102、104、106、108年調查高中職學生。110年起同時蒐集國中、高\n中職學生資料，108年起為兩年調查一次。\n5. 110 年度調查實施因受新型冠狀病毒肺炎(COVID-19)疫情影響，於 5 月中下旬\n後無法進入校園施測，導致調查停止，部分分層之學校回收率及完訪率均較過\n去調查年度偏低，若欲將本報告之調查結果運用於相關數據推論與長期趨勢比\n較，建議將完訪率納入資料比較限制之考量。\n\n【編者註】英文為原始手冊之編者翻譯，原始中文、欄位代碼與選項均保留；以衛福部手冊為準。不同調查工具即使欄位代碼相同，也不保證題目、編碼或定義可互換。 Q4（原手冊第 3 頁）題目問公分，資料描述寫公尺；保留原文，分析前確認實際資料單位。 原手冊提及問卷題號對照表，但本次兩個官方壓縮檔均未另附該對照表。",
   "primary_keys_raw": "無",
   "fields": [
     {
@@ -22,7 +22,7 @@
       "length": 8,
       "description_zh": "",
       "available_notes": [],
-      "name_zh_en": "",
+      "name_zh_en": "Nationally representative sample weight",
       "description_en": ""
     },
     {
@@ -33,8 +33,8 @@
       "length": 8,
       "description_zh": "依照學校所在鄉鎮市區之人口密 度分為四層後，各層採抽出機率與 單位大小成比例之等機率抽樣方 法，抽出樣本學校",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "Stratum",
+      "description_en": "Schools are stratified into four groups by population density in the township, town, city or district where they are located. Sample schools are selected within each stratum using probability proportional to size sampling."
     },
     {
       "seq": 3,
@@ -44,8 +44,8 @@
       "length": 8,
       "description_zh": "各分層下之主要抽出單位為樣本學 校",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "Primary sampling unit",
+      "description_en": "The primary sampling units within each stratum are the sampled schools."
     },
     {
       "seq": 4,
@@ -66,8 +66,8 @@
           "marker": ""
         }
       ],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "School type",
+      "description_en": "1. Junior high school (before 2021, junior high schools and senior high/vocational schools and five-year junior colleges were surveyed in alternating years; the two surveys were combined in 2021, so this category was added to the data file); 2. Mainly senior high school; 3. Mainly vocational high school or five-year junior college; 4. Comprehensive senior high school; 5. Evening division."
     },
     {
       "seq": 5,
@@ -77,8 +77,8 @@
       "length": 8,
       "description_zh": "1.12 歲或 12 歲以下 2.13 歲 3.14 歲 4.15 歲 5.16 歲 6.17 歲 7.18 歲 8.19 歲或 19 歲以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "What is your age in completed years?",
+      "description_en": "1. Age 12 or younger; 2. Age 13; 3. Age 14; 4. Age 15; 5. Age 16; 6. Age 17; 7. Age 18; 8. Age 19 or older."
     },
     {
       "seq": 6,
@@ -88,8 +88,8 @@
       "length": 8,
       "description_zh": "1. 男 2. 女 3. 其他",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "What is your sex?",
+      "description_en": "1. Male; 2. Female; 3. Other."
     },
     {
       "seq": 7,
@@ -99,8 +99,8 @@
       "length": 8,
       "description_zh": "1.1年級 2.2年級 3.3年級",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "What grade are you in?",
+      "description_en": "1. First year; 2. Second year; 3. Third year."
     },
     {
       "seq": 8,
@@ -111,7 +111,7 @@
       "description_zh": "單位：公尺",
       "available_notes": [],
       "name_zh_en": "What was your height in centimetres the last time it was measured without shoes?",
-      "description_en": "Unit: metres (as printed). Editorial caution: the question asks centimetres (PDF p. 3); confirm the stored unit before conversion or analysis."
+      "description_en": "Unit: metres (as printed). Editorial caution: the question asks centimetres; confirm the stored unit before conversion or analysis."
     },
     {
       "seq": 9,
@@ -121,8 +121,8 @@
       "length": 8,
       "description_zh": "單位：公斤",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "What was your weight in kilograms the last time it was measured without shoes?",
+      "description_en": "Unit: kilograms."
     },
     {
       "seq": 10,
@@ -132,8 +132,8 @@
       "length": 8,
       "description_zh": "1. 體重太輕 2. 有點輕 3. 適中、剛剛好 4. 有點重 5. 太重",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "Relative to your height, how would you describe your weight?",
+      "description_en": "1. Much too light; 2. A little light; 3. About the right weight; 4. A little heavy; 5. Much too heavy."
     },
     {
       "seq": 11,
@@ -143,8 +143,8 @@
       "length": 8,
       "description_zh": "1. 我沒有嘗試控制體重 2. 減重 3. 增重 4. 維持相同體重",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "Are you currently trying to control your weight?",
+      "description_en": "1. I am not trying to control my weight; 2. Lose weight; 3. Gain weight; 4. Maintain the same weight."
     },
     {
       "seq": 12,
@@ -154,8 +154,8 @@
       "length": 8,
       "description_zh": "1. 很滿意 2. 還算滿意 3. 無所謂 4. 不太滿意 5. 很不滿意",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "How satisfied are you with your body shape or figure?",
+      "description_en": "1. Very satisfied; 2. Fairly satisfied; 3. Indifferent; 4. Not very satisfied; 5. Very dissatisfied."
     },
     {
       "seq": 13,
@@ -165,8 +165,8 @@
       "length": 8,
       "description_zh": "1. 從來沒有 2. 很少 3. 有時 4. 經常 5. 總是",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did you go hungry because there was not enough food at home?",
+      "description_en": "1. Never; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     },
     {
       "seq": 14,
@@ -176,8 +176,8 @@
       "length": 8,
       "description_zh": "1. 從來沒有吃 2. 很少吃 3. 有時吃 4. 經常吃 5. 總是有吃",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did you eat breakfast every day?",
+      "description_en": "1. Never ate breakfast; 2. Rarely; 3. Sometimes; 4. Often; 5. Always ate breakfast."
     },
     {
       "seq": 15,
@@ -187,8 +187,8 @@
       "length": 8,
       "description_zh": "1. 都沒有吃 2. 一天不到1次 3. 每天1次 4. 每天2次 5. 每天3次 6. 每天4次 7. 每天5次(含)以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, how many times per day did you usually eat fruit, such as guava, papaya, banana, watermelon or apple?",
+      "description_en": "1. Did not eat any; 2. Less than once a day; 3. Once a day; 4. Twice a day; 5. Three times a day; 6. Four times a day; 7. Five or more times a day."
     },
     {
       "seq": 16,
@@ -198,8 +198,8 @@
       "length": 8,
       "description_zh": "1. 每天不到1份 2. 每天1份 3. 每天2份 4. 每天3份 5. 每天4份 6. 每天5份或更多",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "One serving of fruit is about the size of a fist. During the past 7 days, how many servings of fruit did you eat per day on average?",
+      "description_en": "1. Less than one serving a day; 2. One serving a day; 3. Two servings a day; 4. Three servings a day; 5. Four servings a day; 6. Five or more servings a day."
     },
     {
       "seq": 17,
@@ -209,8 +209,8 @@
       "length": 8,
       "description_zh": "1. 都沒有吃 2. 一天不到1次 3. 每天1次 4. 每天2次 5. 每天3次 6. 每天4次 7. 每天5次(含)以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, how many times per day did you usually eat vegetables, such as cabbage, water spinach, cauliflower, bamboo shoots or loofah?",
+      "description_en": "1. Did not eat any; 2. Less than once a day; 3. Once a day; 4. Twice a day; 5. Three times a day; 6. Four times a day; 7. Five or more times a day."
     },
     {
       "seq": 18,
@@ -220,8 +220,8 @@
       "length": 8,
       "description_zh": "1. 每天不到1份 2. 每天1份 3. 每天2份 4. 每天3份 5. 每天4份 6. 每天5份或更多",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "One serving of vegetables is about half a rice bowl. During the past 7 days, how many servings of vegetables did you eat per day on average?",
+      "description_en": "1. Less than one serving a day; 2. One serving a day; 3. Two servings a day; 4. Three servings a day; 5. Four servings a day; 6. Five or more servings a day."
     },
     {
       "seq": 19,
@@ -231,8 +231,8 @@
       "length": 8,
       "description_zh": "1. 都沒有喝 2. 一天不到1次 3. 每天1次 4. 每天2次 5. 每天3次 6. 每天4次 7. 每天5次(含)以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, how many times per day did you usually drink carbonated beverages, such as cola, soda, cider or sarsaparilla? (Do not include sugar-free or low-sugar drinks such as Coke Zero or Diet Coke.)",
+      "description_en": "1. Did not drink any; 2. Less than once a day; 3. Once a day; 4. Twice a day; 5. Three times a day; 6. Four times a day; 7. Five or more times a day."
     },
     {
       "seq": 20,
@@ -242,8 +242,8 @@
       "length": 8,
       "description_zh": "1. 都沒有喝 2. 一天不到1次 3. 每天1次 4. 每天2次 5. 每天3次 6. 每天4次 7. 每天5次(含)以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, how many times per day did you usually drink non-carbonated sugar-sweetened beverages, such as bubble milk tea, packaged juice that is not 100% pure juice, three-in-one coffee, lactic acid beverages or frothy black tea?",
+      "description_en": "1. Did not drink any; 2. Less than once a day; 3. Once a day; 4. Twice a day; 5. Three times a day; 6. Four times a day; 7. Five or more times a day."
     },
     {
       "seq": 21,
@@ -253,8 +253,8 @@
       "length": 8,
       "description_zh": "1. 都沒有吃 2. 一天不到1次 3. 每天1次 4. 每天2次 5. 每天3次 6. 每天4次 7. 每天5次(含)以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, how many times per day did you usually drink milk or consume dairy products, such as yoghurt, fermented milk or cheese?",
+      "description_en": "1. Did not eat any; 2. Less than once a day; 3. Once a day; 4. Twice a day; 5. Three times a day; 6. Four times a day; 7. Five or more times a day."
     },
     {
       "seq": 22,
@@ -264,8 +264,8 @@
       "length": 8,
       "description_zh": "1. 都沒有吃 2. 一天不到1次 3. 每天1次 4. 每天2次 5. 每天3次 6. 每天4次 7. 每天5次(含)以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, how many times per day did you usually eat high-fat foods, such as sausage, fried chicken, doughnuts or potato crisps?",
+      "description_en": "1. Did not eat any; 2. Less than once a day; 3. Once a day; 4. Twice a day; 5. Three times a day; 6. Four times a day; 7. Five or more times a day."
     },
     {
       "seq": 23,
@@ -275,8 +275,8 @@
       "length": 8,
       "description_zh": "1.0天 2.1天 3.2天 4.3天 5.4天 6.5天 7.6天 8.7天",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 7 days, on how many days did you buy food or drink at fast-food outlets such as McDonald's, KFC, Burger King, MOS Burger, TKK Fried Chicken or Pizza Hut?",
+      "description_en": "1. 0 days; 2. 1 day; 3. 2 days; 4. 3 days; 5. 4 days; 6. 5 days; 7. 6 days; 8. 7 days."
     },
     {
       "seq": 24,
@@ -286,8 +286,8 @@
       "length": 8,
       "description_zh": "1. 都沒有 2. 一天少於1次 3. 每天1次 4. 每天2次 5. 每天3次 6. 每天4次(含)以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, how many times per day did you clean or brush your teeth?",
+      "description_en": "1. Never; 2. Less than once a day; 3. Once a day; 4. Twice a day; 5. Three times a day; 6. Four or more times a day."
     },
     {
       "seq": 25,
@@ -297,8 +297,8 @@
       "length": 8,
       "description_zh": "1. 從來沒有 2. 很少 3. 有時 4. 經常 5. 總是",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did you wash your hands before eating?",
+      "description_en": "1. Never; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     },
     {
       "seq": 26,
@@ -308,8 +308,8 @@
       "length": 8,
       "description_zh": "1. 從來沒有 2. 很少 3. 有時 4. 經常 5. 總是",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did you wash your hands after using the toilet?",
+      "description_en": "1. Never; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     },
     {
       "seq": 27,
@@ -319,8 +319,8 @@
       "length": 8,
       "description_zh": "1. 從來沒有 2. 很少 3. 有時 4. 經常 5. 總是",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did you use soap when washing your hands?",
+      "description_en": "1. Never; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     },
     {
       "seq": 28,
@@ -330,8 +330,8 @@
       "length": 8,
       "description_zh": "1.0次 2.1次 3.2或3次 4.4或5次 5.6或7次 6.8或9次 7.10或11次 8.12 次(含)以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 12 months, how many times were you seriously injured in an accident?",
+      "description_en": "1. 0 times; 2. 1 time; 3. 2 or 3 times; 4. 4 or 5 times; 5. 6 or 7 times; 6. 8 or 9 times; 7. 10 or 11 times; 8. 12 or more times."
     },
     {
       "seq": 29,
@@ -341,8 +341,8 @@
       "length": 8,
       "description_zh": "1. 這段時間，我不曾發生嚴重的事 故傷害 2. 骨折或關節脫臼 3. 割傷或刺傷 4. 腦震盪或頭頸部受傷，被擊倒或 無法呼吸 5. 槍傷 6. 嚴重燒(燙)傷 7. 中毒或服藥過量 8. 其他事件",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 12 months, what was the most serious accidental injury you experienced?",
+      "description_en": "1. I did not experience a serious accidental injury during this period; 2. Fracture or dislocated joint; 3. Cut or puncture wound; 4. Concussion or head/neck injury, being knocked out or unable to breathe; 5. Gunshot injury; 6. Serious burn or scald; 7. Poisoning or medication overdose; 8. Other event."
     },
     {
       "seq": 30,
@@ -352,8 +352,8 @@
       "length": 8,
       "description_zh": "1. 這段時間，我不曾發生嚴重的事 故傷害 2. 車禍 3. 跌倒及墜落 4. 東西掉落擊中 5. 被攻擊或打架 6. 火災或太接近熱源 7. 誤吸入或吞食物品 8. 其他原因",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 12 months, what was the main cause of your most serious accidental injury?",
+      "description_en": "1. I did not experience a serious accidental injury during this period; 2. Traffic accident; 3. Fall from standing or from a height; 4. Struck by a falling object; 5. Assault or fighting; 6. Fire or too close to a heat source; 7. Accidental inhalation or ingestion of an object; 8. Other cause."
     },
     {
       "seq": 31,
@@ -363,8 +363,8 @@
       "length": 8,
       "description_zh": "1. 這段時間，我沒有騎乘機車 2. 從來沒有戴 3. 很少戴 4. 有時戴 5. 經常戴 6. 總是戴",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did you wear a helmet when riding a motorcycle?",
+      "description_en": "1. I did not ride a motorcycle during this period; 2. Never wore a helmet; 3. Rarely; 4. Sometimes; 5. Often; 6. Always."
     },
     {
       "seq": 32,
@@ -374,8 +374,8 @@
       "length": 8,
       "description_zh": "1. 這段時間，我沒有騎過腳踏車 2. 從來沒有戴 3. 很少戴 4. 有時戴 5. 經常戴 6. 總是戴",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did you wear a helmet when riding a bicycle?",
+      "description_en": "1. I did not ride a bicycle during this period; 2. Never wore a helmet; 3. Rarely; 4. Sometimes; 5. Often; 6. Always."
     },
     {
       "seq": 33,
@@ -385,8 +385,8 @@
       "length": 8,
       "description_zh": "1. 這段時間，我不曾乘坐汽車前座 2. 從來沒有繫 3. 很少繫 4. 有時繫 5. 經常繫 6. 總是繫",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did you wear a seat belt when riding in the front seat of a car?",
+      "description_en": "1. I did not ride in the front seat of a car during this period; 2. Never wore a seat belt; 3. Rarely; 4. Sometimes; 5. Often; 6. Always."
     },
     {
       "seq": 34,
@@ -396,8 +396,8 @@
       "length": 8,
       "description_zh": "1. 這段時間，我不曾乘坐汽車後座 2. 從來沒有繫 3. 很少繫 4. 有時繫 5. 經常繫 6. 總是繫",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did you wear a seat belt when riding in the back seat of a car?",
+      "description_en": "1. I did not ride in the back seat of a car during this period; 2. Never wore a seat belt; 3. Rarely; 4. Sometimes; 5. Often; 6. Always."
     },
     {
       "seq": 35,
@@ -407,8 +407,8 @@
       "length": 8,
       "description_zh": "1. 從未感到 2. 很少感到 3. 有時感到 4. 經常感到 5. 總是感到",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 12 months, did you ever feel lonely or isolated?",
+      "description_en": "1. Never felt this way; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     },
     {
       "seq": 36,
@@ -418,8 +418,8 @@
       "length": 8,
       "description_zh": "1. 從未這樣 2. 很少這樣 3. 有時這樣 4. 經常這樣 5. 總是這樣",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 12 months, did you ever lose sleep because you were worried about something?",
+      "description_en": "1. Never; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     },
     {
       "seq": 37,
@@ -429,8 +429,8 @@
       "length": 8,
       "description_zh": "1.0個 2.1個 3.2個 4.3個或更多",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "How many close friends do you have?",
+      "description_en": "1. 0; 2. 1; 3. 2; 4. 3 or more."
     },
     {
       "seq": 38,
@@ -440,8 +440,8 @@
       "length": 8,
       "description_zh": "1. 我連一口菸都沒吸過 2.7歲或7歲以前 3.8~9歲 4.10~11歲 5.12~13歲 6.14~15歲 7.16~17歲 8.18歲或18歲以後",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "How old were you when you first smoked? (Even one or two puffs count.)",
+      "description_en": "1. I have never smoked, not even one puff; 2. Age 7 or younger; 3. Age 8–9; 4. Age 10–11; 5. Age 12–13; 6. Age 14–15; 7. Age 16–17; 8. Age 18 or older."
     },
     {
       "seq": 39,
@@ -451,8 +451,8 @@
       "length": 8,
       "description_zh": "1.0天 2.1~2天 3.3~5天 4.6~9天 5.10~19天 6.20~29天 7. 每天都有",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, on how many days did you smoke?",
+      "description_en": "1. 0 days; 2. 1–2 days; 3. 3–5 days; 4. 6–9 days; 5. 10–19 days; 6. 20–29 days; 7. Every day."
     },
     {
       "seq": 40,
@@ -462,8 +462,8 @@
       "length": 8,
       "description_zh": "1. 我從來沒有喝過酒 2.7歲或7歲以前 3.8~9歲 4.10~11歲 5.12~13歲 6.14~15歲 7.16~17歲 8.18歲或18歲以後",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "How old were you when you first drank a glass of alcohol?",
+      "description_en": "1. I have never drunk alcohol; 2. Age 7 or younger; 3. Age 8–9; 4. Age 10–11; 5. Age 12–13; 6. Age 14–15; 7. Age 16–17; 8. Age 18 or older."
     },
     {
       "seq": 41,
@@ -473,8 +473,8 @@
       "length": 8,
       "description_zh": "1.0天 2.1~2天 3.3~5天 4.6~9天 5.10~19天 6.20~29天 7. 每天都有",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, on how many days did you have at least one alcoholic drink?",
+      "description_en": "1. 0 days; 2. 1–2 days; 3. 3–5 days; 4. 6–9 days; 5. 10–19 days; 6. 20–29 days; 7. Every day."
     },
     {
       "seq": 42,
@@ -484,8 +484,8 @@
       "length": 8,
       "description_zh": "1. 過去30天未曾喝酒 2. 少於1杯 3.1杯 4.2杯 5.3杯 6.4杯 7.5杯或5杯以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "On the days you drank alcohol during the past 30 days, how much did you usually drink per day?",
+      "description_en": "1. Did not drink alcohol in the past 30 days; 2. Less than one drink; 3. One drink; 4. Two drinks; 5. Three drinks; 6. Four drinks; 7. Five or more drinks."
     },
     {
       "seq": 43,
@@ -495,8 +495,8 @@
       "length": 8,
       "description_zh": "1. 過去30天未曾喝酒 2. 我從商店或攤位買的，如：便利 商店、超商、免稅商店、加油站、檳 榔攤 3. 我付錢，請別人幫我買 4. 同學或朋友給我的 5. 爸媽、兄弟姐妹或其他家人給我 的 6. 我偷拿的 7. 其他方式",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, how did you usually obtain the alcohol you drank? (Select one.)",
+      "description_en": "1. Did not drink alcohol in the past 30 days; 2. Bought it from a shop or stall, such as a convenience store, supermarket, duty-free shop, petrol station or betel nut stall; 3. Paid someone else to buy it for me; 4. A classmate or friend gave it to me; 5. Parents, siblings or other family members gave it to me; 6. I stole it; 7. Other means."
     },
     {
       "seq": 44,
@@ -506,8 +506,8 @@
       "length": 8,
       "description_zh": "1.0次 2.1~2次 3.3〜9次 4.10次或10次以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "How many times in your life have you been drunk?",
+      "description_en": "1. 0 times; 2. 1–2 times; 3. 3–9 times; 4. 10 or more times."
     },
     {
       "seq": 45,
@@ -517,8 +517,8 @@
       "length": 8,
       "description_zh": "1.0次 2.1~2次 3.3〜9次 4.10次或10次以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "How many times in your life has drinking alcohol caused conflicts with family or friends, skipping class, fighting or similar problems?",
+      "description_en": "1. 0 times; 2. 1–2 times; 3. 3–9 times; 4. 10 or more times."
     },
     {
       "seq": 46,
@@ -528,8 +528,8 @@
       "length": 8,
       "description_zh": "1. 子宮頸癌 2. 愛滋病 3. 帶狀皰疹 4. 不知道",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "Which disease can the human papillomavirus (HPV) vaccine reduce the risk of developing?",
+      "description_en": "1. Cervical cancer; 2. AIDS; 3. Shingles; 4. Do not know."
     },
     {
       "seq": 47,
@@ -539,8 +539,8 @@
       "length": 8,
       "description_zh": "1. 對 2. 不對 3. 不知道、不確定",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "Some say that women vaccinated against human papillomavirus (HPV) should still have regular cervical smear tests. Do you think this statement is correct?",
+      "description_en": "1. Correct; 2. Incorrect; 3. Do not know or uncertain."
     },
     {
       "seq": 48,
@@ -550,8 +550,8 @@
       "length": 8,
       "description_zh": "1. 無接種過 2. 國一以前 3. 國一 4. 國二 5. 國三 6. 高一 7. 高二 8. 高三",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "In what school grade did you receive your first dose of the human papillomavirus (HPV) vaccine?",
+      "description_en": "1. Never vaccinated; 2. Before junior high school year 1; 3. Junior high school year 1; 4. Junior high school year 2; 5. Junior high school year 3; 6. Senior high school year 1; 7. Senior high school year 2; 8. Senior high school year 3."
     },
     {
       "seq": 49,
@@ -561,8 +561,8 @@
       "length": 8,
       "description_zh": "1.0天 2.1天 3.2天 4.3天 5.4天 6.5天 7.6天 8.7天",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 7 days, on how many days were you physically active for a total of at least 60 minutes? (Add up all time spent being physically active each day.)",
+      "description_en": "1. 0 days; 2. 1 day; 3. 2 days; 4. 3 days; 5. 4 days; 6. 5 days; 7. 6 days; 8. 7 days."
     },
     {
       "seq": 50,
@@ -572,8 +572,8 @@
       "length": 8,
       "description_zh": "1.0天 2.1天 3.2天 4.3天 5.4天 6.5天 7.6天 8.7天",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 7 days, on how many days did you walk or cycle to or from school?",
+      "description_en": "1. 0 days; 2. 1 day; 3. 2 days; 4. 3 days; 5. 4 days; 6. 5 days; 7. 6 days; 8. 7 days."
     },
     {
       "seq": 51,
@@ -583,8 +583,8 @@
       "length": 8,
       "description_zh": "1. 沒有步行或騎腳踏車 2. 少於5分鐘 3.5~10分鐘 4.11~30分鐘 5.31~60分鐘 6. 超過1小時",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "When walking or cycling to or from school, how long does one trip take?",
+      "description_en": "1. Did not walk or cycle; 2. Less than 5 minutes; 3. 5–10 minutes; 4. 11–30 minutes; 5. 31–60 minutes; 6. More than one hour."
     },
     {
       "seq": 52,
@@ -595,7 +595,7 @@
       "description_zh": "1.0天 2.1天 3.2天 4.3天 5.4天 6.5天(含)以上",
       "available_notes": [],
       "name_zh_en": "During this school year, how many days per week do you have physical education class?",
-      "description_en": ""
+      "description_en": "1. 0 days; 2. 1 day; 3. 2 days; 4. 3 days; 5. 4 days; 6. 5 or more days."
     },
     {
       "seq": 53,
@@ -605,8 +605,8 @@
       "length": 8,
       "description_zh": "1. 一天少於1小時 2. 每天1~2小時 3. 每天3~4小時 4. 每天5~6小時 5. 每天7~8小時 6. 每天超過8小時",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "On a typical weekday, how much time per day do you spend sitting watching television, using a computer, playing video games, chatting with friends or doing other seated activities such as homework, reading or attending cram school?",
+      "description_en": "1. Less than 1 hour a day; 2. 1–2 hours a day; 3. 3–4 hours a day; 4. 5–6 hours a day; 5. 7–8 hours a day; 6. More than 8 hours a day."
     },
     {
       "seq": 54,
@@ -616,8 +616,8 @@
       "length": 8,
       "description_zh": "1. 我沒有打電動或非學校作業而使 用電腦 2. 每天少於1小時 3. 每天1小時 4. 每天2小時 5. 每天3小時 6. 每天4小時 7. 每天5小時(含)以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "On a typical weekday, how much time per day do you spend playing video games or using computers, phones or tablets for purposes other than schoolwork, including Xbox, PlayStation, Nintendo DS, iPod touch, Instagram, phones, Facebook or browsing the internet?",
+      "description_en": "1. I did not play video games or use a computer for non-schoolwork purposes; 2. Less than 1 hour a day; 3. 1 hour a day; 4. 2 hours a day; 5. 3 hours a day; 6. 4 hours a day; 7. 5 or more hours a day."
     },
     {
       "seq": 55,
@@ -627,8 +627,8 @@
       "length": 8,
       "description_zh": "1. 少於4小時 2.5小時 3.6小時 4.7小時 5.8小時 6.9小時 7.10小時(含)以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "On regular school days, how many hours do you sleep per day on average?",
+      "description_en": "1. Less than 4 hours; 2. 5 hours; 3. 6 hours; 4. 7 hours; 5. 8 hours; 6. 9 hours; 7. 10 or more hours."
     },
     {
       "seq": 56,
@@ -638,8 +638,8 @@
       "length": 8,
       "description_zh": "1.0天 2.1天 3.2天 4.3天 5.4天 6.5天 7.6天 8.7天",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 7 days, on how many days were you still not in bed after midnight?",
+      "description_en": "1. 0 days; 2. 1 day; 3. 2 days; 4. 3 days; 5. 4 days; 6. 5 days; 7. 6 days; 8. 7 days."
     },
     {
       "seq": 57,
@@ -649,8 +649,8 @@
       "length": 8,
       "description_zh": "1.0天 2.1或2天 3.3~5天 4.6~9天 5.10天以上",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, on how many days did you skip class without permission?",
+      "description_en": "1. 0 days; 2. 1 or 2 days; 3. 3–5 days; 4. 6–9 days; 5. 10 or more days."
     },
     {
       "seq": 58,
@@ -660,8 +660,8 @@
       "length": 8,
       "description_zh": "1. 從來沒有 2. 很少 3. 有時 4. 經常 5. 總是",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, were the other students at your school kind and helpful to you?",
+      "description_en": "1. Never; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     },
     {
       "seq": 59,
@@ -671,8 +671,8 @@
       "length": 8,
       "description_zh": "1. 從來沒有 2. 很少 3. 有時 4. 經常 5. 總是",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did your parents or primary caregiver take an interest in whether you had finished your homework?",
+      "description_en": "1. Never; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     },
     {
       "seq": 60,
@@ -682,8 +682,8 @@
       "length": 8,
       "description_zh": "1. 從來沒有 2. 很少 3. 有時 4. 經常 5. 總是",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did your parents or primary caregiver understand your problems and worries?",
+      "description_en": "1. Never; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     },
     {
       "seq": 61,
@@ -693,8 +693,8 @@
       "length": 8,
       "description_zh": "1. 從來沒有 2. 很少 3. 有時 4. 經常 5. 總是",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did your parents or primary caregiver really know what activities you did in your free time?",
+      "description_en": "1. Never; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     },
     {
       "seq": 62,
@@ -704,8 +704,8 @@
       "length": 8,
       "description_zh": "1. 從來沒有 2. 很少 3. 有時 4. 經常 5. 總是",
       "available_notes": [],
-      "name_zh_en": "",
-      "description_en": ""
+      "name_zh_en": "During the past 30 days, did your parents or primary caregiver go through your belongings without your permission?",
+      "description_en": "1. Never; 2. Rarely; 3. Sometimes; 4. Often; 5. Always."
     }
   ],
   "codebooks": {},
@@ -713,8 +713,7 @@
   "qa": {
     "errors": [],
     "warnings": [
-      "Q4: question says centimetres; printed description says metres (PDF p. 3); verify stored unit before analysis.",
-      "English question/response translations incomplete; source Chinese verified."
+      "Q4: question says centimetres; printed description says metres (PDF p. 3); verify stored unit before analysis."
     ]
   },
   "page_count": 14,
@@ -732,8 +731,8 @@
   "doc_first_published": "2026-11-24",
   "doc_last_updated": "2026-11-24",
   "name_zh_from_listing": "資料庫使用手冊Society20_110年青少年健康行為調查使用手冊_20261124",
-  "data_description_en": "",
-  "notes_en": "Editorial summary (full official Chinese notes below): Anonymous self-completed questionnaire; no person identifier for linkage. Questionnaire items differ by year; consult the questionnaire-to-variable crosswalk. From 2021 both junior and senior secondary students are surveyed together, generally every two years. COVID-19 school access restrictions interrupted fieldwork in mid-to-late May 2021; response and completion rates in some strata were lower, so consider this when comparing estimates over time.\n\nEditorial note: English field and response-option translations are incomplete; consult the official Chinese manual. Identical field codes across survey instruments do not establish equivalent questions, coding or definitions. Q4 (PDF p. 3) asks centimetres but lists metres in the description; the source is preserved and the stored unit should be confirmed before analysis.",
+  "data_description_en": "1. The Center's database has been de-identified: directly identifying fields such as names and addresses have been removed. Where present, national ID numbers, healthcare facility codes, insurance enrolment unit codes, uniform business numbers, dates of birth, medical visit dates and admission dates are masked. The data may be used only within the Ministry's designated secure analysis area, and only approved statistical outputs may be removed, to prevent identification of particular individuals from the use or disclosure of the data.\n2. The survey aims to determine the prevalence of health-risk behaviours among adolescent students nationwide, differences in health behaviours among adolescents with different background characteristics, co-occurrence of health-risk behaviours, and to establish nationwide monitoring data on the prevalence of those behaviours.\n3. Survey participants are enrolled junior high school students, senior high school students, vocational high school students and students in years 1–3 of five-year junior colleges in Taiwan (including Kinmen and Lienchiang counties). The survey is conducted every two years after ROC year 110 (2021). The 2021 survey included these groups.\n4. The survey uses an anonymous self-administered questionnaire. Local government health bureaus assign three to six staff members to visit sampled school classes at agreed times and administer student questionnaires.\n5. The sampling design is stratified two-stage cluster sampling. The Health Promotion Administration uses Ministry of Education statistics on junior high, senior high, vocational high and years 1–3 of five-year junior college students to construct the sampling frame. Schools nationwide are divided into four strata based on the population density of their township, town, city or district; schools are selected by probability proportional to size within strata, followed by selection of classes within sampled schools. All students in selected classes are survey participants.\n6. Topics include student background, weight and body shape, diet, daily and physical activity, hygiene and lifestyle habits, personal safety, school experience, mental health, health-risk behaviours, relationships and sexual behaviour, pregnancy and contraception, family circumstances, and HPV vaccination.",
+  "notes_en": "1. This is an anonymous self-administered questionnaire. The data file contains no individual identifier and cannot be linked to other data files.\n2. Survey questions and item contents differ by year; compare the questionnaires for each year.\n3. For the English variable names corresponding to survey question items, see the questionnaire-to-variable-number crosswalk.\n4. Historical survey schedule: the Adolescent Health Behaviour Survey surveyed junior high school students in ROC years 95, 97, 99, 101, 103, 105 and 107 (2006, 2008, 2010, 2012, 2014, 2016 and 2018), and senior secondary school students in ROC years 96, 98, 100, 102, 104, 106 and 108 (2007, 2009, 2011, 2013, 2015, 2017 and 2019). Both groups were surveyed together from ROC year 110 (2021); the survey became biennial from ROC year 108 (2019).\n5. The 2021 survey was affected by the COVID-19 pandemic. Fieldwork stopped in mid-to-late May when access to schools was no longer possible. School response rates and interview completion rates in some strata were lower than in previous survey years. For inference or long-term trend comparisons using the survey results, account for completion rates as a limitation.\n\nEditorial note: Field codes shared by different survey instruments do not establish equivalent questions, coding or definitions. Original Chinese fields and response categories are retained; the English is an editorial translation of the official Ministry of Health and Welfare (MOHW) manual. The official questionnaire-to-variable crosswalk is referenced but is not a separate member of either supplied ZIP. Q4 (PDF p. 3) asks for height in centimetres but the description specifies metres; the discrepancy is retained. Confirm the actual stored unit before conversion or analysis.",
   "primary_keys_en": "none",
   "name_zh_en": "2021 Adolescent Health Behaviour Survey (GSHS2021)"
 }
