@@ -5,6 +5,7 @@ import {clearSebasAppendix,prepareSebasAppendix,checkSebasManifest} from './prep
 import path from 'node:path';
 import { clearSociety17Appendix, prepareSociety17Appendix, society17VariantSearch } from './prepare-society17-appendix.js';
 
+import { clearHealth55Appendix, prepareHealth55Appendix } from './prepare-health55-appendix.js';
 import { clearHealth09Appendix, prepareHealth09Appendix } from './prepare-health09-appendix.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -19,6 +20,7 @@ fs.mkdirSync(path.join(OUT, 'fields'), { recursive: true });
 clearSociety17Appendix(OUT);
 clearSebasAppendix(OUT);
 clearHealth09Appendix(OUT);
+clearHealth55Appendix(OUT);
 
 // Mirror scripts/extract_all.py _safe(): make a filename-safe slug from a
 // version_id (Unicode word chars + dash kept, everything else → "_", cap 80).
@@ -304,7 +306,7 @@ for (const [code, versions] of byCode) {
       );
       fields_file = fname;
     }
-    const appendix_file = prepareSociety17Appendix(ROOT, OUT, code, v, ex) || prepareSebasAppendix(ROOT, OUT, code, v, ex) || prepareHealth09Appendix(ROOT, OUT, code, v, ex);
+    const appendix_file = prepareSociety17Appendix(ROOT, OUT, code, v, ex) || prepareSebasAppendix(ROOT, OUT, code, v, ex) || prepareHealth09Appendix(ROOT, OUT, code, v, ex) || prepareHealth55Appendix(ROOT, OUT, code, v, ex);
     const garbled = ex ? isGarbled(ex) : false;
     return {
       ...v,

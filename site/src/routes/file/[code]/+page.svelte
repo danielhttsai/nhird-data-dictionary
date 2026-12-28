@@ -227,7 +227,10 @@
     <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <a href="{base}/data/appendices/{selected.appendix_file}"
          class="font-semibold text-brand-700 hover:underline">Common appendix / 共用附錄 →</a>
-      <p class="text-sm text-slate-500 mt-1">{file.code === 'Society12-1' ? '2000/2006 · bilingual coding principles, laboratory comparisons and study overview / 雙語譯碼原則、檢驗比較及調查簡介' : file.code === 'Health09' ? '160 bilingual code entries · source pages 7–12 / 160 筆雙語代碼、原手冊第 7–12 頁' : '2017–2020 · 787 bilingual entries and sampling design / 787 筆雙語紀錄及抽樣設計'}</p>
+      <p class="text-sm text-slate-500 mt-1">{file.code === 'Society12-1' ? '2000/2006 · bilingual coding principles, laboratory comparisons and study overview / 雙語譯碼原則、檢驗比較及調查簡介' : file.code === 'Health09' ? '160 bilingual code entries · source pages 7–12 / 160 筆雙語代碼、原手冊第 7–12 頁' : file.code === 'Health55' ? '379 bilingual locality codes · source pages 10–15; see source discrepancies and historical usage notes / 379 筆雙語地區代碼、原手冊第 10–15 頁及來源差異說明' : '2017–2020 · 787 bilingual entries and sampling design / 787 筆雙語紀錄及抽樣設計'}</p>
+      {#if file.code === 'Health55'}
+        <p class="text-xs text-amber-800 mt-2">{selected.version_id === 'legacy' ? 'Source caution: page 2 uses FOBT_SER / CONFIRM_SER, but field tables print FOBT_SEQ / CONF_SEQ. / 第 2 頁主鍵敘述與實際欄位名稱不同。' : 'Source caution: page 2 field ordinals differ from the actual field tables. / 第 2 頁所述欄位序號與實際欄位表不同。'} No unverified aliases or ordinal linkage inferred. Please see the appendix. / 不推定別名或欄位序號連結，詳見附錄。</p>
+      {/if}
     </section>
   {/if}
 
@@ -310,7 +313,7 @@
         {#if info.file_size_raw}<div class="text-[11px] text-slate-500 mt-0.5">File size {info.file_size_raw}</div>{/if}
       </div>
       <div class="rounded-xl border border-slate-200 bg-white p-3">
-        <div class="text-xs uppercase tracking-wide text-slate-500">Last updated</div>
+        <div class="text-xs uppercase tracking-wide text-slate-500">{file.code === 'Health55' ? 'MOHW listing last updated' : 'Last updated'}</div>
         <div class="text-sm font-bold text-slate-900">{selected.doc_last_updated || '—'}</div>
       </div>
     </section>
@@ -359,7 +362,7 @@
       {/if}
       {#if info.update_history?.length}
         <div>
-          <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold mb-1">Codebook history</div>
+          <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold mb-1">{file.code === 'Health55' ? 'Printed codebook history' : 'Codebook history'}</div>
           <ul class="flex flex-wrap gap-x-3 gap-y-1 text-xs mono text-slate-600">
             {#each info.update_history as h}<li>{h.date} {histNote(h.note)}</li>{/each}
           </ul>

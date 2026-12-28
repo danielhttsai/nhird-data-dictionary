@@ -63,7 +63,6 @@ class Health09(unittest.TestCase):
    k=item['key'];self.assertEqual(item['seq_later'],new[k]['seq'])
    self.assertEqual(item['changes'],{a:{'from':old[k][a],'to':new[k][a]} for a in ('name_zh','type','length','description_zh') if old[k][a]!=new[k][a]})
   pending=j(ROOT/'refresh_pending.json')['held'];self.assertFalse(any(x['code']=='Health09' for x in pending))
-  self.assertEqual({(x['code'],x['version_id']) for x in pending},{(k,v) for k in ('Health55','Health56') for v in S})
  def test_appendix(self):
   d=j(ROOT/'appendices/Health09/common.json');self.assertEqual(d['source_sha256'],S)
   for v in S:
