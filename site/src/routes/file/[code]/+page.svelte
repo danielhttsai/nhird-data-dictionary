@@ -227,7 +227,7 @@
     <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <a href="{base}/data/appendices/{selected.appendix_file}"
          class="font-semibold text-brand-700 hover:underline">Common appendix / 共用附錄 →</a>
-      <p class="text-sm text-slate-500 mt-1">{file.code === 'Society12-1' ? '2000/2006 · bilingual coding principles, laboratory comparisons and study overview / 雙語譯碼原則、檢驗比較及調查簡介' : '2017–2020 · 787 bilingual entries and sampling design / 787 筆雙語紀錄及抽樣設計'}</p>
+      <p class="text-sm text-slate-500 mt-1">{file.code === 'Society12-1' ? '2000/2006 · bilingual coding principles, laboratory comparisons and study overview / 雙語譯碼原則、檢驗比較及調查簡介' : file.code === 'Health09' ? '160 bilingual code entries · source pages 7–12 / 160 筆雙語代碼、原手冊第 7–12 頁' : '2017–2020 · 787 bilingual entries and sampling design / 787 筆雙語紀錄及抽樣設計'}</p>
     </section>
   {/if}
 

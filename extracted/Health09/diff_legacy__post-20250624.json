@@ -4,8 +4,32 @@
   "later_version_id": "post-20250624",
   "earlier_field_count": 88,
   "later_field_count": 88,
-  "added": [],
-  "removed": [],
+  "added": [
+    {
+      "seq": 31,
+      "name_zh": "身分證字號檢誤",
+      "name_en": "ID_M_ROC",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0.符合 1.不符合",
+      "available_notes": [],
+      "name_zh_en": "ID number validity check",
+      "description_en": "0: conforms; 1: does not conform"
+    }
+  ],
+  "removed": [
+    {
+      "seq": 2,
+      "name_zh": "身分證字號檢誤",
+      "name_en": "ID_ROC_M",
+      "type": "Char",
+      "length": 1,
+      "description_zh": "0.符合 1.不符合",
+      "available_notes": [],
+      "name_zh_en": "ID number validity check",
+      "description_en": "0: conforms; 1: does not conform"
+    }
+  ],
   "modified": [
     {
       "key": "ID_M",
