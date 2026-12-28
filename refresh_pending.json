@@ -1,24 +1,5 @@
 {
   "about": "Upstream changes the weekly refresh saw but did not apply. 'held': revisions that could not be merged into extracted/ safely — the repo still holds the previous file and JSON; delete an entry to have the next run try it again. 'unlisted': files the MOHW listing no longer shows; they are kept.",
-  "held": [
-    {
-      "code": "Health56",
-      "version_id": "legacy",
-      "sha256": "16c272b0d847bf1410b96aa995c321ac641840502d1955c15c2d478a1facb007",
-      "doc_last_updated": "2026-07-28",
-      "pdf_url": "https://www.mohw.gov.tw/dl-95590-7bc81204-b546-4330-8218-aed7295f481d.html",
-      "reason": "fields missing from the new extraction but still printed in the new PDF: BIRTH_YM, SEX",
-      "held_on": "2026-11-18"
-    },
-    {
-      "code": "Health56",
-      "version_id": "post-20250624",
-      "sha256": "08a6b0a9941deee19a9702ee042fc076a365889f406f0b424d55c9ff0becdc4c",
-      "doc_last_updated": "2026-07-28",
-      "pdf_url": "https://www.mohw.gov.tw/dl-100533-fc3c7c79-3437-4f2b-9667-9b2a78e91911.html",
-      "reason": "fields missing from the new extraction but still printed in the new PDF: Q_2_MONTHER",
-      "held_on": "2026-11-18"
-    }
-  ],
+  "held": [],
   "unlisted": []
 }
