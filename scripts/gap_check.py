@@ -4,7 +4,7 @@ Run periodically to spot regressions/omissions without any network or LLM cost.
 Reports DISTINCT missing named code-tables (the actionable unit), not per-field
 mentions — a field that says '詳見 X 譯碼說明' is only a gap when NO codebook
 anywhere defines X (cross-references to a sibling field's codebook are ignored)."""
-import sys, io, json, glob, os, re
+import sys, io, json, glob, os, re, unicodedata
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 U = chr(0xFFFD)
 # a *named* table reference: 「name」… or  name+對照表/代碼表/分類表/一覽表
@@ -19,6 +19,52 @@ def norm(s):
 
 HAN = re.compile(r'[一-鿿]')
 def zh(s): return bool(s) and bool(HAN.search(s))
+
+# Source-verified bilingual provenance, not untranslated prose. Restrict the
+# exception to the two 2017–2020 editions, the four reviewed questionnaire
+# tables and exact source/translation pairs. No general Chinese-text whitelist.
+_S17_STEM = '資料庫使用手冊Society17_國民營養健康調查_2017-2020_'
+_S17_VERSIONS = {
+    'legacy__wave_' + _S17_STEM: 'c4cb3cf04547a9900cda064ae2cbfcd3c0f04575e731efdbcf3dcb8c053719f9',
+    'post-20250624__wave_' + _S17_STEM: '74c2612905e4d0b31afd95ccd3b2949a338ea20fffb1c694066e9f884a83ca3c',
+}
+_S17_BETEL = ('1: Areca nut, white lime, betel leaf (葉仔)\n'
+              '2: Areca nut, red lime, betel flower (vine; 菁仔)\n'
+              '3: Areca nut, hard betel vine\n4: Areca nut, no other ingredients\n'
+              '88888: Do not know\n99999: Refused to answer')
+_S17_BETEL_ZH = ('1:檳榔子、白灰、荖葉(葉仔)2:檳榔子、紅灰、荖花(藤)(菁仔)'
+                 '3:檳榔子、硬荖藤4:檳榔子、無其他配料88888:不知道99999:拒答')
+_S17_URINE = ('1: ( - )\n2: +/-\n3: Grade 1 (printed 1價)\n'
+              '4: Grade 2 (printed 2價)\n5: Grade 3 (printed 3價)\n'
+              '6: Grade 4 (printed 4價)\nNotes:\n(1) Differences by year: Used only in 2017 and 2018.')
+_S17_URINE_ZH = '1:(-)2:+/-3:1價4:2價5:3價6:4價說明:(1)年度差異:僅用於2017、2018年'
+_S17_TABLES = {
+    'qnt_pe_ns_0712yr_new': ('DH0055', [314], [336]),
+    'qnt_pe_ns_1318yr_new': ('DH0055', [631], [653]),
+    'qnt_pe_ns_1964yr_new': ('DH0112', [955, 956], [975]),
+    'qnt_pe_ns_abv65yr_new': ('DH0112', [1282], [1330]),
+}
+
+def reviewed_source_gloss(code, file_name, doc, field, dz, de):
+    version = doc.get('version_id')
+    if (code != 'Society17' or version not in _S17_VERSIONS
+            or file_name != version + '.json'
+            or doc.get('pdf_sha256') != _S17_VERSIONS[version]):
+        return False
+    match = _S17_TABLES.get(field.get('table'))
+    if match is None:
+        return False
+    betel_field, betel_pages, urine_pages = match
+    source = re.sub(r'\s+', '', unicodedata.normalize('NFKC', dz))
+    field_code = field.get('name_en')
+    pages = field.get('source_pdf_pages')
+    if (field_code == betel_field and pages == betel_pages
+            and field.get('name_zh') == '13. 請問您都吃哪一種口味的檳 榔？'):
+        return source == _S17_BETEL_ZH and de == _S17_BETEL
+    if (field_code in ('sugar_urine', 'protein_urine') and pages == urine_pages
+            and field.get('name_zh') == {'sugar_urine': '尿糖', 'protein_urine': '尿蛋白'}[field_code]):
+        return source == _S17_URINE_ZH and de == _S17_URINE
+    return False
 
 garbled = untr_name = untr_desc = half_en = untr_label = untr_cbt = untr_file = 0
 sg, su, sh, sl = [], [], [], []
@@ -60,7 +106,8 @@ for f in glob.glob('extracted/*/*.json'):
         de = (x.get('description_en') or '').strip()
         if len(dz) >= 8 and U not in dz and not de:
             untr_desc += 1
-        if len(re.findall(r'[一-鿿]', de)) >= 2:   # English that still carries Chinese = failed translation
+        if len(re.findall(r'[一-鿿]', de)) >= 2 and not reviewed_source_gloss(
+                code, os.path.basename(f), d, x, dz, de):  # unreviewed Han text
             half_en += 1
             if len(sh) < 6: sh.append(f'{code}:{x.get("name_en")}')
         for m in NAMED.finditer(dz):
