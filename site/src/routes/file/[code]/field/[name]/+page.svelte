@@ -1,11 +1,11 @@
 <script>
   import { base } from '$app/paths';
   let { data } = $props();
-  const { code, name_zh: fileNameZh, fieldName, occurrences } = data;
+  let { code, name_zh: fileNameZh, fieldName, occurrences } = $derived(data);
   const latest = $derived(occurrences.at(-1) || null);
   // Fields that hold NHI drug codes (or their ATC code) link to the drug code lookup.
   const DRUG_FIELDS = { Health04: ['DRUG_NO', 'ORDER_CODE'], Health05: ['ORDER_CODE'], Health06: ['DRUG_NO', 'ORDER_CODE'], Health17: ['DRUG_NO', 'DRUG_ATC7_CODE'], Health37: ['ORDER_CODE'] };
-  const isDrugField = (DRUG_FIELDS[code] || []).includes(fieldName);
+  const isDrugField = $derived((DRUG_FIELDS[code] || []).includes(fieldName));
   // A field of a multi-table manual is addressed <table>.<column>; show the column.
   const colName = $derived(latest?.field?.name_en || fieldName);
   const tbl = $derived(latest?.table || null);
@@ -20,7 +20,7 @@
     <a href="{base}/file/{code}/" class="text-brand-700 hover:underline">{code}</a>
     <span class="text-slate-400">/</span>
     {#if tbl}
-      <a href="{base}/file/{code}/?t={tbl.code_short}" class="text-brand-700 hover:underline mono">{tbl.code_short}</a>
+      <a href="{base}/file/{code}/?t={tbl.code_short}{code === 'Health59' && latest ? '&v=' + encodeURIComponent(latest.version_id) : ''}" class="text-brand-700 hover:underline mono">{tbl.code_short}</a>
       <span class="text-slate-400">/</span>
     {/if}
     <span class="text-slate-700 mono">{colName}</span>
@@ -37,7 +37,7 @@
     <p class="text-sm text-slate-600 mt-1">
       in <a class="text-brand-700 hover:underline font-semibold" href="{base}/file/{code}/">{code}</a> {fileNameZh}
       {#if tbl}
-        · table <a class="mono text-brand-700 hover:underline font-semibold" href="{base}/file/{code}/?t={tbl.code_short}">{tbl.code_short}</a>
+        · table <a class="mono text-brand-700 hover:underline font-semibold" href="{base}/file/{code}/?t={tbl.code_short}{code === 'Health59' && latest ? '&v=' + encodeURIComponent(latest.version_id) : ''}">{tbl.code_short}</a>
         {tbl.name_zh_en || ''} <span class="text-slate-500">{tbl.name_zh || ''}</span>
       {/if}
     </p>
@@ -50,7 +50,16 @@
     </a>
   {/if}
 
-  {#if !latest}
+  {#if !latest && data.tableChoices?.length}
+    <section class="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+      <p class="text-sm">Select the source table for this older, unqualified field link. / 舊欄位連結未指定資料表，請選擇原表。</p>
+      <ul class="mt-2">
+        {#each data.tableChoices as choice}
+          <li><a class="text-brand-700 hover:underline" href="{base}/file/{code}/field/{encodeURIComponent(choice.key)}/?v={encodeURIComponent(choice.version_id)}">{choice.table} · {choice.label}</a></li>
+        {/each}
+      </ul>
+    </section>
+  {:else if !latest}
     <p class="text-slate-600">Field not found in this file.</p>
   {:else}
     <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm grid grid-cols-2 gap-4 text-sm">
@@ -69,6 +78,12 @@
           <p class="whitespace-pre-line leading-relaxed text-slate-500 text-sm mt-2">{latest.field.description_zh}</p>
         {/if}
       </div>
+      {#if code === 'Health59'}
+        <div class="col-span-2 text-sm text-slate-600">
+          <p>{latest.version_label} · PDF page(s) {latest.field.source_pages?.join(', ')}</p>
+          <a class="text-brand-700 hover:underline" href="{base}/file/{code}/?v={encodeURIComponent(latest.version_id)}&amp;t={tbl?.code_short || ''}">← Source table and shared appendix / 原表與共用附錄</a>
+        </div>
+      {/if}
       {#if latest.field.value_labels_en || latest.field.value_labels}
         <div class="col-span-2">
           <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold mb-1">Value labels / 欄位代碼描述</div>

@@ -21,13 +21,14 @@ export const load = async ({ fetch, params, url }) => {
     withFields.at(-1);
 
   const occurrences = [];
+  const tableChoices = [];
   // A bare SEBAS field route can name a variable that exists only in 2000.
   // Prefer the newest released codebook containing it, but never override a
   // valid explicit version query (including a blank instrument).
   const explicit = withFields.find(v => v.version_id === wanted);
   const candidates = file.code === 'Society12-1' && !explicit
     ? withFields.filter(v => v.file_type === 'xls' && v.field_count > 0).slice().reverse()
-    : target ? [target] : [];
+    : file.code === 'Health59' && wanted !== null && !explicit ? [] : target ? [target] : [];
   for (const target of candidates) {
     const fr = await fetch(`${base}/data/fields/${target.fields_file}`);
     if (fr.ok) {
@@ -35,6 +36,12 @@ export const load = async ({ fetch, params, url }) => {
       // In a manual that documents several tables (Welfare20) a field is
       // addressed as <table code>.<column>, since OBJID, STATUS … recur.
       const key = (x) => (x.table ? `${x.table}.${x.name_en}` : x.name_en);
+      if (file.code === 'Health59' && !params.name.includes('.')) {
+        for (const x of (fd.fields || []).filter(x => x.table && x.name_en === params.name)) {
+          tableChoices.push({ key: key(x), table: x.table, label: x.name_zh_en || x.name_zh, version_id: target.version_id });
+        }
+        break;  // never guess which old unqualified field/table was intended
+      }
       const f = (fd.fields || []).find((x) => key(x) === params.name);
       if (f) {
         occurrences.push({
@@ -58,6 +65,7 @@ export const load = async ({ fetch, params, url }) => {
     name_zh: file.name_zh,
     name_en: file.name_en,
     fieldName: params.name,
-    occurrences
+    occurrences,
+    tableChoices
   };
 };
